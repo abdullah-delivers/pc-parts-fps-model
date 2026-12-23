@@ -926,6 +926,21 @@ textarea.spec-paste::placeholder{color:var(--field-ph)}
 .exact-found li{display:flex;gap:9px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);
   border-radius:12px;background:var(--panel2);font-size:.93rem;overflow-wrap:anywhere}
 .exact-found .tick{color:var(--good);font-weight:900}
+.auto-steps{list-style:none;margin:14px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:8px}
+.auto-steps li{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border:1px solid var(--line);
+  border-radius:12px;background:var(--panel2);font-size:.92rem;color:var(--muted);line-height:1.45}
+.auto-steps li b{color:var(--ink)}
+.auto-steps .n{flex:0 0 26px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  font-weight:800;background:var(--accent);color:#fff;font-size:.9rem}
+.auto-steps li.done{border-color:var(--good)}
+.auto-steps li.done .n{background:var(--good)}
+#anAutoCheckerBtn,#anFinishBtn{font-size:1.05rem;padding:14px 24px;border-radius:999px}
+.auto-check{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:11px 13px;
+  border:1px solid var(--line);border-radius:12px;background:var(--panel2);cursor:pointer;font-size:.93rem;line-height:1.45}
+.auto-check input{width:20px;height:20px;flex:0 0 20px;margin-top:1px;accent-color:var(--accent)}
+details.advanced-specs{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel2)}
+details.advanced-specs summary{cursor:pointer;font-weight:700;color:var(--muted)}
+details.advanced-specs summary:hover{color:var(--ink)}
 @media(max-width:640px){.cmd-row{grid-template-columns:1fr}.cmd-row .os{padding-top:0}}
 
 /* ===== Scroll performance: same look, no per-frame repaint =====
@@ -1068,25 +1083,28 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
 <!-- ============ ANALYZE MY SYSTEM ============ -->
 <section class="panel" id="panel-analyze">
   <h2>Analyze My System — what is inside this device?</h2>
-  <p class="lede">Press the button and FrameForge scans <b>this device</b>: every graphics card it can reach (integrated <b>and</b> dedicated), processor cores and speed class, memory report, display, operating system and connection — then tells you <b>which components you have, what to improve first, and which of the 180 games you can run</b> and at what FPS. For the <b>exact CPU model, RAM size/speed/sticks, motherboard and storage model</b>, use the Exact Specs importer below the scan — browsers block every website from reading those directly, so it reads the report your own operating system generates, locally on this device. Nothing is uploaded or saved.</p>
+  <p class="lede">Press the button and FrameForge scans <b>this device</b>: every graphics card it can reach (integrated <b>and</b> dedicated), processor cores and speed class, memory report, display, operating system and connection — then tells you <b>which components you have, what to improve first, and which of the 180 games you can run</b> and at what FPS. For the <b>exact CPU model, RAM size/speed/sticks, motherboard and storage model</b> — which browsers block every website from reading directly — the same one click also downloads a small checker for your system. Open it, come back, and your exact specs fill in <b>automatically</b> (your browser may ask permission to read the copied specs — press Allow). No commands to copy or type, nothing uploaded or saved.</p>
 
   <div class="card">
     <div class="analyze-hero">
       <div>
-        <h3 style="margin:0 0 4px">One-click system scan</h3>
-        <p>The scan asks the browser for <b>both</b> the high-performance (dedicated) and low-power (integrated) GPU, so laptops report the real gaming card — not just the integrated one. Exact <b>CPU model, RAM sticks/speed, motherboard and storage model</b> are blocked from websites by the browser itself; the <b>Exact Specs</b> card below gathers those exactly from your OS report in about 30 seconds.</p>
+        <h3 style="margin:0 0 4px">One Allow click starts everything — no commands</h3>
+        <p>Press <b>Allow</b> once. FrameForge scans this device (both the dedicated <b>and</b> integrated GPU, so laptops report the real gaming card) and downloads the small exact-specs checker for your system. <b>Open that checker and approve it, then come back to this tab — your exact CPU, RAM sticks/speed, motherboard and storage fill in automatically.</b> That one open-and-approve is required by your operating system (no website is allowed to run a file for you); everything else is automatic, with no commands to copy or type.</p>
       </div>
-      <button type="button" class="btn" id="analyzeBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v3l2 2"/></svg> <span id="analyzeBtnTxt">Allow &amp; scan this device</span></button>
+      <button type="button" class="btn" id="analyzeBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v3l2 2"/></svg> <span id="analyzeBtnTxt">Allow &amp; scan my PC</span></button>
     </div>
     <div class="permission-box" id="permissionBox">
       <h4 id="permissionTitle">Your permission first — we only check your system specs, nothing else</h4>
-      <p style="margin:0 0 4px;color:var(--muted)" id="permissionText">Nothing has been scanned yet, and nothing will be until you press <b>Allow &amp; scan this device</b>. We only check system specs (the parts listed below) — no files, no browsing, no personal data, and <b>no upload</b>: results stay in this tab.</p>
+      <p style="margin:0 0 4px;color:var(--muted)" id="permissionText">Nothing has been scanned yet, and nothing will be until you press <b>Allow</b>. We only check system specs (the parts listed below) — no files, no browsing, no personal data, and <b>no upload</b>: results stay in this tab. The checker file also asks your permission before it reads anything, and it only lists hardware.</p>
       <div class="permission-grid">
         <div><b>With your Allow, the scan reads:</b> integrated + dedicated GPU names, CPU thread count + a 1-second speed test, browser memory report, display size/refresh, OS/browser, battery and connection type.</div>
-        <div><b>It cannot read</b> (browser blocks every website): exact CPU model, RAM sticks/speed, motherboard, storage model, PSU. Those come only from the Exact Specs checker below, which <b>you</b> run.</div>
+        <div><b>The browser alone cannot read</b> exact CPU model, RAM sticks/speed, motherboard or storage model — it blocks every website. That is why the same click downloads the checker: double-click it and those exact parts fill in automatically.</div>
         <div><b>Privacy:</b> everything stays in this tab — nothing is uploaded, saved or sent anywhere. Close the tab or press Clear and it is gone.</div>
       </div>
-      <div class="analyze-actions" style="margin-top:6px">
+      <label class="auto-check"><input type="checkbox" id="anAutoExact" checked>
+        <span><b>Also get my exact CPU, RAM, motherboard &amp; storage (recommended).</b>
+        The same Allow click downloads the small checker for your system — open it, approve it, come back here and everything fills in automatically. It only checks system specs, changes nothing, sends nothing. Untick for browser scan only.</span></label>
+      <div class="analyze-actions" style="margin-top:10px">
         <button type="button" class="btn secondary" id="anClearBtn">Clear gathered specs</button>
       </div>
     </div>
@@ -1096,46 +1114,44 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
       <li data-step="mem"><span class="dot"></span>Memory, display &amp; system</li>
       <li data-step="games"><span class="dot"></span>Matching parts &amp; testing 180 games</li>
     </ul>
-    <p class="note" id="analyzeStatus" aria-live="polite" style="margin:14px 0 0">Waiting for your permission — no scan has run. Press <b>Allow &amp; scan this device</b> when ready. Tip: for the truest result, run it on the PC or laptop you actually game on, plugged in, with the display cable in the graphics card.</p>
+    <p class="note" id="analyzeStatus" aria-live="polite" style="margin:14px 0 0">Waiting for your permission — no scan has run. Press <b>Allow &amp; scan my PC</b> when ready. Tip: for the truest result, run it on the PC or laptop you actually game on, plugged in, with the display cable in the graphics card.</p>
   </div>
 
 
   <div class="card exact-card" id="exactSpecsCard">
-    <h3>Exact specs — CPU, RAM sticks &amp; speed, integrated + dedicated GPU, motherboard, storage</h3>
-    <p style="color:var(--muted);margin-top:0"><b>How can it detect the motherboard?</b> Honestly: a website scan on its own <b>cannot</b> — no browser lets any site read your motherboard, and a page that claims otherwise is guessing. This is the part a website scan cannot read on its own: Chrome, Edge, Firefox and Safari all hide your exact CPU model, RAM modules, motherboard and drives from every site. So FrameForge gathers them the exact way — from a report <b>your own operating system</b> generates. The file is read only inside this tab; nothing is uploaded.</p>
-    <div class="analyze-actions" style="margin:12px 0 4px">
-      <button type="button" class="btn" data-checker="win">⬇ Download Windows checker (.bat — double-click, like an .exe)</button>
-      <button type="button" class="btn secondary" data-checker="ps1">Windows PowerShell (.ps1)</button>
-      <button type="button" class="btn secondary" data-checker="mac">Download Mac checker (.command)</button>
-      <button type="button" class="btn secondary" data-checker="linux">Download Linux checker (.sh)</button>
-    </div>
-    <p class="note" style="margin:8px 0 0"><b>Easiest:</b> download the checker for your system, double-click it, and approve its own prompt — it asks before gathering anything, writes <b>FrameForge-specs.txt</b> to your Desktop <b>and copies the specs to your clipboard</b>, so you can just paste them into the box below. It is a plain-text script instead of an .exe on purpose — a web page cannot hand you a trustworthy signed .exe, and this does the same job by double-click while staying readable: open it in Notepad/TextEdit first and read every line if you like — it only lists hardware, changes nothing, and sends nothing anywhere. Prefer no download? Use the copy-paste command instead:</p>
-    <ol class="exact-steps">
-      <li><b>Copy the command</b> for your system below.</li>
-      <li><b>Windows:</b> press <b>Win + X → Terminal / PowerShell</b>, paste, press Enter. A <b>FrameForge-specs.txt</b> appears on your Desktop (it also opens in Notepad — you can copy all of it and paste below instead). <b>Mac:</b> open <b>Terminal</b>, paste, Enter. <b>Linux:</b> open a terminal, paste, Enter.</li>
-      <li><b>Drop that file</b> into the box below (or click to choose it) — CPU, every GPU including integrated, RAM size / speed / stick count, motherboard and every storage drive are filled in exactly and all FPS numbers recalculate.</li>
+    <h3>Exact specs — automatic, no commands</h3>
+    <p style="color:var(--muted);margin-top:0">Your exact <b>CPU model, RAM size / speed / stick count, integrated + dedicated GPU, motherboard and storage drives</b> cannot be read by any website — the browser blocks them. So FrameForge does it the automatic way: a small checker reads them from your own operating system, <b>only checks system specs</b>, changes nothing and sends nothing anywhere. You never see or type a command.</p>
+    <ol class="auto-steps" id="autoSteps">
+      <li data-auto-step="1"><span class="n">1</span><span><b>Press Allow</b> above — scan + checker download happen together.</span></li>
+      <li data-auto-step="2"><span class="n">2</span><span><b>Open the checker</b> that downloaded and approve it (Windows: double-click · Mac/Linux: unzip, then double-click).</span></li>
+      <li data-auto-step="3"><span class="n">3</span><span><b>Come back to this tab</b> — your exact specs fill in automatically (allow clipboard access if the browser asks).</span></li>
     </ol>
-    <div class="cmd-row"><span class="os">Windows</span>
-      <code id="cmdWin">$o="$HOME\Desktop\FrameForge-specs.txt"; "=== FrameForge exact specs ===" | Out-File $o; "--- SYSTEM ---" | Out-File $o -Append; Get-CimInstance Win32_ComputerSystem | Format-List Manufacturer,Model,TotalPhysicalMemory | Out-File $o -Append; "--- CPU ---" | Out-File $o -Append; Get-CimInstance Win32_Processor | Format-List Name,NumberOfCores,NumberOfLogicalProcessors,MaxClockSpeed | Out-File $o -Append; "--- GPU ---" | Out-File $o -Append; Get-CimInstance Win32_VideoController | Format-List Name,AdapterRAM,DriverVersion,VideoModeDescription | Out-File $o -Append; "--- MOTHERBOARD ---" | Out-File $o -Append; Get-CimInstance Win32_BaseBoard | Format-List Manufacturer,Product,Version | Out-File $o -Append; "--- RAM MODULES ---" | Out-File $o -Append; Get-CimInstance Win32_PhysicalMemory | Format-List Manufacturer,PartNumber,Capacity,Speed,ConfiguredClockSpeed,SMBIOSMemoryType,DeviceLocator | Out-File $o -Append; "--- STORAGE ---" | Out-File $o -Append; Get-CimInstance Win32_DiskDrive | Format-List Model,Size,MediaType,InterfaceType | Out-File $o -Append; "--- OS ---" | Out-File $o -Append; Get-CimInstance Win32_OperatingSystem | Format-List Caption,Version,OSArchitecture | Out-File $o -Append; notepad $o</code>
-      <button type="button" class="btn secondary" data-copy-cmd="cmdWin">Copy</button></div>
-    <div class="cmd-row"><span class="os">macOS</span>
-      <code id="cmdMac">system_profiler SPHardwareDataType SPDisplaysDataType SPMemoryDataType SPStorageDataType &gt; ~/Desktop/FrameForge-specs.txt &amp;&amp; open ~/Desktop/FrameForge-specs.txt</code>
-      <button type="button" class="btn secondary" data-copy-cmd="cmdMac">Copy</button></div>
-    <div class="cmd-row"><span class="os">Linux</span>
-      <code id="cmdLinux">{ lscpu; echo ---MEMORY---; free -h; echo ---GPU---; lspci | grep -Ei 'vga|3d|display'; echo ---STORAGE---; lsblk -d -o NAME,MODEL,SIZE,TYPE; echo ---BOARD-RAM---; sudo dmidecode -t baseboard -t memory 2&gt;/dev/null; } &gt; ~/FrameForge-specs.txt; cat ~/FrameForge-specs.txt</code>
-      <button type="button" class="btn secondary" data-copy-cmd="cmdLinux">Copy</button></div>
-    <label class="drop-zone" id="anDrop">
-      <b>Drop your specs file here, or click to choose it</b><br>
-      FrameForge-specs.txt · dxdiag.txt · msinfo32 report (.txt / .nfo) · CPU-Z report (.txt) · HWiNFO / Speccy text
-      <input type="file" id="anFile" accept=".txt,.log,.nfo,.xml,.json,text/plain">
-    </label>
-    <label class="f" style="margin-top:16px">…or paste the report text here (Task Manager, dxdiag, CPU-Z, About This Mac — full text works best)
-      <textarea class="spec-paste" id="anPaste" placeholder="e.g. Processor: AMD Ryzen 5 5600 6-Core · Card name: NVIDIA GeForce RTX 3060 · Memory: 16384MB RAM · BaseBoard Product: B550M DS3H"></textarea></label>
-    <div class="analyze-actions">
-      <button type="button" class="btn" id="anPasteBtn">Gather exact specs from pasted text</button>
+    <div class="analyze-actions" style="margin:12px 0 4px">
+      <button type="button" class="btn" id="anAutoCheckerBtn">⬇ Download the checker for my system</button>
+      <button type="button" class="btn secondary" id="anFinishBtn" hidden>✓ Checker ran — fill my specs now</button>
     </div>
+    <p class="note" id="anAutoStatus" aria-live="polite" style="margin:10px 0 0">The checker is a small plain-text file you can open and read first if you like — it only lists hardware. After it runs, your specs are copied for you: just return to this tab and they fill in.</p>
     <p class="note" id="anPasteStatus" aria-live="polite" style="margin:12px 0 0" hidden></p>
     <ul class="exact-found" id="exactFound" hidden></ul>
+    <details class="advanced-specs">
+      <summary>Advanced / manual options (not needed for most people)</summary>
+      <p class="note" style="margin:10px 0 0">Checker for a different system, or bring a report you already have (dxdiag, msinfo32, CPU-Z, HWiNFO, About This Mac). It is read only inside this tab. Tip: after the checker runs, pasting anywhere on this page (Ctrl+V) also fills your specs in.</p>
+      <div class="analyze-actions">
+        <button type="button" class="btn secondary" data-checker="win">Windows checker (.bat)</button>
+        <button type="button" class="btn secondary" data-checker="mac">Mac checker (.command)</button>
+        <button type="button" class="btn secondary" data-checker="linux">Linux checker (.sh)</button>
+      </div>
+      <label class="drop-zone" id="anDrop">
+        <b>Drop your specs file here, or click to choose it</b><br>
+        FrameForge-specs.txt · dxdiag.txt · msinfo32 report (.txt / .nfo) · CPU-Z report (.txt) · HWiNFO / Speccy text
+        <input type="file" id="anFile" accept=".txt,.log,.nfo,.xml,.json,text/plain">
+      </label>
+      <label class="f" style="margin-top:16px">…or paste report text here
+        <textarea class="spec-paste" id="anPaste" placeholder="e.g. Processor: AMD Ryzen 5 5600 6-Core · Card name: NVIDIA GeForce RTX 3060 · Memory: 16384MB RAM · BaseBoard Product: B550M DS3H"></textarea></label>
+      <div class="analyze-actions">
+        <button type="button" class="btn secondary" id="anPasteBtn">Gather exact specs from pasted text</button>
+      </div>
+    </details>
   </div>
 
   <div id="analyzeResults" hidden>
@@ -1162,7 +1178,7 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
         <button type="button" class="btn" id="anUpdateBtn">Update analysis with these parts</button>
         <button type="button" class="btn secondary" id="anLoadBtn">Load into Builder &amp; FPS Lab</button>
       </div>
-      <p class="note" style="margin-top:14px">Exact CPU / RAM / motherboard / storage not shown above? Use the <b>Exact Specs</b> importer above the results — it fills these dropdowns from your OS report automatically.</p>
+      <p class="note" style="margin-top:14px">Exact CPU / RAM / motherboard / storage not shown above? Use the automatic checker above the results — it fills these dropdowns for you.</p>
     </div>
 
     <div class="grid two" style="margin-top:16px">
@@ -4025,7 +4041,8 @@ renderLaptops();
    FPS Lab model for the verdict, upgrade gains and the 108-game lists.
    Exact CPU model / motherboard / PSU / storage model are never exposed to
    websites, so those are matched to catalog models and the user can correct them. */
-const anState={scanned:false,facts:null,gpuObj:null,gpuCatalogIdx:0,cpuCatalogIdx:0,exact:null};
+const anState={scanned:false,facts:null,gpuObj:null,gpuCatalogIdx:0,cpuCatalogIdx:0,exact:null,
+  checkerDownloaded:false,exactImported:false,lastImportKey:""};
 const anNorm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 const anClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const anDelay=ms=>new Promise(r=>setTimeout(r,ms));
@@ -4220,8 +4237,107 @@ function anSetStep(name,state){
     if(li.dataset.step===name)li.className=state;
   });
 }
+function anDetectOs(){
+  const ua=navigator.userAgent||"",plat=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||"";
+  if(/windows/i.test(ua)||/win/i.test(plat))return{key:"win",label:"Windows"};
+  if(/macintosh|mac os x/i.test(ua)||/mac/i.test(plat))return{key:"mac",label:"Mac"};
+  if(/linux|x11|cros/i.test(ua)||/linux/i.test(plat))return{key:"linux",label:"Linux"};
+  return{key:"",label:"this device"};
+}
+function anAutoStep(n){
+  document.querySelectorAll("#autoSteps li").forEach(li=>{
+    li.classList.toggle("done",+li.dataset.autoStep<=n);
+  });
+}
+function anCrc32(bytes){
+  let table=anCrc32.t;
+  if(!table){table=anCrc32.t=[];for(let n=0;n<256;n++){let c=n;
+    for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;table[n]=c>>>0;}}
+  let crc=0xFFFFFFFF;
+  for(let i=0;i<bytes.length;i++)crc=table[(crc^bytes[i])&0xFF]^(crc>>>8);
+  return (crc^0xFFFFFFFF)>>>0;
+}
+/* Minimal stored (uncompressed) ZIP with Unix permissions, so the Mac/Linux
+   checker inside keeps its executable bit and really runs on double-click
+   after unzipping — a bare downloaded .command/.sh usually opens as text. */
+function anMakeCheckerZip(fileName,text){
+  const enc=new TextEncoder(),name=enc.encode(fileName),data=enc.encode(text);
+  const crc=anCrc32(data),now=new Date();
+  const dosTime=((now.getHours()&31)<<11)|((now.getMinutes()&63)<<5)|((now.getSeconds()>>1)&31);
+  const dosDate=(((Math.max(1980,now.getFullYear())-1980)&127)<<9)|(((now.getMonth()+1)&15)<<5)|(now.getDate()&31);
+  const local=new DataView(new ArrayBuffer(30));
+  local.setUint32(0,0x04034b50,true);local.setUint16(4,20,true);
+  local.setUint16(10,dosTime,true);local.setUint16(12,dosDate,true);
+  local.setUint32(14,crc,true);local.setUint32(18,data.length,true);local.setUint32(22,data.length,true);
+  local.setUint16(26,name.length,true);
+  const central=new DataView(new ArrayBuffer(46));
+  central.setUint32(0,0x02014b50,true);
+  central.setUint16(4,(3<<8)|20,true); /* made by Unix */
+  central.setUint16(6,20,true);
+  central.setUint16(12,dosTime,true);central.setUint16(14,dosDate,true);
+  central.setUint32(16,crc,true);central.setUint32(20,data.length,true);central.setUint32(24,data.length,true);
+  central.setUint16(28,name.length,true);
+  central.setUint32(38,(0o100755<<16)>>>0,true); /* -rwxr-xr-x */
+  const cdSize=46+name.length,cdOffset=30+name.length+data.length;
+  const end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,1,true);end.setUint16(10,1,true);
+  end.setUint32(12,cdSize,true);end.setUint32(16,cdOffset,true);
+  return new Blob([local.buffer,name,data,central.buffer,name,end.buffer],{type:"application/zip"});
+}
+function anDownloadChecker(osKey){
+  const f=anCheckerScript(osKey);
+  const zipped=osKey==="mac"||osKey==="linux";
+  const blob=zipped?anMakeCheckerZip(f.name,f.body):new Blob([f.body],{type:f.type});
+  const dlName=zipped?"FrameForge-exact-specs-checker.zip":f.name;
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download=dlName;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+  anState.checkerDownloaded=true;
+  anAutoStep(1);
+  $("anFinishBtn").hidden=false;
+  const openHow=osKey==="win"?"<b>double-click it</b> in your Downloads"
+    :osKey==="mac"?"<b>double-click the zip</b> in your Downloads to unzip it, then <b>double-click the checker</b> inside (if macOS asks, right-click it → Open → Open)"
+    :"<b>unzip it</b> from your Downloads, then <b>double-click the checker</b> inside (if it opens as text, right-click it → Run as a program / Allow launching)";
+  $("anAutoStatus").innerHTML="<b>Checker downloaded.</b> Now "+openHow+", approve its prompt — it only checks system specs — then come back to this tab. Your exact CPU, RAM, motherboard and storage will fill in automatically (allow clipboard access if the browser asks; if nothing appears, press <b>fill my specs now</b> above).";
+  return f;
+}
+function anLooksLikeSpecs(t){
+  return /FrameForge exact specs|Win32_|BaseBoard|Card name\s*:|system_profiler|SPHardwareDataType|Model name\s*:|VGA compatible controller|Processor\s*:/i.test(t||"");
+}
+async function anTryClipboardImport(manual){
+  if(anState.exactImported)return true;
+  if(!navigator.clipboard||!navigator.clipboard.readText){
+    if(manual)$("anAutoStatus").innerHTML="This browser will not let the page read the clipboard. After the checker runs, just <b>paste anywhere on this page (Ctrl+V)</b> — your specs fill in automatically. Or open <b>Advanced / manual options</b> below and drop in <b>FrameForge-specs.txt</b> from your Desktop.";
+    return false;
+  }
+  try{
+    const text=await navigator.clipboard.readText();
+    if(text&&anLooksLikeSpecs(text)){
+      const key=text.length+":"+text.slice(0,80);
+      if(key!==anState.lastImportKey){
+        anState.lastImportKey=key;
+        anParseExactText(text,"the checker (automatic)");
+        return true;
+      }
+    }
+    if(manual)$("anAutoStatus").innerHTML="<b>Not copied yet.</b> Open the downloaded checker and approve it first — it copies your specs for you — then press fill-my-specs again.";
+  }catch(e){
+    if(manual)$("anAutoStatus").innerHTML="The browser blocked clipboard reading. No problem: after the checker runs, <b>paste anywhere on this page (Ctrl+V)</b> and your specs fill in automatically — or drop <b>FrameForge-specs.txt</b> from your Desktop into Advanced / manual options below.";
+  }
+  return false;
+}
 async function anScan(){
   const btn=$("analyzeBtn");
+  /* One click, fully automatic: with the client's Allow (and the exact-specs
+     box ticked), download the checker for their OS in the same click, so all
+     they do next is double-click it and come back. No commands, ever. */
+  const os=anDetectOs();
+  const wantExact=$("anAutoExact")&&$("anAutoExact").checked;
+  if(wantExact&&os.key&&!anState.exactImported)anDownloadChecker(os.key);
+  else if(wantExact&&!os.key)
+    $("anAutoStatus").innerHTML="On phones/tablets the browser scan above is the automatic check — exact CPU / RAM / motherboard need the checker on a Windows, Mac or Linux computer.";
+  anAutoStep(wantExact&&os.key?1:0);
   btn.disabled=true;$("analyzeBtnTxt").textContent="Scanning — as you allowed…";
   $("scanSteps").hidden=false;
   document.querySelectorAll("#scanSteps li").forEach(li=>li.className="");
@@ -4335,7 +4451,7 @@ function anRender(sourceLabel){
   const psu=anPsu(b),mobile=f.sys&&f.sys.mobile;
   const ex=f.exact||anState.exact;
   $("analyzeStatus").innerHTML="<b>"+esc(sourceLabel)+".</b> Analysis uses <b>"+esc(ex&&ex.cpuName?ex.cpuName:b.cpu.name)+
-    "</b> ("+(ex&&ex.cpuName?"exact model from your OS report":"matched from measured cores + speed test — use Exact Specs above for the exact model")+") + <b>"+esc(b.gpu.name)+"</b>, "+
+    "</b> ("+(ex&&ex.cpuName?"exact model from the checker":"matched from measured cores + speed test — open the checker for the exact model")+") + <b>"+esc(b.gpu.name)+"</b>, "+
     b.ram+" GB RAM ("+$("anCfgSel").selectedOptions[0].textContent.toLowerCase()+"), "+
     $("anStorageSel").selectedOptions[0].textContent+", at "+b.res+"p High settings.";
 
@@ -4364,7 +4480,7 @@ function anRender(sourceLabel){
     s:(exactGpuList
         ?"Every graphics adapter in your report, integrated included. FPS uses the strongest, <b>"+esc(b.gpu.name)+"</b>"+(b.gpu.vram?" · "+b.gpu.vram+" GB "+esc(b.gpu.vramType):" · shared memory")+". "
         :f.software?"The browser is rendering in software — enable hardware acceleration, and check the display cable is in the GPU, not the motherboard. "
-        :f.gpuUnknown?"This browser hides the GPU model, so a GTX 1650-class placeholder is used. Gather exact specs above, or pick your exact GPU below. "
+        :f.gpuUnknown?"This browser hides the GPU model, so a GTX 1650-class placeholder is used. Run the checker above, or pick your exact GPU below. "
         :"Matched in the catalog as <b>"+esc(b.gpu.name)+"</b>"+(b.gpu.vram?" · "+b.gpu.vram+" GB "+esc(b.gpu.vramType):" · shared memory")+". ")
       +(otherGpus.length?"Also detected on this device: <b>"+otherGpus.map(g=>esc(g.name)+" ("+esc(g.roles[0].toLowerCase())+")").join(", ")+
         "</b> — the stronger card above is used for FPS. ":"")
@@ -4379,7 +4495,7 @@ function anRender(sourceLabel){
       v:f.appleChip?esc(f.detectedGpu.replace(/\s*\(.*$/,""))+" (Apple silicon)":(f.threads?f.threads+" logical processors (exact thread count)":"Cores not reported"),
       s:"Exact CPU model is blocked from websites by the browser. Speed test (median of 3): "+(f.bench?f.bench.perSec.toFixed(1):"—")+
         "M ops/sec → closest class <b>"+esc(b.cpu.name)+"</b> ("+b.cpu.cores+"C/"+b.cpu.threads+"T, boost "+
-        b.cpu.boost+" GHz, "+esc(b.cpu.socket)+"). Run the <b>Exact Specs</b> importer above to replace this guess with your real CPU."};
+        b.cpu.boost+" GHz, "+esc(b.cpu.socket)+"). Open the downloaded checker above and your real CPU replaces this guess automatically."};
   const ramCard=ex2&&ex2.ramGB
     ?{pill:'<span class="pill ok">Exact — your report</span>',v:ex2.ramText||(ex2.ramGB+" GB"),
       s:"Read from your report: <b>"+ex2.ramGB+" GB total</b>"+
@@ -4389,24 +4505,24 @@ function anRender(sourceLabel){
         (ex2.ramSticks===1?". One stick = single channel: adding a matching second stick is usually a free 10–30% FPS.":".")}
     :f.devMem>=8
     ?{pill:'<span class="pill est">Partial</span>',v:b.ram+" GB used for analysis",
-      s:"Browser reports only “8 GB or more” (capped for privacy) — exact size, speed and stick count are blocked. "+b.ram+" GB is assumed; the <b>Exact Specs</b> importer above reads the real modules."}
+      s:"Browser reports only “8 GB or more” (capped for privacy) — exact size, speed and stick count are blocked. "+b.ram+" GB is assumed; the checker above reads the real modules automatically."}
     :f.devMem>0
     ?{pill:'<span class="pill est">Partial</span>',v:"About "+f.devMem+" GB reported",
-      s:"Browser memory report is approximate and says nothing about speed or sticks. Analysis uses "+b.ram+" GB — gather exact specs above for the real modules."}
+      s:"Browser memory report is approximate and says nothing about speed or sticks. Analysis uses "+b.ram+" GB — run the checker above for the real modules."}
     :{pill:'<span class="pill no">Not exposed</span>',v:b.ram+" GB assumed",
-      s:"This browser does not report installed RAM at all. Analysis assumes "+b.ram+" GB — gather exact specs above for size, speed and sticks."};
+      s:"This browser does not report installed RAM at all. Analysis assumes "+b.ram+" GB — run the checker above for size, speed and sticks."};
   const moboCard=ex2&&ex2.mobo
     ?{k:"Motherboard",pill:'<span class="pill ok">Exact — your report</span>',v:ex2.mobo,
-      s:"Read from your OS report (BaseBoard). No website can detect this by scanning — the browser blocks it — which is why the importer above exists."+
+      s:"Read from your OS report (BaseBoard). No website can detect this by scanning — the browser blocks it — which is why the automatic checker above exists."+
         (ex2.systemModel?" System: <b>"+esc(ex2.systemModel)+"</b>.":"")}
     :{k:"Motherboard",pill:'<span class="pill no">Cannot be scanned</span>',v:"Not detectable by any website",
-      s:"Browsers give sites <b>no way</b> to read the motherboard — any site claiming to scan it is guessing. Run the one-line command in <b>Exact Specs</b> above and drop the file in: the board model is then read exactly from your own OS report."};
+      s:"Browsers give sites <b>no way</b> to read the motherboard — any site claiming to scan it is guessing. Open the downloaded checker above and come back: the board model is then read exactly from your own operating system, automatically."};
   const storageCard=ex2&&ex2.storage&&ex2.storage.length
     ?{k:"Storage",pill:'<span class="pill ok">Exact — your report</span>',v:ex2.storage.join("  ·  "),
       s:"Every drive in your report. Analysis uses "+$("anStorageSel").selectedOptions[0].textContent+
         ". "+(mobile?"":"This build wants a quality <b>"+psu.rec+" W</b> PSU (PSU model itself is printed on the unit — no software can read it).")}
     :{k:"Storage · PSU",pill:'<span class="pill no">Cannot be scanned</span>',v:"Drive model not visible to websites",
-      s:"The <b>Exact Specs</b> importer above lists every drive model + size exactly. Analysis uses "+
+      s:"The checker above lists every drive model + size exactly, automatically. Analysis uses "+
         $("anStorageSel").selectedOptions[0].textContent+" — change it below if you are on an HDD. "+
         (mobile?"":"This build wants a quality <b>"+psu.rec+" W</b> PSU; the PSU model is only printed on the unit itself.")};
   const cards=[
@@ -4557,7 +4673,7 @@ function anParseExactText(text,sourceName){
   const status=$("anPasteStatus");status.hidden=false;
   const clean=String(text||"").replace(/\0/g,"");
   if(clean.trim().length<8){
-    status.innerHTML="Nothing to read yet — drop your <b>FrameForge-specs.txt</b> / dxdiag file above, or paste the report text.";
+    status.innerHTML="Nothing to read yet — run the checker above, or paste the report text.";
     return;
   }
   const ex={source:sourceName||"pasted text",gpuNames:[],storage:[]};
@@ -4720,6 +4836,8 @@ function anParseExactText(text,sourceName){
   $("analyzeResults").hidden=false;
   const list=$("exactFound");
   if(found.length){
+    anState.exactImported=true;anAutoStep(3);$("anFinishBtn").hidden=true;
+    $("anAutoStatus").innerHTML="<b>Done — exact specs filled in automatically.</b> No commands, nothing uploaded. The full analysis below now uses your real parts.";
     list.hidden=false;
     list.innerHTML=found.map(f=>'<li><span class="tick">✓</span><span>'+f+'</span></li>').join("");
     status.innerHTML="<b>Exact specs gathered from "+esc(ex.source)+"</b> — "+found.length+
@@ -4727,7 +4845,7 @@ function anParseExactText(text,sourceName){
   }else{
     list.hidden=true;
     status.innerHTML="No CPU / GPU / RAM / motherboard / storage models found in that text. "+
-      "Use the full report file from the command above (it contains every field), or paste the complete dxdiag / msinfo32 text.";
+        "Run the automatic checker above (it gathers every field), or paste the complete dxdiag / msinfo32 text.";
   }
   anRender(found.length?"Exact specs imported":"Updated from pasted specs");
   if(found.length)$("analyzeSummary").scrollIntoView({behavior:"smooth",block:"start"});
@@ -4789,18 +4907,6 @@ $("anGpuSel").addEventListener("change",()=>{
   if(anState.scanned)anRender("Updated");
 });
 $("anPasteBtn").addEventListener("click",anParsePaste);
-document.querySelectorAll("[data-copy-cmd]").forEach(btn=>{
-  btn.addEventListener("click",async()=>{
-    const el=$(btn.dataset.copyCmd),text=el?el.textContent.trim():"";
-    let ok=false;
-    try{await navigator.clipboard.writeText(text);ok=true;}catch(e){
-      const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
-      ta.select();try{ok=document.execCommand("copy");}catch(e2){}ta.remove();}
-    const oldTxt=btn.textContent;
-    btn.textContent=ok?"Copied ✓":"Select the text and copy";
-    setTimeout(()=>{btn.textContent=oldTxt;},2200);
-  });
-});
 function anReadFile(file){
   if(!file)return;
   const status=$("anPasteStatus");status.hidden=false;
@@ -4828,7 +4934,7 @@ function anCheckerScript(os){
       "'--- RAM MODULES ---' | Out-File $o -Append; Get-CimInstance Win32_PhysicalMemory | Format-List Manufacturer,PartNumber,Capacity,Speed,ConfiguredClockSpeed,SMBIOSMemoryType,DeviceLocator | Out-File $o -Append; "+
       "'--- STORAGE ---' | Out-File $o -Append; Get-CimInstance Win32_DiskDrive | Format-List Model,Size,MediaType,InterfaceType | Out-File $o -Append; "+
       "'--- OS ---' | Out-File $o -Append; Get-CimInstance Win32_OperatingSystem | Format-List Caption,Version,OSArchitecture | Out-File $o -Append; "+
-      "Get-Content $o -Raw | Set-Clipboard; notepad $o";
+      "Get-Content $o -Raw | Set-Clipboard";
     return{name:"FrameForge-exact-specs-checker.bat",type:"text/plain",
       body:"@echo off\r\ntitle FrameForge Exact Specs Checker\r\n"+
       "echo FrameForge Exact Specs Checker\r\n"+
@@ -4839,8 +4945,8 @@ function anCheckerScript(os){
       "echo sends nothing anywhere. Close this window to cancel.\r\n"+
       "echo.\r\npause\r\n"+
       'powershell -NoProfile -ExecutionPolicy Bypass -Command "'+ps+'"\r\n'+
-      "echo.\r\necho Done. Specs copied to clipboard - paste them into FrameForge,\r\n"+
-      "echo or drop FrameForge-specs.txt from your Desktop into the page.\r\npause\r\n"};
+      "echo.\r\necho Done. Specs copied for you - now go\r\n"+
+      "echo back to the FrameForge tab - your specs fill in automatically.\r\npause\r\n"};
   }
   if(os==="ps1"){
     return{name:"FrameForge-exact-specs-checker.ps1",type:"text/plain",
@@ -4857,8 +4963,8 @@ function anCheckerScript(os){
       "'--- RAM MODULES ---' | Out-File $o -Append; Get-CimInstance Win32_PhysicalMemory | Format-List Manufacturer,PartNumber,Capacity,Speed,ConfiguredClockSpeed,SMBIOSMemoryType,DeviceLocator | Out-File $o -Append\n"+
       "'--- STORAGE ---' | Out-File $o -Append; Get-CimInstance Win32_DiskDrive | Format-List Model,Size,MediaType,InterfaceType | Out-File $o -Append\n"+
       "'--- OS ---' | Out-File $o -Append; Get-CimInstance Win32_OperatingSystem | Format-List Caption,Version,OSArchitecture | Out-File $o -Append\n"+
-      "Get-Content $o -Raw | Set-Clipboard; notepad $o\n"+
-      "Write-Host 'Done. Specs copied to clipboard - paste them into FrameForge.'\n"};
+      "Get-Content $o -Raw | Set-Clipboard\n"+
+      "Write-Host 'Done. Specs copied for you - go back to the FrameForge tab and they fill in automatically.'\n"};
   }
   if(os==="mac"){
     return{name:"FrameForge-exact-specs-checker.command",type:"text/plain",
@@ -4870,8 +4976,7 @@ function anCheckerScript(os){
       "read -p 'Press Enter to gather your exact specs... '\n"+
       "system_profiler SPHardwareDataType SPDisplaysDataType SPMemoryDataType SPStorageDataType > ~/Desktop/FrameForge-specs.txt\n"+
       "pbcopy < ~/Desktop/FrameForge-specs.txt\n"+
-      "open ~/Desktop/FrameForge-specs.txt\n"+
-      "echo 'Done. Specs copied - paste them into FrameForge, or drop the file into the page.'\n"};
+      "echo 'Done. Specs copied for you - go back to the FrameForge tab and they fill in automatically.'\n"};
   }
   return{name:"FrameForge-exact-specs-checker.sh",type:"text/plain",
     body:"#!/bin/bash\n"+
@@ -4883,28 +4988,44 @@ function anCheckerScript(os){
     "echo ---STORAGE---; lsblk -d -o NAME,MODEL,SIZE,TYPE; echo ---BOARD-RAM---; "+
     "sudo dmidecode -t baseboard -t memory 2>/dev/null; } > ~/FrameForge-specs.txt\n"+
     "cat ~/FrameForge-specs.txt\n"+
-    "echo 'Done. Paste the text above into FrameForge, or drop ~/FrameForge-specs.txt into the page.'\n"};
+    "cat ~/FrameForge-specs.txt | xclip -selection clipboard 2>/dev/null || cat ~/FrameForge-specs.txt | xsel --clipboard 2>/dev/null || true\n"+
+    "echo 'Done. Go back to the FrameForge tab - if specs were copied they fill in automatically; otherwise paste the text above anywhere on the page.'\n"};
 }
 document.querySelectorAll("[data-checker]").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-    const f=anCheckerScript(btn.dataset.checker);
-    const url=URL.createObjectURL(new Blob([f.body],{type:f.type}));
-    const a=document.createElement("a");a.href=url;a.download=f.name;
-    document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),4000);
-    const status=$("anPasteStatus");status.hidden=false;
-    status.innerHTML="<b>"+esc(f.name)+"</b> downloaded. Open it, approve its prompt, then paste (specs are copied for you) or drop <b>FrameForge-specs.txt</b> above.";
-  });
+  btn.addEventListener("click",()=>anDownloadChecker(btn.dataset.checker));
 });
+/* Automatic flow wiring: OS-matched button, finish button, and hands-free
+   import when the client returns to the tab or pastes anywhere. */
+(function(){
+  const os=anDetectOs(),btn=$("anAutoCheckerBtn");
+  if(os.key)btn.textContent="⬇ Download the checker for "+os.label+(os.key==="win"?" — then double-click it":" — unzip, then double-click it");
+  else{btn.textContent="Exact checker needs Windows, Mac or Linux";btn.disabled=true;}
+  btn.addEventListener("click",()=>{if(os.key)anDownloadChecker(os.key);});
+  $("anFinishBtn").addEventListener("click",()=>anTryClipboardImport(true));
+  const onReturn=()=>{if(anState.checkerDownloaded&&!anState.exactImported)anTryClipboardImport(false);};
+  window.addEventListener("focus",onReturn);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)onReturn();});
+  document.addEventListener("paste",e=>{
+    const t=e.clipboardData&&e.clipboardData.getData("text");
+    if(t&&anLooksLikeSpecs(t)&&!(e.target&&e.target.id==="anPaste")){
+      e.preventDefault();
+      anState.lastImportKey=t.length+":"+t.slice(0,80);
+      anParseExactText(t,"the checker (automatic)");
+    }
+  });
+})();
 $("anClearBtn").addEventListener("click",()=>{
   anState.scanned=false;anState.facts=null;anState.exact=null;
+  anState.checkerDownloaded=false;anState.exactImported=false;anState.lastImportKey="";
+  anAutoStep(0);$("anFinishBtn").hidden=true;
+  $("anAutoStatus").innerHTML="The checker is a small plain-text file you can open and read first if you like — it only lists hardware. After it runs, your specs are copied for you: just return to this tab and they fill in.";
   $("analyzeResults").hidden=true;$("scanSteps").hidden=true;
   $("exactFound").hidden=true;$("exactFound").innerHTML="";
   $("anPaste").value="";$("anPasteStatus").hidden=true;
-  $("analyzeBtnTxt").textContent="Allow & scan this device";
+  $("analyzeBtnTxt").textContent="Allow & scan my PC";
   $("permissionTitle").textContent="Your permission first — we only check your system specs, nothing else";
-  $("permissionText").innerHTML="Nothing has been scanned yet, and nothing will be until you press <b>Allow &amp; scan this device</b>. We only check system specs (the parts listed below) — no files, no browsing, no personal data, and <b>no upload</b>: results stay in this tab.";
-  $("analyzeStatus").innerHTML="Cleared — gathered specs are gone from this tab. Nothing was uploaded or saved. Press <b>Allow &amp; scan this device</b> to start again.";
+  $("permissionText").innerHTML="Nothing has been scanned yet, and nothing will be until you press <b>Allow</b>. We only check system specs (the parts listed below) — no files, no browsing, no personal data, and <b>no upload</b>: results stay in this tab. The checker file also asks your permission before it reads anything, and it only lists hardware.";
+  $("analyzeStatus").innerHTML="Cleared — gathered specs are gone from this tab. Nothing was uploaded or saved. Press <b>Allow &amp; scan my PC</b> to start again.";
 });
 $("anLoadBtn").addEventListener("click",anLoadIntoBuilder);
 </script>
