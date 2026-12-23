@@ -108,6 +108,7 @@ window.photoSrc=function(key){
   --label-ink:#a8b3c0; --hover-bg:#1b2430; --range-accent:#e8930c;
   --btn-bg:linear-gradient(135deg,#0e9b7f,#075e4f 58%,#b96f00 135%); }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);
   font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.5;
@@ -117,7 +118,8 @@ button,select,input{min-height:40px;font:inherit}
 .hero{background:var(--hero);color:#ecf6f1;border-radius:0 0 28px 28px;padding:34px 0 26px;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;inset:0;opacity:.16;pointer-events:none;
   background-image:repeating-linear-gradient(115deg,rgba(94,234,212,.35) 0 2px,transparent 2px 34px);
-  background-size:auto;mask-image:radial-gradient(70% 90% at 80% 0%,#000,transparent)}
+  background-size:auto;-webkit-mask-image:radial-gradient(70% 90% at 80% 0%,#000,transparent);
+  mask-image:radial-gradient(70% 90% at 80% 0%,#000,transparent)}
 .hero .wrap{padding-bottom:0;position:relative;z-index:1}
 .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 h1{font-family:"Chakra Petch",sans-serif;font-size:clamp(1.7rem,4.5vw,2.9rem);line-height:1.12;margin:0 0 10px;max-width:16ch}
@@ -220,9 +222,8 @@ footer{color:var(--muted);font-size:.86rem;margin-top:40px;border-top:1px solid 
 body{background:var(--body-bg);background-attachment:fixed}
 .hero{border-bottom:4px solid #e8930c;box-shadow:0 24px 50px rgba(0,20,60,.35)}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(112deg,transparent 30%,rgba(255,255,255,.20) 45%,transparent 58%);
-  transform:translateX(-70%);animation:heroShine 7s ease-in-out infinite}
-@keyframes heroShine{0%,55%{transform:translateX(-70%)}85%,100%{transform:translateX(70%)}}
+  background:radial-gradient(640px 320px at 86% 0%,rgba(255,255,255,.16),transparent 65%),
+    radial-gradient(520px 300px at 4% 110%,rgba(94,234,212,.10),transparent 65%)}
 .hero h1{text-shadow:0 3px 18px rgba(0,0,0,.45)}
 .hero h1 .rw{color:#ffb02e}.hero h1 .bw{color:#5eead4}
 .hero p{color:#d9ede4}
@@ -844,10 +845,10 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;bord
 }
 
 /* ===== Analyze My System ===== */
-#panel-analyze::before{ /* vertical scan beams sweeping across, slate + amber */
-  background-image:repeating-linear-gradient(90deg,rgba(110,150,190,.10) 0 2px,transparent 2px 34px),
-    radial-gradient(640px 340px at 50% 0%,rgba(232,147,12,.10),transparent 65%);
-  animation:patSlide 12s linear infinite}
+#panel-analyze::before{ /* soft corner glows only — no vertical scan beams/lines */
+  background-image:radial-gradient(640px 340px at 50% 0%,rgba(232,147,12,.10),transparent 65%),
+    radial-gradient(720px 380px at 4% 8%,rgba(74,116,160,.12),transparent 65%),
+    radial-gradient(560px 320px at 96% 12%,rgba(46,196,166,.08),transparent 65%)}
 .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}
 .hero-cta .btn{font-size:1.02rem;padding:12px 22px;border-radius:999px;display:inline-flex;align-items:center;gap:9px}
 .hero-cta .btn .ico{width:1.25em;height:1.25em}
@@ -938,6 +939,37 @@ textarea.spec-paste::placeholder{color:var(--field-ph)}
 .auto-check{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:11px 13px;
   border:1px solid var(--line);border-radius:12px;background:var(--panel2);cursor:pointer;font-size:.93rem;line-height:1.45}
 .auto-check input{width:20px;height:20px;flex:0 0 20px;margin-top:1px;accent-color:var(--accent)}
+.client-report-card{margin-top:16px;border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.client-report-card h3{margin-bottom:6px}
+.report-lede{color:var(--muted);margin-top:0;line-height:1.55}
+.report-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px;margin:14px 0}
+.report-stat{border:1px solid var(--line);border-radius:14px;background:var(--panel2);padding:12px 14px;min-width:0}
+.report-stat .rk{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.report-stat .rv{font-family:"Chakra Petch",sans-serif;font-size:1.65rem;font-weight:800;line-height:1.15;margin-top:3px}
+.report-stat .rs{font-size:.86rem;color:var(--muted);line-height:1.4}
+.report-columns{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;margin-top:16px}
+.report-columns h4{font-family:"Chakra Petch",sans-serif;margin:0 0 9px;font-size:1rem}
+.report-list,.queue-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.report-item,.queue-item{border:1px solid var(--line);border-radius:14px;background:var(--panel2);padding:12px 14px;min-width:0}
+.report-item-head,.queue-item-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 12px}
+.report-id{font-family:"JetBrains Mono",monospace;font-weight:800;overflow-wrap:anywhere}
+.report-meta{color:var(--muted);font-size:.84rem}
+.report-specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:7px 14px;margin-top:10px;font-size:.9rem;line-height:1.45}
+.report-specs b{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.report-specs span{overflow-wrap:anywhere}
+.report-missing{margin-top:10px;font-size:.9rem;line-height:1.5;color:var(--muted)}
+.report-missing b{color:var(--ink)}
+.queue-item p{margin:6px 0 0;color:var(--muted);font-size:.9rem;line-height:1.5;overflow-wrap:anywhere}
+.queue-item p b{color:var(--ink)}
+.status-chip{display:inline-flex;align-items:center;border-radius:999px;padding:3px 9px;font-size:.7rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.status-chip.ok{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good);border:1px solid color-mix(in srgb,var(--good) 45%,transparent)}
+.status-chip.queue{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 45%,transparent)}
+.status-chip.unknown{background:color-mix(in srgb,var(--bad) 12%,transparent);color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 40%,transparent)}
+.report-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.report-actions .btn{border-radius:999px}
+.report-actions .btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+.report-empty{border:1px dashed var(--line);border-radius:14px;padding:13px 14px;color:var(--muted);line-height:1.5;background:var(--panel2)}
+@media(max-width:820px){.report-columns{grid-template-columns:1fr}}
 details.advanced-specs{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel2)}
 details.advanced-specs summary{cursor:pointer;font-weight:700;color:var(--muted)}
 details.advanced-specs summary:hover{color:var(--ink)}
@@ -1083,7 +1115,7 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
 <!-- ============ ANALYZE MY SYSTEM ============ -->
 <section class="panel" id="panel-analyze">
   <h2>Analyze My System — what is inside this device?</h2>
-  <p class="lede">Press the button and FrameForge scans <b>this device</b>: every graphics card it can reach (integrated <b>and</b> dedicated), processor cores and speed class, memory report, display, operating system and connection — then tells you <b>which components you have, what to improve first, and which of the 180 games you can run</b> and at what FPS. For the <b>exact CPU model, RAM size/speed/sticks, motherboard and storage model</b> — which browsers block every website from reading directly — the same one click also downloads a small checker for your system. Open it, come back, and your exact specs fill in <b>automatically</b> (your browser may ask permission to read the copied specs — press Allow). No commands to copy or type, nothing uploaded or saved.</p>
+  <p class="lede">Press the button and FrameForge scans <b>this device</b>: every graphics card it can reach (integrated <b>and</b> dedicated), processor cores and speed class, memory report, display, operating system and connection — then tells you <b>which components you have, what to improve first, and which of the 180 games you can run</b> and at what FPS. For the <b>exact CPU model, RAM size/speed/sticks, motherboard and storage model</b> — which browsers block every website from reading directly — the same one click also downloads a small checker for your system. Open it, come back, and your exact specs fill in <b>automatically</b> (your browser may ask permission to read the copied specs — press Allow). No commands to copy or type. A client specs report is created in this tab, and any exact model missing from the catalog is queued for update; nothing is uploaded unless you download or copy that report yourself.</p>
 
   <div class="card">
     <div class="analyze-hero">
@@ -1099,7 +1131,7 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
       <div class="permission-grid">
         <div><b>With your Allow, the scan reads:</b> integrated + dedicated GPU names, CPU thread count + a 1-second speed test, browser memory report, display size/refresh, OS/browser, battery and connection type.</div>
         <div><b>The browser alone cannot read</b> exact CPU model, RAM sticks/speed, motherboard or storage model — it blocks every website. That is why the same click downloads the checker: double-click it and those exact parts fill in automatically.</div>
-        <div><b>Privacy:</b> everything stays in this tab — nothing is uploaded, saved or sent anywhere. Close the tab or press Clear and it is gone.</div>
+        <div><b>Privacy:</b> the scan and client report stay in this tab — nothing is uploaded or sent anywhere automatically. Download or copy the report only if you choose to share it; close the tab or press Clear and it is gone.</div>
       </div>
       <label class="auto-check"><input type="checkbox" id="anAutoExact" checked>
         <span><b>Also get my exact CPU, RAM, motherboard &amp; storage (recommended).</b>
@@ -1152,6 +1184,29 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
         <button type="button" class="btn secondary" id="anPasteBtn">Gather exact specs from pasted text</button>
       </div>
     </details>
+  </div>
+
+  <div class="card client-report-card" id="clientReportCard" hidden>
+    <h3>Client specs report &amp; catalog update queue</h3>
+    <p class="report-lede">Every completed scan or imported checker report creates a client specs report here. FrameForge checks each exact model against the catalog: models already listed are marked covered, and exact models that are missing are added to the update queue with the closest class currently used for FPS.</p>
+    <div class="report-summary" id="clientReportSummary"></div>
+    <div class="report-columns">
+      <div>
+        <h4>Client reports in this tab</h4>
+        <ul class="report-list" id="clientReportList"></ul>
+      </div>
+      <div>
+        <h4>Catalog updates queued</h4>
+        <div id="catalogQueueBox"></div>
+      </div>
+    </div>
+    <div class="report-actions">
+      <button type="button" class="btn" id="downloadClientReportsBtn">Download all client reports (.json)</button>
+      <button type="button" class="btn secondary" id="downloadCatalogUpdatesBtn">Download catalog update packet (.json)</button>
+      <button type="button" class="btn secondary" id="copyClientReportBtn">Copy report summary</button>
+      <button type="button" class="btn secondary" id="nextClientReportBtn">Start next client report</button>
+    </div>
+    <p class="note" id="clientReportStatus" aria-live="polite" style="margin-top:14px">Reports stay in this tab until you download or copy them — nothing is sent automatically. Send the catalog update packet to the FrameForge maintainer so the missing exact models can be verified, added and pushed in the next catalog update. <b>Clear gathered specs</b> also wipes this queue.</p>
   </div>
 
   <div id="analyzeResults" hidden>
@@ -1626,7 +1681,7 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
     <div>
       <h3>Catalog coverage</h3>
       <ul class="footer-list">
-        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><span><b>AMD or Intel</b> — 49 AMD and 71 Intel processors, matched with their motherboards</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><span><b>AMD or Intel</b> — 49 AMD and 72 Intel processors, matched with their motherboards</span></li>
         <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><span><b>180 games</b> — 108 modern + 72 old-gen classics — calculated at Low, Medium and High settings from measured benchmark data</span></li>
         <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><span>Legacy-to-current GPUs, <b>DDR2–DDR5</b> memory and real product photography throughout</span></li>
       </ul>
@@ -1739,12 +1794,14 @@ cpu("AMD Ryzen 5 7530U (laptop)","Laptop CPU",6,12,2.0,4.5,"16 MB L3","FP6 (sold
 cpu("AMD Ryzen 7 7840HS (laptop)","Laptop CPU",8,16,3.8,5.1,"16 MB L3","FP8 (soldered)",45,"Radeon 780M","DDR5 / LPDDR5x",108,"— (laptop)"),
 cpu("AMD Ryzen 9 7945HX (laptop)","Laptop CPU",16,32,2.5,5.4,"64 MB L3","FL1 (soldered)",55,"Radeon 610M","DDR5",124,"— (laptop)"),
 cpu("Intel Core i5-12500H (laptop)","Laptop CPU",12,16,2.5,4.5,"18 MB L3","BGA (soldered)",45,"Iris Xe 80EU","DDR4 / DDR5",96,"— (laptop)"),
+cpu("Intel Core i5-13420H (laptop)","Laptop CPU",8,12,2.1,4.6,"12 MB L3","BGA (soldered)",45,"UHD Graphics 48EU","DDR4 / DDR5",88,"— (laptop)"),
 cpu("Intel Core i7-13700H (laptop)","Laptop CPU",14,20,2.4,5.0,"24 MB L3","BGA (soldered)",45,"Iris Xe 96EU","DDR5 / LPDDR5",110,"— (laptop)"),
 cpu("Intel Core i9-13900HX (laptop)","Laptop CPU",24,32,2.2,5.4,"36 MB L3","BGA (soldered)",55,"UHD 770","DDR5",126,"— (laptop)"),
 cpu("Intel Core Ultra 7 155H (laptop)","Laptop CPU",16,22,1.4,4.8,"24 MB L3","BGA (soldered)",28,"Arc 8 Xe-cores","LPDDR5x",104,"— (laptop)")
 ];
 const GPUS=[
 /* Integrated */
+gpu("Intel UHD Graphics 48EU (integrated)","Integrated",0,"Shared RAM","—","48 EU / 384 shaders",1.40,0,"No",9,true),
 gpu("Intel Iris Xe 96EU (integrated)","Integrated",0,"Shared RAM","—","768 shaders",1.35,0,"No",22,true),
 gpu("AMD Radeon Vega 7 (integrated)","Integrated",0,"Shared RAM","—","7 CU / 448 shaders",1.9,0,"No",24,true),
 gpu("AMD Radeon 780M (integrated)","Integrated",0,"Shared RAM","—","12 CU / 768 shaders",2.7,0,"Basic",38,true),
@@ -1846,6 +1903,7 @@ ramk("8 GB DDR4-2666 (1×8)","DDR4",8,"DDR4",2666,19,"Single","21.3 GB/s",48),
 ramk("16 GB DDR4-2666 (2×8)","DDR4",16,"DDR4",2666,16,"Dual","42.7 GB/s",72),
 ramk("16 GB DDR4-3000 (2×8)","DDR4",16,"DDR4",3000,16,"Dual","48.0 GB/s",78),
 ramk("16 GB DDR4-3200 (2×8)","DDR4",16,"DDR4",3200,16,"Dual","51.2 GB/s",82),
+ramk("24 GB DDR4-3200 (16+8)","DDR4",24,"DDR4",3200,22,"Dual (16+8)","51.2 GB/s",84),
 ramk("16 GB DDR4-3600 (2×8)","DDR4",16,"DDR4",3600,16,"Dual","57.6 GB/s",88),
 ramk("32 GB DDR4-3200 (2×16)","DDR4",32,"DDR4",3200,16,"Dual","51.2 GB/s",90),
 ramk("32 GB DDR4-3600 (2×16)","DDR4",32,"DDR4",3600,16,"Dual","57.6 GB/s",95),
@@ -1917,6 +1975,7 @@ fank("200 mm big quiet PWM","Case Fan",200,"300–800","110 CFM","23 dBA","FDB",
 ];
 
 const MOTHERBOARDS=[
+{name:"LENOVO LNVNB161216",series:"Laptop Motherboard — Intel",spec:"BGA (soldered) · Intel Core i5-13420H · DDR4-3200 · Lenovo laptop system board",goes:"Lenovo laptop with Core i5-13420H + DDR4",idx:70},
 {name:"B450 Tomahawk class",series:"AM4 Motherboard",spec:"AM4 · DDR4 · PCIe 3.0 · Ryzen 1000–5000 (BIOS update)",goes:"Ryzen 3/5/7/9 AM4 + DDR4",idx:62},
 {name:"B550 Gaming class",series:"AM4 Motherboard",spec:"AM4 · DDR4 · PCIe 4.0 GPU + NVMe · Ryzen 3000–5000",goes:"Ryzen 5 5600 / 5800X3D + DDR4-3600",idx:78},
 {name:"X570 Aorus class",series:"AM4 Motherboard",spec:"AM4 · DDR4 · PCIe 4.0 everywhere · strong VRM",goes:"Ryzen 9 5900X/5950X + DDR4",idx:84},
@@ -4042,7 +4101,8 @@ renderLaptops();
    Exact CPU model / motherboard / PSU / storage model are never exposed to
    websites, so those are matched to catalog models and the user can correct them. */
 const anState={scanned:false,facts:null,gpuObj:null,gpuCatalogIdx:0,cpuCatalogIdx:0,exact:null,
-  checkerDownloaded:false,exactImported:false,lastImportKey:""};
+  checkerDownloaded:false,exactImported:false,lastImportKey:"",
+  clientReports:[],catalogQueue:[],currentReportId:"",awaitingNextClient:false};
 const anNorm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 const anClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const anDelay=ms=>new Promise(r=>setTimeout(r,ms));
@@ -4087,6 +4147,10 @@ function anMatchGpu(detected){
   }
   if(/uhd graphics (6|7)\d\d|hd graphics|uhd graphics/.test(low)){
     const n=(/(\d{3})/.exec(low)||[])[1]||"";
+    if(!n||/48\s*eu|13th gen/.test(low)){
+      const i=closest("Intel UHD Graphics 48EU (integrated)");
+      return{obj:GPUS[i],catalogIdx:i,exact:/48\s*eu|13th gen/.test(low)};
+    }
     const idx=n==="770"?16:n==="750"?15:n==="730"?13:n==="630"?11:n==="620"?10:9;
     return synth(raw+" (integrated)",idx,"Intel Iris Xe 96EU (integrated)",0,true);
   }
@@ -4134,6 +4198,35 @@ function anMatchCpuClass(threads,estIdx){
     const score=Math.abs(p.idx-estIdx)*2+Math.abs(p.threads-threads)*2.2+
       (/laptop|soldered/i.test(p.socket)?7:0);
     if(!best||score<best.score)best={obj:p,catalogIdx:i,score:score};
+  });
+  return best;
+}
+function anClosestCpuClass(cpuName,cores,threads){
+  const name=String(cpuName||""),low=name.toLowerCase();
+  const brand=/amd|ryzen|threadripper|athlon/.test(low)?"amd":
+    /intel|core|xeon|pentium|celeron/.test(low)?"intel":"";
+  const tierMatch=/(?:core\s+)?i([3579])\b|ryzen\s+([3579])\b/i.exec(name);
+  const tier=tierMatch?+(tierMatch[1]||tierMatch[2]):0;
+  const modelMatch=/\b(\d{4,5})([a-z]{0,3})\b/i.exec(name);
+  const model=modelMatch?+modelMatch[1]:0,suffix=modelMatch?modelMatch[2].toUpperCase():"";
+  const laptop=/^(H|HS|HX|U|P|G[147])$/.test(suffix)||/laptop|mobile/.test(low);
+  let best=null;
+  CPUS.forEach((p,i)=>{
+    const pLow=p.name.toLowerCase();
+    const pBrand=/^amd/.test(pLow)?"amd":/^intel/.test(pLow)?"intel":"";
+    const pTierMatch=/(?:core\s+)?i([3579])\b|ryzen\s+([3579])\b/i.exec(p.name);
+    const pTier=pTierMatch?+(pTierMatch[1]||pTierMatch[2]):0;
+    const pModelMatch=/\b(\d{4,5})([a-z]{0,3})\b/i.exec(p.name);
+    const pModel=pModelMatch?+pModelMatch[1]:0;
+    const pLaptop=/laptop|soldered/i.test(p.name+" "+p.socket);
+    let score=0;
+    if(brand)score+=brand===pBrand?45:-45;
+    if(tier&&pTier)score+=tier===pTier?28:-Math.abs(tier-pTier)*13;
+    if(model&&pModel)score-=Math.min(34,Math.abs(model-pModel)/95);
+    if(laptop===pLaptop)score+=26;else score-=18;
+    if(cores)score-=Math.abs(p.cores-cores)*2.4;
+    if(threads)score-=Math.abs(p.threads-threads)*1.5;
+    if(!best||score>best.score)best={obj:p,catalogIdx:i,score:score};
   });
   return best;
 }
@@ -4410,6 +4503,7 @@ async function anScan(){
     $("anStorageSel").value="nvme3";
     $("anResSel").value=String(nativeRes);
     anSetStep("games","done");
+    anBeginClientReport(anState.awaitingNextClient);
     $("analyzeResults").hidden=false;
     anRender("Scan complete");
     $("analyzeSummary").scrollIntoView({behavior:"smooth",block:"start"});
@@ -4436,6 +4530,386 @@ function anPsu(b){
   const load=Math.round((b.cpu.tdp||0)+(b.gpu.tdp||0)+60);
   return{load:load,rec:Math.max(450,Math.ceil(load*1.4/50)*50)};
 }
+/* ---------- CLIENT SPECS REPORTS + CATALOG UPDATE QUEUE ----------
+   Every scan/import creates or updates one anonymous client report in this
+   tab. Exact models are checked against the catalog; missing exact models
+   are deduplicated into an update packet the client/owner can download or
+   copy and send for verification and the next catalog push. Nothing is
+   uploaded automatically and no benchmark value is invented for a missing
+   part — the packet records the closest class currently used for FPS. */
+function anHashText(s){
+  let h=2166136261;const str=String(s||"");
+  for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}
+  return ("0000000"+(h>>>0).toString(16)).slice(-8).toUpperCase();
+}
+function anBeginClientReport(forceNew){
+  if(forceNew||!anState.currentReportId){
+    const now=new Date(),pad=n=>String(n).padStart(2,"0");
+    anState.currentReportId="FF-"+now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+"-"+
+      pad(now.getHours())+pad(now.getMinutes())+pad(now.getSeconds())+"-"+
+      anHashText(now.toISOString()+"|"+Math.random()+"|"+anState.clientReports.length);
+  }
+  anState.awaitingNextClient=false;
+  return anState.currentReportId;
+}
+function anFindCatalogName(list,name){
+  const target=anNorm(name);
+  if(!target)return null;
+  return (list||[]).find(p=>{
+    const candidate=anNorm(p&&p.name);
+    return candidate&&(candidate===target||
+      (candidate.length>=6&&target.includes(candidate))||
+      (target.length>=6&&candidate.includes(target)));
+  })||null;
+}
+function anRamClassMatch(ex,b){
+  const type=(ex&&ex.ramType)||((b.cpu.mem.match(/DDR[2345]/)||[])[0]||"");
+  const sticks=(ex&&ex.ramSticks)||(b.cfg==="quad"?4:b.cfg==="dual"?2:1);
+  const speed=(ex&&ex.ramSpeed)||0;
+  let best=null;
+  RAMKITS.forEach(p=>{
+    let score=0;
+    if(p.cap===b.ram)score+=45;else score-=Math.min(35,Math.abs(p.cap-b.ram));
+    if(type&&p.type===type)score+=30;else if(type)score-=25;
+    if(speed)score+=p.speed===speed?25:-Math.min(22,Math.abs(p.speed-speed)/100);
+    const pSticks=/4 sticks|4×/.test(p.channels+p.name)?4:/single/i.test(p.channels)?1:2;
+    if(pSticks===sticks)score+=14;else score-=8;
+    if(!best||score>best.score)best={obj:p,score:score,exact:p.cap===b.ram&&(!type||p.type===type)&&(!speed||p.speed===speed)&&pSticks===sticks};
+  });
+  return best;
+}
+function anClosestBoardClass(b){
+  if(!b||!b.cpu||/laptop|soldered/i.test(b.cpu.socket||""))return null;
+  return MOTHERBOARDS.find(p=>p.spec.includes(b.cpu.socket))||null;
+}
+function anCatalogEntry(category,detected,status,catalogMatch,known,requiredToAdd){
+  return{category:category,detected:detected||"",status:status,
+    catalogMatch:catalogMatch||"",known:known||{},requiredToAdd:requiredToAdd||[]};
+}
+function anBuildClientReport(sourceLabel,b,metrics,existing){
+  const f=anState.facts||{},ex=f.exact||anState.exact||null;
+  const now=new Date().toISOString();
+  const entries=[];
+
+  /* CPU */
+  const cpuDetected=(ex&&ex.cpuName)||(f.appleChip?String(f.detectedGpu||"").replace(/\s*\(.*$/,""):"");
+  const cpuLaptopHit=cpuDetected?LAPTOPS.find(l=>anNorm(l.cpu).includes(
+    anNorm(cpuDetected.replace(/^(Intel|AMD)\s+/i,"")))):null;
+  const cpuKnown={details:(ex&&ex.cpuCores)||(f.threads?f.threads+" logical processors":""),
+    selectedCatalogClass:b.cpu.name,selectedClassIndex:b.cpu.idx,
+    seenInLaptopCatalog:cpuLaptopHit?cpuLaptopHit.name+" ("+cpuLaptopHit.cpu+")":""};
+  if(ex&&ex.cpuName&&ex.cpuCatalog)
+    entries.push(anCatalogEntry("CPU",cpuDetected,"in-catalog",ex.cpuCatalogName||b.cpu.name,cpuKnown,[]));
+  else if(cpuDetected)
+    entries.push(anCatalogEntry("CPU",cpuDetected,"missing-from-catalog",b.cpu.name,cpuKnown,
+      ["cores/threads","base/boost clock","socket","memory support","TDP","measured benchmark index"]));
+  else
+    entries.push(anCatalogEntry("CPU","Exact CPU model not read","unknown",b.cpu.name,cpuKnown,[]));
+
+  /* Every GPU, integrated included */
+  let gpuRows=[];
+  if(ex&&ex.gpuMatches&&ex.gpuMatches.length)gpuRows=ex.gpuMatches;
+  else if(ex&&ex.gpuNames&&ex.gpuNames.length)gpuRows=ex.gpuNames.map(n=>{
+    const m=anMatchGpu(n);return{detected:n,catalogName:m.obj.name,exact:!!m.exact,
+      synthetic:!!m.synthetic,unknown:!!m.unknown,provisionalIndex:m.obj.idx};});
+  else if(f.allGpus&&f.allGpus.length)gpuRows=f.allGpus.map(g=>({detected:g.name,
+    catalogName:g.match.obj.name,exact:!!g.match.exact,synthetic:!!g.match.synthetic,
+    unknown:!!g.match.unknown,provisionalIndex:g.match.obj.idx,roles:g.roles}));
+  else if(f.detectedGpu&&!f.software){const m=anMatchGpu(f.detectedGpu);
+    gpuRows=[{detected:f.detectedGpu,catalogName:m.obj.name,exact:!!m.exact,
+      synthetic:!!m.synthetic,unknown:!!m.unknown,provisionalIndex:m.obj.idx}];}
+  if(gpuRows.length)gpuRows.forEach(g=>{
+    const known={closestCatalogClass:g.catalogName,provisionalIndex:g.provisionalIndex,
+      roles:g.roles||[]};
+    entries.push(anCatalogEntry("GPU",g.detected,
+      g.exact?"in-catalog":g.unknown?"unknown":"missing-from-catalog",
+      g.catalogName,known,
+      g.exact?[]:["VRAM size/type","memory bus","core count","boost clock","TGP/TDP","measured benchmark index"]));
+  });
+  else entries.push(anCatalogEntry("GPU","Exact GPU model not read","unknown",b.gpu.name,
+    {selectedCatalogClass:b.gpu.name},[]));
+
+  /* RAM configuration + exact module part numbers */
+  const ramMatch=anRamClassMatch(ex,b);
+  const ramPartNumbers=(ex&&ex.ramPartNumbers)||[];
+  const ramKnown={configuration:(ex&&ex.ramText)||(b.ram+" GB"),
+    totalGB:(ex&&ex.ramGB)||b.ram,sticks:(ex&&ex.ramSticks)||(b.cfg==="quad"?4:b.cfg==="dual"?2:1),
+    type:(ex&&ex.ramType)||"",speedMTs:(ex&&ex.ramSpeed)||0,
+    manufacturers:(ex&&ex.ramManufacturers)||[],partNumbers:ramPartNumbers,
+    closestCatalogClass:ramMatch?ramMatch.obj.name:""};
+  if(ex&&ex.ramGB&&ramPartNumbers.length){
+    entries.push(anCatalogEntry("RAM configuration",ramKnown.configuration,
+      ramMatch&&ramMatch.exact?"in-catalog":"missing-from-catalog",
+      ramMatch?ramMatch.obj.name:"",ramKnown,
+      ramMatch&&ramMatch.exact?[]:["capacity","stick count","DDR type","speed","CAS latency"]));
+    ramPartNumbers.forEach(part=>{
+      const hit=anFindCatalogName(RAMKITS,part);
+      entries.push(anCatalogEntry("RAM module",part,hit?"in-catalog":"missing-from-catalog",
+        hit?hit.name:(ramMatch?ramMatch.obj.name:""),ramKnown,
+        hit?[]:["module capacity","DDR type","rated/configured speed","CAS latency","voltage","rank/chips if available"]));
+    });
+  }else if(ex&&ex.ramGB){
+    entries.push(anCatalogEntry("RAM configuration",ramKnown.configuration,
+      ramMatch&&ramMatch.exact?"in-catalog":"missing-from-catalog",
+      ramMatch?ramMatch.obj.name:"",ramKnown,
+      ramMatch&&ramMatch.exact?[]:["capacity","stick count","DDR type","speed","CAS latency"]));
+  }else{
+    entries.push(anCatalogEntry("RAM","Exact RAM modules not read","unknown",
+      ramMatch?ramMatch.obj.name:"",ramKnown,[]));
+  }
+
+  /* Motherboard / system board */
+  const boardClass=anClosestBoardClass(b);
+  if(ex&&ex.mobo){
+    const hit=anFindCatalogName(MOTHERBOARDS,ex.mobo);
+    const boardClosest=boardClass?boardClass.name:
+      "Laptop / OEM system-board class (not in desktop motherboard catalog)";
+    entries.push(anCatalogEntry("Motherboard",ex.mobo,hit?"in-catalog":"missing-from-catalog",
+      hit?hit.name:boardClosest,
+      {systemModel:ex.systemModel||"",version:ex.moboVersion||"",cpu:cpuDetected,
+       closestCatalogClass:boardClosest},
+      hit?[]:["socket/chipset","form factor","memory type and slots","storage slots","rear I/O"]));
+  }else{
+    entries.push(anCatalogEntry("Motherboard","Exact motherboard not read","unknown",
+      boardClass?boardClass.name:"",{systemModel:(ex&&ex.systemModel)||""},[]));
+  }
+
+  /* Complete system / laptop model, when the OS reports one */
+  if(ex&&ex.systemModel){
+    const hit=anFindCatalogName(LAPTOPS,ex.systemModel);
+    entries.push(anCatalogEntry("System model",ex.systemModel,hit?"in-catalog":"missing-from-catalog",
+      hit?hit.name:"",
+      {cpu:cpuDetected,gpus:gpuRows.map(g=>g.detected),ram:ramKnown.configuration,
+       motherboard:ex.mobo||""},
+      hit?[]:["exact SKU/configuration","display","battery","weight","upgrade slots"]));
+  }
+
+  /* Every storage drive */
+  const storageDetails=(ex&&ex.storageDetails&&ex.storageDetails.length)?ex.storageDetails:
+    ((ex&&ex.storage)||[]).map(s=>({model:String(s).split(" — ")[0],details:s}));
+  if(storageDetails.length)storageDetails.forEach(d=>{
+    const hit=anFindCatalogName(SSDS,d.model);
+    entries.push(anCatalogEntry("Storage",d.model,hit?"in-catalog":"missing-from-catalog",
+      hit?hit.name:$("anStorageSel").selectedOptions[0].textContent,
+      {size:d.size||"",mediaType:d.mediaType||"",interfaceType:d.interfaceType||"",
+       reportText:d.details||d.model,selectedCatalogClass:$("anStorageSel").selectedOptions[0].textContent},
+      hit?[]:["capacity","interface/protocol","sequential read/write","endurance/TBW","measured performance index"]));
+  });
+  else entries.push(anCatalogEntry("Storage","Exact storage model not read","unknown",
+    $("anStorageSel").selectedOptions[0].textContent,
+    {selectedCatalogClass:$("anStorageSel").selectedOptions[0].textContent},[]));
+
+  const missing=entries.filter(e=>e.status==="missing-from-catalog");
+  const covered=entries.filter(e=>e.status==="in-catalog");
+  const unknown=entries.filter(e=>e.status==="unknown");
+  return{
+    schemaVersion:1,
+    reportId:anState.currentReportId,
+    createdAt:existing?existing.createdAt:now,
+    updatedAt:now,
+    source:(ex&&ex.source)||sourceLabel||"browser scan",
+    consent:{scanAllowed:true,automaticUpload:false,
+      sharing:"Report leaves this tab only when the user downloads or copies it."},
+    system:{
+      model:(ex&&ex.systemModel)||"",
+      operatingSystem:(ex&&ex.osName)||(f.sys?f.sys.os:""),
+      browser:f.sys?f.sys.browser:"",
+      display:(ex&&ex.displayText)||((f.screenW&&f.screenH)?f.screenW+"×"+f.screenH:""),
+      refreshHz:(ex&&ex.refreshHz)||f.hz||0
+    },
+    specs:{
+      cpu:{detected:cpuDetected,details:cpuKnown.details,catalogClass:b.cpu.name},
+      gpus:gpuRows.map(g=>({detected:g.detected,catalogClass:g.catalogName,
+        exactCatalogMatch:!!g.exact,provisionalIndex:g.provisionalIndex})),
+      ram:ramKnown,
+      motherboard:(ex&&ex.mobo)||"",
+      storage:storageDetails
+    },
+    analysis:{
+      selectedCpu:b.cpu.name,selectedGpu:b.gpu.name,ramGB:b.ram,ramChannels:b.cfg,
+      storageClass:$("anStorageSel").selectedOptions[0].textContent,
+      resolution:b.res+"p",settings:"High",score:metrics.score,
+      averageFps:Math.round(metrics.avg),lowAverageFps:Math.round(metrics.lowAvg),
+      mediumAverageFps:Math.round(metrics.medAvg),
+      smoothGames:metrics.smooth,playableGames:metrics.play,strugglingGames:metrics.struggle,
+      cpuLimitedGames:metrics.cpuLim,gpuLimitedGames:metrics.gpuLim
+    },
+    catalogCoverage:{
+      inCatalog:covered.length,missing:missing.length,unknown:unknown.length,entries:entries
+    },
+    catalogUpdates:missing.map(e=>({
+      category:e.category,exactModel:e.detected,closestCatalogClass:e.catalogMatch,
+      known:e.known,requiredToAdd:e.requiredToAdd,
+      action:"Verify manufacturer specifications and measured performance, add the exact model to the FrameForge catalog, then push the catalog update."
+    }))
+  };
+}
+function anRebuildCatalogQueue(){
+  const byKey={};
+  anState.clientReports.forEach(report=>{
+    report.catalogUpdates.forEach(update=>{
+      const key=anNorm(update.category+" "+update.exactModel);
+      if(!byKey[key])byKey[key]=Object.assign({},update,{
+        firstSeenAt:report.createdAt,lastSeenAt:report.updatedAt,
+        reportIds:[],occurrences:0});
+      const item=byKey[key];
+      item.closestCatalogClass=update.closestCatalogClass;
+      item.known=update.known;item.requiredToAdd=update.requiredToAdd;
+      item.lastSeenAt=report.updatedAt;
+      if(!item.reportIds.includes(report.reportId))item.reportIds.push(report.reportId);
+      item.occurrences=item.reportIds.length;
+    });
+  });
+  anState.catalogQueue=Object.keys(byKey).map(k=>byKey[k])
+    .sort((a,b)=>a.category.localeCompare(b.category)||a.exactModel.localeCompare(b.exactModel));
+}
+function anSyncClientReport(sourceLabel,b,metrics){
+  if(anState.awaitingNextClient&&sourceLabel==="Updated")return;
+  if(!anState.currentReportId)anBeginClientReport(false);
+  const existing=anState.clientReports.find(r=>r.reportId===anState.currentReportId);
+  const report=anBuildClientReport(sourceLabel,b,metrics,existing);
+  if(existing)anState.clientReports[anState.clientReports.indexOf(existing)]=report;
+  else anState.clientReports.push(report);
+  anRebuildCatalogQueue();
+  anRenderClientReports();
+}
+function anReportStatusChip(status){
+  if(status==="in-catalog")return '<span class="status-chip ok">In catalog</span>';
+  if(status==="missing-from-catalog")return '<span class="status-chip queue">Update queued</span>';
+  return '<span class="status-chip unknown">Not read</span>';
+}
+function anRenderClientReports(){
+  const card=$("clientReportCard");
+  if(!card)return;
+  card.hidden=!anState.clientReports.length;
+  if(!anState.clientReports.length)return;
+  const covered=anState.clientReports.reduce((s,r)=>s+r.catalogCoverage.inCatalog,0);
+  const unknown=anState.clientReports.reduce((s,r)=>s+r.catalogCoverage.unknown,0);
+  $("clientReportSummary").innerHTML=[
+    ["Client reports",anState.clientReports.length,"Created from scans/imports in this tab"],
+    ["Exact models covered",covered,"Already present in the FrameForge catalog"],
+    ["Catalog updates queued",anState.catalogQueue.length,"Unique missing exact models, deduplicated"],
+    ["Specs not read",unknown,"Checker report needed before they can be queued"]
+  ].map(c=>'<div class="report-stat"><div class="rk">'+c[0]+'</div><div class="rv">'+c[1]+
+    '</div><div class="rs">'+c[2]+'</div></div>').join("");
+
+  $("clientReportList").innerHTML=anState.clientReports.slice().reverse().map(report=>{
+    const missing=report.catalogUpdates;
+    const gpuText=report.specs.gpus.length?report.specs.gpus.map(g=>g.detected).join(" + "):"Not read";
+    const storageText=report.specs.storage.length?report.specs.storage.map(d=>d.model).join(" · "):"Not read";
+    return '<li class="report-item"><div class="report-item-head"><span class="report-id">'+
+      esc(report.reportId)+'</span><span class="report-meta">'+esc(new Date(report.updatedAt).toLocaleString())+
+      ' · '+esc(report.source)+'</span></div>'+
+      '<div class="report-specs">'+
+      '<span><b>System</b>'+esc(report.system.model||report.system.operatingSystem||"Not read")+'</span>'+
+      '<span><b>CPU</b>'+esc(report.specs.cpu.detected||"Exact model not read")+'</span>'+
+      '<span><b>GPU</b>'+esc(gpuText)+'</span>'+
+      '<span><b>RAM</b>'+esc(report.specs.ram.configuration||"Not read")+'</span>'+
+      '<span><b>Motherboard</b>'+esc(report.specs.motherboard||"Not read")+'</span>'+
+      '<span><b>Storage</b>'+esc(storageText)+'</span>'+
+      '<span><b>Analysis</b>'+report.analysis.score+'/100 · '+report.analysis.averageFps+' FPS avg at '+
+        esc(report.analysis.resolution)+' High</span>'+
+      '<span><b>Catalog</b>'+report.catalogCoverage.inCatalog+' covered · '+
+        report.catalogCoverage.missing+' missing · '+report.catalogCoverage.unknown+' not read</span>'+
+      '</div>'+
+      (missing.length?'<p class="report-missing"><b>Queued for catalog update:</b> '+
+        missing.map(u=>esc(u.category)+": "+esc(u.exactModel)).join(" · ")+'</p>'
+        :'<p class="report-missing"><b>No missing exact models in this report.</b></p>')+
+      '</li>';
+  }).join("");
+
+  $("catalogQueueBox").innerHTML=anState.catalogQueue.length?
+    '<ul class="queue-list">'+anState.catalogQueue.map(item=>
+      '<li class="queue-item"><div class="queue-item-head"><b>'+esc(item.category)+": "+
+      esc(item.exactModel)+'</b>'+anReportStatusChip("missing-from-catalog")+'</div>'+
+      '<p><b>Closest class used now:</b> '+esc(item.closestCatalogClass||"None selected")+
+      '<br><b>Seen in:</b> '+item.occurrences+' client report'+(item.occurrences===1?"":"s")+
+      ' ('+item.reportIds.map(esc).join(", ")+')'+
+      '<br><b>Verify before adding:</b> '+item.requiredToAdd.map(esc).join(", ")+'</p></li>'
+    ).join("")+'</ul>'
+    :'<div class="report-empty">No missing exact models yet. When a client report contains a CPU, GPU, RAM module, motherboard, storage drive or system model that FrameForge does not list, it will appear here automatically.</div>';
+
+  $("downloadCatalogUpdatesBtn").disabled=!anState.catalogQueue.length;
+  $("downloadCatalogUpdatesBtn").textContent=anState.catalogQueue.length?
+    "Download catalog update packet ("+anState.catalogQueue.length+" update"+
+      (anState.catalogQueue.length===1?"":"s")+") (.json)":
+    "Download catalog update packet (.json)";
+}
+function anDownloadJson(filename,data){
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+function anClientReportsExport(){
+  return{schemaVersion:1,exportedAt:new Date().toISOString(),
+    reportCount:anState.clientReports.length,reports:anState.clientReports,
+    catalogUpdateQueue:anState.catalogQueue};
+}
+function anCatalogUpdatesExport(){
+  return{schemaVersion:1,exportedAt:new Date().toISOString(),
+    updateCount:anState.catalogQueue.length,updates:anState.catalogQueue,
+    sourceReports:anState.clientReports.map(r=>({reportId:r.reportId,createdAt:r.createdAt,
+      updatedAt:r.updatedAt,source:r.source,system:r.system,specs:r.specs,
+      catalogCoverage:{inCatalog:r.catalogCoverage.inCatalog,
+        missing:r.catalogCoverage.missing,unknown:r.catalogCoverage.unknown}})),
+    maintainerAction:"Verify each exact model against manufacturer specifications and measured performance data, add it to the FrameForge catalog, then push the catalog update. Do not publish provisional indexes as measured data."};
+}
+function anReportSummaryText(){
+  const lines=["FrameForge client specs reports","Exported: "+new Date().toLocaleString(),
+    "Reports: "+anState.clientReports.length+" · Catalog updates queued: "+anState.catalogQueue.length,""];
+  anState.clientReports.forEach(report=>{
+    lines.push(report.reportId+" · "+report.source+" · "+new Date(report.updatedAt).toLocaleString());
+    lines.push("System: "+(report.system.model||report.system.operatingSystem||"Not read"));
+    lines.push("CPU: "+(report.specs.cpu.detected||"Exact model not read")+
+      " (catalog class: "+report.specs.cpu.catalogClass+")");
+    lines.push("GPU: "+(report.specs.gpus.length?report.specs.gpus.map(g=>g.detected).join(" + "):"Not read"));
+    lines.push("RAM: "+(report.specs.ram.configuration||"Not read")+
+      (report.specs.ram.partNumbers.length?" · Part: "+report.specs.ram.partNumbers.join(", "):""));
+    lines.push("Motherboard: "+(report.specs.motherboard||"Not read"));
+    lines.push("Storage: "+(report.specs.storage.length?report.specs.storage.map(d=>d.model).join(" · "):"Not read"));
+    lines.push("Analysis: "+report.analysis.score+"/100 · "+report.analysis.averageFps+
+      " FPS average at "+report.analysis.resolution+" High");
+    lines.push("Catalog: "+report.catalogCoverage.inCatalog+" covered · "+
+      report.catalogCoverage.missing+" missing · "+report.catalogCoverage.unknown+" not read");
+    if(report.catalogUpdates.length)lines.push("Missing: "+
+      report.catalogUpdates.map(u=>u.category+": "+u.exactModel).join(" · "));
+    lines.push("");
+  });
+  if(anState.catalogQueue.length){
+    lines.push("CATALOG UPDATE QUEUE");
+    anState.catalogQueue.forEach(item=>lines.push("- "+item.category+": "+item.exactModel+
+      " · closest class: "+(item.closestCatalogClass||"none")+" · seen in "+item.occurrences+" report(s)"));
+  }
+  return lines.join("\n");
+}
+async function anCopyClientReports(){
+  const text=anReportSummaryText(),status=$("clientReportStatus");
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(text);
+    else{
+      const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();
+    }
+    status.innerHTML="<b>Report summary copied.</b> Paste it wherever you send client reports or catalog update requests.";
+  }catch(e){
+    status.innerHTML="<b>Copy was blocked by the browser.</b> Use <b>Download all client reports</b> instead.";
+  }
+}
+$("downloadClientReportsBtn").addEventListener("click",()=>{
+  anDownloadJson("FrameForge-client-specs-reports.json",anClientReportsExport());
+  $("clientReportStatus").innerHTML="<b>Client reports downloaded.</b> The file contains every report currently in this tab plus the deduplicated catalog update queue.";
+});
+$("downloadCatalogUpdatesBtn").addEventListener("click",()=>{
+  anDownloadJson("FrameForge-catalog-update-packet.json",anCatalogUpdatesExport());
+  $("clientReportStatus").innerHTML="<b>Catalog update packet downloaded.</b> Send it to the FrameForge maintainer to verify and push the missing exact models in the next catalog update.";
+});
+$("copyClientReportBtn").addEventListener("click",anCopyClientReports);
+$("nextClientReportBtn").addEventListener("click",()=>{
+  anState.currentReportId="";anState.awaitingNextClient=true;
+  $("clientReportStatus").innerHTML="<b>Ready for the next client.</b> Press <b>Allow &amp; scan</b> on that client's device or import their checker report — a separate report will be added without wiping the existing queue.";
+  $("permissionBox").scrollIntoView({behavior:"smooth",block:"center"});
+});
 function anRender(sourceLabel){
   const f=anState.facts||{},b=anBuild();
   const rows=GAMES.map(g=>({g:g,e:estimate(g,b)})).sort((a,c)=>c.e.fps-a.e.fps);
@@ -4634,6 +5108,9 @@ function anRender(sourceLabel){
     col("Smooth — 60+ FPS","Play these on High with confidence.",smooth,"good")+
     col("Playable — 30–59 FPS","Use Medium settings or DLSS/FSR Quality to push toward 60.",play,"warn")+
     col("Struggles — under 30 FPS","Low settings + upscaling, lower resolution — or an upgrade first.",struggle,"bad");
+  anSyncClientReport(sourceLabel,b,{score:score,avg:avg,lowAvg:lowAvg,medAvg:medAvg,
+    smooth:smooth.length,play:play.length,struggle:struggle.length,
+    cpuLim:cpuLim,gpuLim:gpuLim});
 }
 /* ---------- EXACT SPECS IMPORTER ----------
    Browsers block websites from reading the exact CPU model, RAM modules,
@@ -4671,12 +5148,16 @@ function anField(block,label){
 function anBytesToGB(n){const gb=n/1e9;return gb>=900?Math.round(gb/100)/10+" TB":Math.round(gb)+" GB";} /* drive sizes are decimal */
 function anParseExactText(text,sourceName){
   const status=$("anPasteStatus");status.hidden=false;
+  const wasExactImported=anState.exactImported;
+  const startsNextClient=anState.awaitingNextClient||
+    (wasExactImported&&!/automatic/i.test(sourceName||""));
   const clean=String(text||"").replace(/\0/g,"");
   if(clean.trim().length<8){
     status.innerHTML="Nothing to read yet — run the checker above, or paste the report text.";
     return;
   }
-  const ex={source:sourceName||"pasted text",gpuNames:[],storage:[]};
+  const ex={source:sourceName||"pasted text",gpuNames:[],gpuMatches:[],storage:[],storageDetails:[],
+    ramPartNumbers:[],ramManufacturers:[]};
   const found=[];
   const secSys=anSection(clean,"SYSTEM"),secCpu=anSection(clean,"CPU"),secGpu=anSection(clean,"GPU"),
         secMobo=anSection(clean,"MOTHERBOARD"),secRam=anSection(clean,"RAM MODULES"),
@@ -4690,16 +5171,24 @@ function anParseExactText(text,sourceName){
     ex.cpuName=anCleanCpuName(cpuRaw);
     const cores=anField(secCpu,"NumberOfCores"),threads=anField(secCpu,"NumberOfLogicalProcessors"),
           clock=anField(secCpu,"MaxClockSpeed");
+    ex.cpuCoreCount=+cores||0;ex.cpuThreadCount=+threads||0;
     if(cores||threads)ex.cpuCores=(cores?cores+" cores":"")+(threads?(cores?" / ":"")+threads+" threads":"")+
       (clock?" · max "+(Math.round(+clock/100)/10)+" GHz":"");
     const dxCpus=/\((\d+)\s*CPUs?\)/i.exec(cpuRaw);
+    if(dxCpus&&!ex.cpuThreadCount)ex.cpuThreadCount=+dxCpus[1];
     if(!ex.cpuCores&&dxCpus)ex.cpuCores=dxCpus[1]+" threads";
   }
   const cpuHit=anFindCpuInText(ex.cpuName||clean);
   if(cpuHit){$("anCpuSel").value=cpuHit.i;anState.cpuCatalogIdx=cpuHit.i;ex.cpuCatalog=true;
+    ex.cpuCatalogName=cpuHit.name;
     if(!ex.cpuName)ex.cpuName=cpuHit.name;
     found.push("CPU: <b>"+esc(ex.cpuName)+"</b>"+(ex.cpuCores?" ("+esc(ex.cpuCores)+")":""));}
-  else if(ex.cpuName)found.push("CPU: <b>"+esc(ex.cpuName)+"</b> (exact name read; closest catalog class used for FPS)");
+  else if(ex.cpuName){ex.cpuCatalog=false;
+    const closestCpu=anClosestCpuClass(ex.cpuName,ex.cpuCoreCount,ex.cpuThreadCount);
+    if(closestCpu){$("anCpuSel").value=closestCpu.catalogIdx;
+      anState.cpuCatalogIdx=closestCpu.catalogIdx;ex.cpuClosestName=closestCpu.obj.name;}
+    found.push("CPU: <b>"+esc(ex.cpuName)+"</b> (exact name read; closest catalog class "+
+      esc(ex.cpuClosestName||"")+" used for FPS and catalog update queued)");}
 
   /* ---- GPUs: every adapter, integrated included ---- */
   const gpuNames=[];
@@ -4717,6 +5206,14 @@ function anParseExactText(text,sourceName){
     if(!gm0.unknown)addGpu(gm0.obj.name);
   }
   ex.gpuNames=gpuNames;
+  ex.gpuMatches=gpuNames.map(n=>{
+    const m=anMatchGpu(n);
+    const cpuCatalogObj=CPUS.find(p=>p.name===ex.cpuCatalogName);
+    const provenUhd48=!!(cpuCatalogObj&&/UHD Graphics 48EU/.test(cpuCatalogObj.igpu)&&
+      /uhd graphics/i.test(n)&&m.obj.name==="Intel UHD Graphics 48EU (integrated)");
+    return{detected:n,catalogName:m.obj.name,exact:!!m.exact||provenUhd48,
+      synthetic:!!m.synthetic,unknown:!!m.unknown,provisionalIndex:m.obj.idx};
+  });
   if(gpuNames.length){
     const ranked=gpuNames.map(n=>({n:n,m:anMatchGpu(n)})).sort((a,b)=>b.m.obj.idx-a.m.obj.idx);
     const top=ranked[0];
@@ -4737,6 +5234,10 @@ function anParseExactText(text,sourceName){
     .map(l=>+l.replace(/[^\d]/g,""));
   const partNums=(secRam.match(/^\s*PartNumber\s*:\s*(.+)$/gim)||[])
     .map(l=>l.replace(/^\s*PartNumber\s*:\s*/i,"").trim()).filter(x=>x&&!/unknown/i.test(x));
+  ex.ramPartNumbers=[...new Set(partNums)];
+  ex.ramManufacturers=[...new Set((secRam.match(/^\s*Manufacturer\s*:\s*(.+)$/gim)||[])
+    .map(l=>l.replace(/^\s*Manufacturer\s*:\s*/i,"").trim())
+    .filter(x=>x&&!/unknown/i.test(x)))];
   let ramGB=0;
   if(capBytes.length){
     ex.ramSticks=capBytes.length;
@@ -4776,6 +5277,7 @@ function anParseExactText(text,sourceName){
 
   /* ---- Motherboard ---- */
   const moboMake=anField(secMobo,"Manufacturer"),moboProd=anField(secMobo,"Product");
+  ex.moboVersion=anField(secMobo,"Version");
   if(moboProd)ex.mobo=((moboMake&&!/unknown|to be filled/i.test(moboMake))?moboMake+" ":"")+moboProd;
   if(!ex.mobo){
     const bp=anField(clean,"BaseBoard Product")||anField(clean,"Base Board Product");
@@ -4795,24 +5297,30 @@ function anParseExactText(text,sourceName){
   else if(ex.systemModel)found.push("System: <b>"+esc(ex.systemModel)+"</b> (board model not in this report)");
 
   /* ---- Storage: every drive ---- */
-  const drives=[];
-  const addDrive=(model,sizeText)=>{model=String(model||"").trim();
-    if(model&&!/unknown/i.test(model)&&!drives.some(d=>d.toLowerCase().includes(model.toLowerCase())))
-      drives.push(model+(sizeText?" — "+sizeText:""));};
+  const drives=[],driveDetails=[];
+  const addDrive=(model,sizeText,mediaType,interfaceType)=>{model=String(model||"").trim();
+    if(model&&!/unknown/i.test(model)&&!driveDetails.some(d=>d.model.toLowerCase()===model.toLowerCase())){
+      const detail=model+(sizeText?" — "+sizeText:"");
+      drives.push(detail);
+      driveDetails.push({model:model,size:sizeText||"",mediaType:mediaType||"",
+        interfaceType:interfaceType||"",details:detail});
+    }};
   const storeBlocks=secStore.split(/\n\s*\n/);
   storeBlocks.forEach(bl=>{
     const model=anField(bl,"Model"),size=anField(bl,"Size"),media=anField(bl,"MediaType"),iface=anField(bl,"InterfaceType");
-    if(model)addDrive(model,(size&&/^\d+$/.test(size)?anBytesToGB(+size):"")+
-      (media&&!/fixed hard disk media/i.test(media)?" · "+media.replace(/hard disk media/i,"drive"):"")+(iface?" · "+iface:""));
+    const sizeText=size&&/^\d+$/.test(size)?anBytesToGB(+size):"";
+    if(model)addDrive(model,sizeText+
+      (media&&!/fixed hard disk media/i.test(media)?(sizeText?" · ":"")+media.replace(/hard disk media/i,"drive"):"")+
+      (iface?((sizeText||media)?" · ":"")+iface:""),media,iface);
   });
   (clean.match(/^\s*Model\s*:\s*(.+)$/gim)||[]).forEach(l=>{
     const model=l.replace(/^\s*Model\s*:\s*/i,"").trim();
     if(/ssd|nvme|hdd|wdc|western|samsung|kingston|crucial|seagate|toshiba|sk hynix|micron|adata|lexar|apple/i.test(model))
-      addDrive(model,"");
+      addDrive(model,"","","");
   });
   (clean.match(/^\s*(?:nvme\d+n\d+|sd[a-z]|hd[a-z])\s+(.+?)\s+([\d.]+[KMGT]B?)\s+disk\s*$/gim)||[])
-    .forEach(l=>{const m=/^\s*\S+\s+(.+?)\s+([\d.]+[KMGT]B?)\s+disk/i.exec(l);if(m)addDrive(m[1],m[2]);});
-  ex.storage=drives;
+    .forEach(l=>{const m=/^\s*\S+\s+(.+?)\s+([\d.]+[KMGT]B?)\s+disk/i.exec(l);if(m)addDrive(m[1],m[2],"","");});
+  ex.storage=drives;ex.storageDetails=driveDetails;
   if(drives.length){
     const joined=drives.join(" ").toLowerCase();
     $("anStorageSel").value=/nvme|sn\d{3}|980 pro|990 pro|970 evo|wd black sn|firecuda 5|mp600|kc3000|t700/.test(joined)?"nvme4"
@@ -4827,15 +5335,24 @@ function anParseExactText(text,sourceName){
   if(ex.osName)found.push("OS: <b>"+esc(ex.osName)+"</b>");
   const mode=anField(secGpu,"VideoModeDescription")||anField(clean,"Current Mode");
   if(mode){ex.displayText=mode.replace(/\s+/g," ");
-    const hz=/(\d{2,3})\s*Hz/i.exec(mode);if(hz&&anState.facts)anState.facts.hz=+hz[1];}
+    const hz=/(\d{2,3})\s*Hz/i.exec(mode);
+    if(hz){ex.refreshHz=+hz[1];if(anState.facts)anState.facts.hz=+hz[1];}}
 
   anState.exact=ex;anState.scanned=true;
-  if(!anState.facts)anState.facts={sys:anOsInfo(null),threads:0,bench:{perSec:0,estIdx:70},
-    gl:{webgl:"—"},detectedGpu:ex.gpuNames[0]||"",hz:0,devMem:0,screenW:0,screenH:0,assumedRam:16,allGpus:[]};
+  if(startsNextClient&&found.length)anState.facts=null;
+  if(!anState.facts)anState.facts={
+    sys:{os:ex.osName||"Imported specs report",browser:"",extra:"",mobile:false},
+    threads:0,bench:{perSec:0,estIdx:70},gl:{webgl:"—"},
+    detectedGpu:ex.gpuNames[0]||"",gpuExact:!!(ex.gpuMatches[0]&&ex.gpuMatches[0].exact),
+    gpuUnknown:false,hz:ex.refreshHz||0,devMem:0,screenW:0,screenH:0,
+    assumedRam:ex.ramGB||16,allGpus:[]};
   anState.facts.exact=ex;
   $("analyzeResults").hidden=false;
   const list=$("exactFound");
   if(found.length){
+    /* Automatic checker = same client as the Allow scan. A later file/paste
+       import is treated as the next client's report, so reports accumulate. */
+    anBeginClientReport(startsNextClient);
     anState.exactImported=true;anAutoStep(3);$("anFinishBtn").hidden=true;
     $("anAutoStatus").innerHTML="<b>Done — exact specs filled in automatically.</b> No commands, nothing uploaded. The full analysis below now uses your real parts.";
     list.hidden=false;
@@ -4898,6 +5415,7 @@ $("anUpdateBtn").addEventListener("click",()=>{
   anState.gpuObj=GPUS[+$("anGpuSel").value];
   if(!anState.facts)anState.facts={sys:anOsInfo(null),threads:0,bench:{perSec:0,estIdx:70},
     gl:{webgl:"—"},detectedGpu:"",hz:0,devMem:0,screenW:0,screenH:0,assumedRam:16};
+  anBeginClientReport(anState.awaitingNextClient);
   anRender("Updated with your exact parts");
 });
 ["anCpuSel","anRamSel","anCfgSel","anStorageSel","anResSel"].forEach(id=>
@@ -5017,6 +5535,11 @@ document.querySelectorAll("[data-checker]").forEach(btn=>{
 $("anClearBtn").addEventListener("click",()=>{
   anState.scanned=false;anState.facts=null;anState.exact=null;
   anState.checkerDownloaded=false;anState.exactImported=false;anState.lastImportKey="";
+  anState.clientReports=[];anState.catalogQueue=[];anState.currentReportId="";
+  anState.awaitingNextClient=false;
+  $("clientReportCard").hidden=true;$("clientReportSummary").innerHTML="";
+  $("clientReportList").innerHTML="";$("catalogQueueBox").innerHTML="";
+  $("clientReportStatus").innerHTML="Reports stay in this tab until you download or copy them — nothing is sent automatically. Send the catalog update packet to the FrameForge maintainer so the missing exact models can be verified, added and pushed in the next catalog update. <b>Clear gathered specs</b> also wipes this queue.";
   anAutoStep(0);$("anFinishBtn").hidden=true;
   $("anAutoStatus").innerHTML="The checker is a small plain-text file you can open and read first if you like — it only lists hardware. After it runs, your specs are copied for you: just return to this tab and they fill in.";
   $("analyzeResults").hidden=true;$("scanSteps").hidden=true;
@@ -5025,7 +5548,7 @@ $("anClearBtn").addEventListener("click",()=>{
   $("analyzeBtnTxt").textContent="Allow & scan my PC";
   $("permissionTitle").textContent="Your permission first — we only check your system specs, nothing else";
   $("permissionText").innerHTML="Nothing has been scanned yet, and nothing will be until you press <b>Allow</b>. We only check system specs (the parts listed below) — no files, no browsing, no personal data, and <b>no upload</b>: results stay in this tab. The checker file also asks your permission before it reads anything, and it only lists hardware.";
-  $("analyzeStatus").innerHTML="Cleared — gathered specs are gone from this tab. Nothing was uploaded or saved. Press <b>Allow &amp; scan my PC</b> to start again.";
+  $("analyzeStatus").innerHTML="Cleared — gathered specs, client reports and the catalog update queue are gone from this tab. Nothing was uploaded. Press <b>Allow &amp; scan my PC</b> to start again.";
 });
 $("anLoadBtn").addEventListener("click",anLoadIntoBuilder);
 </script>
