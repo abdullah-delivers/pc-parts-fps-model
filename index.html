@@ -917,7 +917,14 @@ details.fold[open]>summary::after{content:" ▴"}
 .my-games-card{border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line))}
 .my-spec-line{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .my-spec-line span{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:6px 12px;font-size:.88rem;font-weight:700}
-.my-games-list{margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.my-games-list{margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+/* Always-visible scrollbar on every long list, so it is obvious it scrolls */
+.my-games-list,.games-col ul,.scroll-box{scrollbar-width:auto;scrollbar-color:#0e9b7f var(--bar-track)}
+.my-games-list::-webkit-scrollbar,.games-col ul::-webkit-scrollbar,.scroll-box::-webkit-scrollbar{width:14px;height:14px}
+.my-games-list::-webkit-scrollbar-track,.games-col ul::-webkit-scrollbar-track,.scroll-box::-webkit-scrollbar-track{background:var(--bar-track);border-radius:99px}
+.my-games-list::-webkit-scrollbar-thumb,.games-col ul::-webkit-scrollbar-thumb,.scroll-box::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#2ec4a6,#075e4f);border-radius:99px;border:3px solid var(--bar-track);min-height:56px}
+.my-games-list::-webkit-scrollbar-thumb:hover,.games-col ul::-webkit-scrollbar-thumb:hover,.scroll-box::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#5eead4,#0e9b7f)}
+.my-game-row.head{position:sticky;top:0;z-index:2}
 .my-game-row{display:grid;grid-template-columns:minmax(0,1fr) 74px 74px 74px minmax(150px,.8fr);gap:10px;align-items:center;padding:9px 12px;border-bottom:1px dashed var(--line);background:var(--panel2)}
 .my-game-row:last-child{border-bottom:0}
 .my-game-row.head{background:var(--panel);font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
@@ -1390,7 +1397,7 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
     <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg> Settings comparison — Low vs Medium vs High on your components</h3>
     <p style="color:var(--muted);margin-top:0">Only the setting changes. <b>Low</b> = max FPS · <b>Medium</b> = balanced · <b>High</b> = best look.</p>
     <div class="preset-grid" id="presetCards"></div>
-    <div style="max-height:540px;overflow:auto"><table class="preset-table" aria-label="FPS per game at Low, Medium and High settings">
+    <div class="scroll-box" style="max-height:540px;overflow:auto"><table class="preset-table" aria-label="FPS per game at Low, Medium and High settings">
       <thead><tr><th>Game</th><th>Low</th><th>Medium</th><th>High</th></tr></thead>
       <tbody id="presetRows"></tbody>
     </table></div>
@@ -1412,7 +1419,7 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
 
   <div class="card">
     <h3>FPS by game — calculated from measured benchmark data <span style="color:var(--muted);font-weight:400" id="graphCtx"></span></h3>
-    <div id="fpsGraph" style="max-height:640px;overflow:auto;padding-right:6px"></div>
+    <div id="fpsGraph" class="scroll-box" style="max-height:640px;overflow:auto;padding-right:6px"></div>
     <div class="legend">
       <span><i style="background:#35c759"></i>60+ FPS smooth</span>
       <span><i style="background:#f2b01e"></i>30–59 playable</span>
@@ -1436,7 +1443,7 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
   <div class="card" style="margin-top:16px">
     <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg> Best settings per game for this build</h3>
     <p style="color:var(--muted);margin-top:0">Best preset per game for this build.</p>
-    <div class="table-scroll" style="max-height:540px;overflow:auto"><table id="bestTable">
+    <div class="table-scroll scroll-box" style="max-height:540px;overflow:auto"><table id="bestTable">
       <thead><tr><th>Game</th><th>Recommended preset</th><th>Upscaling</th><th class="num">Est. FPS</th><th>Verdict</th></tr></thead>
       <tbody></tbody>
     </table></div>
@@ -5502,7 +5509,7 @@ function renderMyGames(){
   });
   rows.sort((a,c)=>sort==="name"?a.g.name.localeCompare(c.g.name):
     sort==="fps-asc"?a.high-c.high:c.high-a.high);
-  $("myCount").innerHTML="Showing <b>"+rows.length+" of "+all.length+" games</b> at <b>"+res+"p</b> on Intel Core i5-13420H + Intel UHD Graphics + 24 GB DDR4-3200.";
+  $("myCount").innerHTML="Showing <b>"+rows.length+" of "+all.length+" games</b> at <b>"+res+"p</b> — scroll inside the list below (bar on the right) to see them all.";
   const cell=(f,label)=>`<div class="my-fps ${f>=60?"good":f>=30?"warn":"bad"}">${Math.round(f)}<small>${label} FPS</small></div>`;
   $("myGamesList").innerHTML=
     `<div class="my-game-row head"><div>Game</div><div style="text-align:center">Low</div><div style="text-align:center">Medium</div><div style="text-align:center">High</div><div class="my-verdict">What to play on</div></div>`+
