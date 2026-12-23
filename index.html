@@ -897,6 +897,20 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;bord
 .games-col li{display:flex;justify-content:space-between;gap:10px;padding:6px 2px;border-bottom:1px dashed var(--line);font-size:.9rem}
 .games-col li:last-child{border-bottom:0}
 .games-col li b{font-family:"JetBrains Mono",monospace;white-space:nowrap}
+.my-games-card{border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line))}
+.my-spec-line{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.my-spec-line span{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:6px 12px;font-size:.88rem;font-weight:700}
+.my-games-list{margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.my-game-row{display:grid;grid-template-columns:minmax(0,1fr) 74px 74px 74px minmax(150px,.8fr);gap:10px;align-items:center;padding:9px 12px;border-bottom:1px dashed var(--line);background:var(--panel2)}
+.my-game-row:last-child{border-bottom:0}
+.my-game-row.head{background:var(--panel);font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.my-game-name{font-weight:700;min-width:0;overflow-wrap:anywhere}
+.my-game-name small{display:block;color:var(--muted);font-weight:600;margin-top:2px}
+.my-fps{font-family:"JetBrains Mono",monospace;font-weight:800;text-align:center}
+.my-fps small{display:block;font-family:"IBM Plex Sans",sans-serif;font-size:.68rem;color:var(--muted);font-weight:700}
+.my-verdict{font-size:.88rem;font-weight:700}
+@media(max-width:760px){.my-game-row{grid-template-columns:minmax(0,1fr) 58px 58px 58px}.my-game-row .my-verdict{grid-column:1/-1}.my-game-row.head .my-verdict{display:none}}
+
 .analyze-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .analyze-actions .btn{border-radius:999px;display:inline-flex;align-items:center;gap:8px}
 textarea.spec-paste{width:100%;margin-top:5px;padding:11px 12px;border-radius:12px;min-height:96px;resize:vertical;
@@ -1014,6 +1028,7 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
         <p>Design your next PC with confidence. Assemble a complete build component by component in the interactive 2D builder — starting with your choice of <b>AMD build or Intel build</b> so processors and motherboards always match — then calculate FPS across 180 games from measured benchmark data — one exact number per game, with the data and formula shown — 108 modern widely-played titles (Steam, Epic, PlayStation, Xbox and more) plus 72 old-gen classics from the PS1/PS2/PS3, Xbox/Xbox 360 and early-PC era — at Low, Medium and High settings, diagnose CPU/GPU bottlenecks, size your power supply and airflow, compare parts side by side, and explore full laptop configurations. The catalog spans Intel 2nd–14th Gen, Core Ultra and Xeon, every Ryzen series, legacy-to-current graphics cards and DDR2–DDR5 memory, with real product photography throughout.</p>
         <div class="hero-cta">
           <button type="button" class="btn" id="heroAnalyzeBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v3l2 2"/></svg> Analyze My System</button>
+          <button type="button" class="btn secondary" id="heroMyGamesBtn">All 180 games on my Lenovo — FPS list</button>
           <span class="hero-cta-note">Permission first — nothing is scanned until you press Allow. Then: your components, what to improve, and which games you can run.</span>
         </div>
       </div>
@@ -1116,6 +1131,33 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
 <section class="panel" id="panel-analyze">
   <h2>Analyze My System — what is inside this device?</h2>
   <p class="lede">Press the button and FrameForge scans <b>this device</b>: every graphics card it can reach (integrated <b>and</b> dedicated), processor cores and speed class, memory report, display, operating system and connection — then tells you <b>which components you have, what to improve first, and which of the 180 games you can run</b> and at what FPS. For the <b>exact CPU model, RAM size/speed/sticks, motherboard and storage model</b> — which browsers block every website from reading directly — the same one click also downloads a small checker for your system. Open it, come back, and your exact specs fill in <b>automatically</b> (your browser may ask permission to read the copied specs — press Allow). No commands to copy or type. A client specs report is created in this tab, and any exact model missing from the catalog is queued for update; nothing is uploaded unless you download or copy that report yourself.</p>
+
+  <div class="card my-games-card" id="myGamesCard">
+    <h3>Your Lenovo — all 180 games and the FPS your system gets</h3>
+    <p style="color:var(--muted);margin-top:0">Every game in the catalog — <b>108 modern + 72 old-gen classics</b> — with calculated average FPS for your exact detected specs below. These are benchmark-model calculations for your parts, not a measurement taken on your laptop; games in the same measured performance tier can show the same number. No scan needed for this list. Change resolution, search a game, or filter by how well it runs.</p>
+    <div class="my-spec-line" aria-label="Your exact specs">
+      <span>CPU: Intel Core i5-13420H (8C/12T)</span>
+      <span>GPU: Intel UHD Graphics 48EU (integrated, shared RAM)</span>
+      <span>RAM: 24 GB DDR4-3200 (16 + 8 GB, dual channel)</span>
+      <span>Motherboard: LENOVO LNVNB161216</span>
+    </div>
+    <div class="summary" id="mySummary"></div>
+    <div class="grid controls" style="margin-top:14px">
+      <label class="f">Resolution
+        <select id="myRes"><option value="1080" selected>1920×1080 (1080p)</option><option value="720">1280×720 (720p)</option></select></label>
+      <label class="f">Show
+        <select id="myFilter"><option value="all">All 180 games</option><option value="smooth">Smooth — 60+ FPS on High</option><option value="playable">Playable — 30–59 FPS on High</option><option value="struggle">Struggles — under 30 FPS on High</option><option value="modern">Modern games only</option><option value="oldgen">Old-gen classics only</option></select></label>
+      <label class="f">Sort by
+        <select id="mySort"><option value="fps-desc">FPS: highest → lowest (High)</option><option value="fps-asc">FPS: lowest → highest (High)</option><option value="name">Name: A → Z</option></select></label>
+      <label class="f">Search game<input id="mySearch" type="search" placeholder="e.g. GTA, Valorant, Witcher…"></label>
+    </div>
+    <p class="note" id="myCount" aria-live="polite" style="margin:12px 0 0"></p>
+    <div class="my-games-list" id="myGamesList"></div>
+    <div class="analyze-actions">
+      <button type="button" class="btn secondary" id="myCopyBtn">Copy the full 180-game FPS list</button>
+    </div>
+    <p class="note" id="myCopyStatus" aria-live="polite" style="margin-top:10px">How to read it: <b>Low / Medium / High</b> are the calculated average FPS at the selected resolution, native (no upscaling), plugged in. Your CPU and 24 GB RAM are strong — the integrated UHD graphics is the limit in almost every game, which is why older and esports titles run best and new AAA titles need Low settings, 720p, or a dedicated-GPU machine. Esports and old-gen titles scale gently for integrated graphics (they are not GPU-bound), heavy AAA titles scale with the full GPU gap — the same formula as the FPS Lab. Real FPS moves with drivers, thermals and game patches, so check in-game for your exact result.</p>
+  </div>
 
   <div class="card">
     <div class="analyze-hero">
@@ -1801,7 +1843,7 @@ cpu("Intel Core Ultra 7 155H (laptop)","Laptop CPU",16,22,1.4,4.8,"24 MB L3","BG
 ];
 const GPUS=[
 /* Integrated */
-gpu("Intel UHD Graphics 48EU (integrated)","Integrated",0,"Shared RAM","—","48 EU / 384 shaders",1.40,0,"No",9,true),
+gpu("Intel UHD Graphics 48EU (integrated)","Integrated",0,"Shared RAM","—","48 EU / 384 shaders",1.40,0,"No",11,true),
 gpu("Intel Iris Xe 96EU (integrated)","Integrated",0,"Shared RAM","—","768 shaders",1.35,0,"No",22,true),
 gpu("AMD Radeon Vega 7 (integrated)","Integrated",0,"Shared RAM","—","7 CU / 448 shaders",1.9,0,"No",24,true),
 gpu("AMD Radeon 780M (integrated)","Integrated",0,"Shared RAM","—","12 CU / 768 shaders",2.7,0,"Basic",38,true),
@@ -2644,7 +2686,12 @@ function estimate(game,b,over){
   const vNeed=game.vram*RES_V[o.res]*PRE_V[o.preset]*(o.up==="off"?1:0.9);
   let vF=1;
   if(o.gpu.vram>0&&vNeed>o.gpu.vram)vF=Math.max(0.5,1-(vNeed-o.gpu.vram)*0.16);
-  let gpuFps=game.base*(o.gpu.idx/100)*RES_F[o.res]*preF*UP_F[o.up]*vF; /* gpu.idx = TechPowerUp relative performance %, RTX 3060 = 100% */
+  /* gpu.idx = TechPowerUp relative performance %, RTX 3060 = 100%.
+     Light/esports and old-gen titles are not GPU-bound on the reference build, so a
+     weaker GPU loses less than the raw % there (Valorant/CS 1.6 stay smooth on UHD
+     graphics); heavy AAA titles (8 GB+ VRAM wanted) scale linearly. */
+  const gpuExp=o.gpu.idx>=100?1:(game.vram<=2?0.55:game.vram<=4?0.7:game.vram<=6?0.85:1);
+  let gpuFps=game.base*Math.pow(o.gpu.idx/100,gpuExp)*RES_F[o.res]*preF*UP_F[o.up]*vF;
   /* Below the game's wanted RAM the system pages to storage: average FPS
      drops and stutter rises even on a discrete GPU, not just the CPU cap. */
   if(rf<1)gpuFps*=Math.pow(rf,0.55);
@@ -5404,6 +5451,70 @@ $("anCpuSel").value=CPUS.findIndex(p=>p.name==="AMD Ryzen 5 5600");
 $("anGpuSel").value=GPUS.findIndex(p=>p.name==="NVIDIA RTX 3060");
 anState.gpuObj=GPUS[+$("anGpuSel").value];
 $("analyzeBtn").addEventListener("click",anScan);
+/* ---- Your Lenovo: all 180 games for the exact detected specs ---- */
+function mySystemBuild(res){
+  return{cpu:CPUS.find(p=>p.name==="Intel Core i5-13420H (laptop)")||CPUS[0],
+    gpu:GPUS.find(p=>p.name==="Intel UHD Graphics 48EU (integrated)")||GPUS[0],
+    ram:24,cfg:"dual",speedF:1.00,storage:"nvme3",res:res,preset:"high",up:"off",hz:60};
+}
+function myGameRows(res){
+  const b=mySystemBuild(res);
+  return GAMES.map(g=>{
+    const low=estimate(g,b,{preset:"low"}).fps,med=estimate(g,b,{preset:"medium"}).fps,
+          high=estimate(g,b,{preset:"high"}).fps,low720=estimate(g,b,{preset:"low",res:720}).fps;
+    const verdict=high>=60?"Play on High":med>=60?"Play on Medium":low>=60?"Play on Low — smooth":
+      low>=30?"Play on Low":low720>=30?"Use 720p Low — "+Math.round(low720)+" FPS":
+      "Struggles — even 720p Low is "+Math.round(low720)+" FPS";
+    return{g:g,low:low,med:med,high:high,low720:low720,verdict:verdict};
+  });
+}
+function renderMyGames(){
+  const res=+$("myRes").value,filter=$("myFilter").value,sort=$("mySort").value,
+        q=$("mySearch").value.trim().toLowerCase();
+  const all=myGameRows(res);
+  const smooth=all.filter(r=>r.high>=60).length,play=all.filter(r=>r.high>=30&&r.high<60).length,
+        struggle=all.filter(r=>r.high<30).length,lowPlay=all.filter(r=>r.low>=30).length;
+  $("mySummary").innerHTML=[
+    ["Smooth on High (60+)",smooth+" / "+all.length,res+"p · High settings",smooth?"good":"bad"],
+    ["Playable on High (30–59)",play+" / "+all.length,res+"p · High settings","warn"],
+    ["Struggles on High (<30)",struggle+" / "+all.length,"Use Low / 720p — see verdict per game","bad"],
+    ["Playable on Low (30+)",lowPlay+" / "+all.length,res+"p · Low settings","good"]
+  ].map(c=>`<div class="stat"><div class="k">${c[0]}</div><div class="v ${c[3]}">${c[1]}</div><div class="s">${c[2]}</div></div>`).join("");
+  let rows=all.filter(r=>{
+    if(filter==="smooth"&&r.high<60)return false;
+    if(filter==="playable"&&(r.high<30||r.high>=60))return false;
+    if(filter==="struggle"&&r.high>=30)return false;
+    if(filter==="modern"&&(r.g.era||"Modern")==="Old-gen")return false;
+    if(filter==="oldgen"&&(r.g.era||"Modern")!=="Old-gen")return false;
+    return !q||(r.g.name+" "+r.g.genre+" "+(r.g.year||"")).toLowerCase().includes(q);
+  });
+  rows.sort((a,c)=>sort==="name"?a.g.name.localeCompare(c.g.name):
+    sort==="fps-asc"?a.high-c.high:c.high-a.high);
+  $("myCount").innerHTML="Showing <b>"+rows.length+" of "+all.length+" games</b> at <b>"+res+"p</b> on Intel Core i5-13420H + Intel UHD Graphics + 24 GB DDR4-3200.";
+  const cell=(f,label)=>`<div class="my-fps ${f>=60?"good":f>=30?"warn":"bad"}">${Math.round(f)}<small>${label} FPS</small></div>`;
+  $("myGamesList").innerHTML=
+    `<div class="my-game-row head"><div>Game</div><div style="text-align:center">Low</div><div style="text-align:center">Medium</div><div style="text-align:center">High</div><div class="my-verdict">What to play on</div></div>`+
+    (rows.map((r,i)=>`<div class="my-game-row">
+      <div class="my-game-name">${i+1}. ${esc(r.g.name)}<small>${esc(r.g.genre)}${r.g.year?" · "+r.g.year:""} · ${(r.g.era||"Modern")==="Old-gen"?"Old-gen classic":"Modern"}</small></div>
+      ${cell(r.low,"Low")}${cell(r.med,"Medium")}${cell(r.high,"High")}
+      <div class="my-verdict ${r.high>=60?"good":r.low>=30?"warn":"bad"}">${esc(r.verdict)}</div>
+    </div>`).join("")||`<div class="my-game-row"><div class="my-game-name">No games match that search/filter.</div></div>`);
+}
+["myRes","myFilter","mySort","mySearch"].forEach(id=>$(id).addEventListener("input",renderMyGames));
+$("myCopyBtn").addEventListener("click",async()=>{
+  const res=+$("myRes").value,rows=myGameRows(res).sort((a,c)=>c.high-a.high);
+  const text="FrameForge — all "+rows.length+" games on my Lenovo (Intel Core i5-13420H + Intel UHD Graphics 48EU + 24 GB DDR4-3200 16+8 dual channel, LENOVO LNVNB161216) at "+res+"p, native, plugged in\n"+
+    rows.map((r,i)=>(i+1)+". "+r.g.name+" — Low "+Math.round(r.low)+" FPS · Medium "+Math.round(r.med)+" FPS · High "+Math.round(r.high)+" FPS — "+r.verdict).join("\n");
+  try{await navigator.clipboard.writeText(text);
+    $("myCopyStatus").innerHTML="<b>Full list copied.</b> Paste it anywhere — all "+rows.length+" games with Low / Medium / High FPS at "+res+"p.";
+  }catch(e){$("myCopyStatus").innerHTML="<b>Copy was blocked by the browser.</b> The full list is on screen above — search or filter it here.";}
+});
+renderMyGames();
+$("heroMyGamesBtn").addEventListener("click",()=>{
+  const tab=document.querySelector('#tabBar button[data-tab="analyze"]');
+  if(tab)tab.click();
+  $("myGamesCard").scrollIntoView({behavior:"smooth",block:"start"});
+});
 $("heroAnalyzeBtn").addEventListener("click",()=>{
   const tab=document.querySelector('#tabBar button[data-tab="analyze"]');
   if(tab)tab.click();
