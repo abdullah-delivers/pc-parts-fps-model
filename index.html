@@ -927,6 +927,34 @@ textarea.spec-paste::placeholder{color:var(--field-ph)}
   border-radius:12px;background:var(--panel2);font-size:.93rem;overflow-wrap:anywhere}
 .exact-found .tick{color:var(--good);font-weight:900}
 @media(max-width:640px){.cmd-row{grid-template-columns:1fr}.cmd-row .os{padding-top:0}}
+
+/* ===== Scroll performance: same look, no per-frame repaint =====
+   1) Page backdrop moves to a fixed composited layer instead of
+      background-attachment:fixed (which repainted the full gradient
+      on every scroll frame). */
+html{background:var(--bg)}
+body{background:transparent;background-attachment:scroll}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--body-bg)}
+/* 2) No backdrop blur over scrolling content. */
+.hero-stats span{backdrop-filter:none;-webkit-backdrop-filter:none}
+/* 3) Zone label bob uses transform (composited), not margin (layout). */
+@keyframes labelBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+/* 5) Decorative infinite animations run only while their host is on
+      screen (the script at the end of the page toggles .inview).
+      Background-position animations repaint every frame, and there
+      are hundreds of animated cards in the games/parts/laptop lists. */
+nav.tabs::after,h2::after,section.panel::before,.card::after,.stat::after,
+.pc2d::before,.fill::before,.meter>div::after,.preset-card::before,
+footer::before,#compInfo::before,.hero::before,.zone .zl,
+nav.tabs button.active,.comp-btns button.active,.lock-btns button.active,
+.assembly-steps li.now .step-ico{animation-play-state:paused}
+nav.tabs.inview::after,h2.inview::after,section.panel.inview::before,
+.card.inview::after,.stat.inview::after,.pc2d.inview::before,
+.fill.inview::before,.meter.inview>div::after,.preset-card.inview::before,
+footer.inview::before,#compInfo.inview::before,.hero.inview::before,
+.zone.inview .zl,nav.tabs button.active.inview,.comp-btns button.active.inview,
+.lock-btns button.active.inview,
+.assembly-steps li.now.inview .step-ico{animation-play-state:running}
 </style>
 </head>
 <body>
@@ -3560,7 +3588,7 @@ function renderPc2d(pulseComp){
     <div class="pc2d-grid">`+
    zoneData().map(z=>`<button type="button" class="zone zone-${z.comp}${selectedComp===z.comp?" sel":""}${pulseComp===z.comp?" pulse":""}"
       data-comp="${z.comp}" data-type="${z.type}" aria-label="${esc(z.k)}: ${esc(z.name)}. Click to change.">
-      <img src="${z.photo}" alt="Real product photo of ${esc(z.name)}" decoding="async" fetchpriority="high">
+      <img src="${z.photo}" alt="Real product photo of ${esc(z.name)}" loading="lazy" decoding="async">
       <span class="zl"><span class="zk">${esc(z.k)}</span>
       <span class="zn" style="display:block">${esc(z.name)}</span>
       <span class="zs" style="display:block">${esc(z.spec)}</span></span></button>`).join("")+
@@ -3767,7 +3795,7 @@ function renderGallery(){
       if(shown>galleryLimit)return;
       const installed=picked[type]===i;
       html+=`<button type="button" class="part-card${installed?" installed":""}" data-type="${type}" data-idx="${i}" aria-pressed="${installed}">
-        <img class="photo" src="${photoFor(type,p)}" alt="Real product photo — ${esc(p.name)}" loading="lazy">
+        <img class="photo" src="${photoFor(type,p)}" alt="Real product photo — ${esc(p.name)}" loading="lazy" decoding="async">
         <div class="photo-cap">${ico("camera")}Real product photo — ${esc(p.series)}</div>
         <span class="series">${esc(p.series)}</span>${isOlder(p)?'<span class="era-badge">Older generation</span>':""}${installed?'<span class="installed-tag">'+ico("check")+' In your PC</span>':""}
         <div class="pn">${esc(p.name)}</div>
@@ -3966,7 +3994,7 @@ function renderLaptops(){
     (list.length?`<div class="stat"><div class="k">Fastest shown</div><div class="v">${esc(list.reduce((a,b)=>b.fps>a.fps?b:a).name.split("(")[0])}</div><div class="s">${Math.max(...list.map(l=>l.fps))} FPS avg · 1080p High · ${GAMES.length} games</div></div>
     <div class="stat"><div class="k">Lightest shown</div><div class="v">${Math.min(...list.map(l=>l.weight)).toFixed(1)} kg</div><div class="s">Check charger weight too on gaming models</div></div>`:"");
   $("laptopGrid").innerHTML=list.map(l=>`<article class="laptop-card">
-    <img class="photo" src="${laptopPhoto(l)}" alt="Product photo of the ${esc(l.name)} laptop family" loading="lazy">
+    <img class="photo" src="${laptopPhoto(l)}" alt="Product photo of the ${esc(l.name)} laptop family" loading="lazy" decoding="async">
     <div class="photo-cap">${ico("camera")}${l.photo?"Family photo":"Real product photo"} — ${esc(l.name)}</div>
     <span class="series" style="display:inline-block;margin-top:7px;font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#fff;padding:3px 9px;border-radius:99px;background:linear-gradient(90deg,#0b7a66,#0a120e 70%,#b96f00)">${l.year} · ${esc(l.era)} · ${esc(l.use)} · ${esc(l.gpuType)} GPU</span>
     <h3>${esc(l.name)}</h3>
@@ -4879,6 +4907,45 @@ $("anClearBtn").addEventListener("click",()=>{
   $("analyzeStatus").innerHTML="Cleared — gathered specs are gone from this tab. Nothing was uploaded or saved. Press <b>Allow &amp; scan this device</b> to start again.";
 });
 $("anLoadBtn").addEventListener("click",anLoadIntoBuilder);
+</script>
+<script>
+"use strict";
+/* Scroll performance: decorative infinite animations only run while
+   their host element is on screen (see .inview rules in the CSS).
+   New cards rendered by filters/tabs are picked up via MutationObserver. */
+(function(){
+  var SEL="nav.tabs,h2,section.panel,.card,.stat,.pc2d,.fill,.meter,.preset-card,footer,#compInfo,.hero,nav.tabs button,.comp-btns button,.lock-btns button,.assembly-steps li,.zone";
+  if(!("IntersectionObserver" in window)){
+    document.querySelectorAll(SEL).forEach(function(el){el.classList.add("inview")});
+    return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    for(var i=0;i<entries.length;i++){
+      entries[i].target.classList.toggle("inview",entries[i].isIntersecting);
+    }
+  },{rootMargin:"120px 0px"});
+  function watch(root){
+    if(root.nodeType!==1)return;
+    if(root.matches(SEL)&&!root.dataset.perfWatch){root.dataset.perfWatch="1";io.observe(root)}
+    var found=root.querySelectorAll(SEL);
+    for(var i=0;i<found.length;i++){
+      if(!found[i].dataset.perfWatch){found[i].dataset.perfWatch="1";io.observe(found[i])}
+    }
+  }
+  watch(document.body);
+  var queued=false,pending=[];
+  new MutationObserver(function(muts){
+    for(var i=0;i<muts.length;i++){
+      for(var j=0;j<muts[i].addedNodes.length;j++)pending.push(muts[i].addedNodes[j]);
+    }
+    if(queued)return;queued=true;
+    requestAnimationFrame(function(){
+      queued=false;
+      var nodes=pending;pending=[];
+      for(var i=0;i<nodes.length;i++)watch(nodes[i]);
+    });
+  }).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>
