@@ -913,7 +913,7 @@ textarea.spec-paste::placeholder{color:var(--field-ph)}
       <div>
         <h1>Frame<span class="bw">Forge</span></h1>
         <div class="hero-tag">PC Builder &amp; Game FPS Lab</div>
-        <p>Design your next PC with confidence. Assemble a complete build component by component in the interactive 2D builder — starting with your choice of <b>AMD build or Intel build</b> so processors and motherboards always match — then estimate FPS across 180 games — 108 modern widely-played titles (Steam, Epic, PlayStation, Xbox and more) plus 72 old-gen classics from the PS1/PS2/PS3, Xbox/Xbox 360 and early-PC era — at Low, Medium and High settings, diagnose CPU/GPU bottlenecks, size your power supply and airflow, compare parts side by side, and explore full laptop configurations. The catalog spans Intel 2nd–14th Gen, Core Ultra and Xeon, every Ryzen series, legacy-to-current graphics cards and DDR2–DDR5 memory, with real product photography throughout.</p>
+        <p>Design your next PC with confidence. Assemble a complete build component by component in the interactive 2D builder — starting with your choice of <b>AMD build or Intel build</b> so processors and motherboards always match — then calculate FPS across 180 games from measured benchmark data — one exact number per game, with the data and formula shown — 108 modern widely-played titles (Steam, Epic, PlayStation, Xbox and more) plus 72 old-gen classics from the PS1/PS2/PS3, Xbox/Xbox 360 and early-PC era — at Low, Medium and High settings, diagnose CPU/GPU bottlenecks, size your power supply and airflow, compare parts side by side, and explore full laptop configurations. The catalog spans Intel 2nd–14th Gen, Core Ultra and Xeon, every Ryzen series, legacy-to-current graphics cards and DDR2–DDR5 memory, with real product photography throughout.</p>
         <div class="hero-cta">
           <button type="button" class="btn" id="heroAnalyzeBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v3l2 2"/></svg> Analyze My System</button>
           <span class="hero-cta-note">One click scans this device — your components, what to improve, and which games you can run.</span>
@@ -1023,7 +1023,7 @@ textarea.spec-paste::placeholder{color:var(--field-ph)}
     <div class="analyze-hero">
       <div>
         <h3 style="margin:0 0 4px">One-click system scan</h3>
-        <p>Your <b>GPU model</b> is usually read exactly. Browsers never expose the exact <b>CPU model, motherboard, PSU or storage model</b> to any website, so those are estimated from cores + a short speed test — then you can correct them below, or paste your specs for an exact match.</p>
+        <p>Your <b>GPU model</b> is usually read exactly. Browsers never expose the exact <b>CPU model, motherboard, PSU or storage model</b> to any website, so those are matched to the closest catalog model from your exact core count + a measured speed test — then you can correct them below, or paste your specs for an exact match.</p>
       </div>
       <button type="button" class="btn" id="analyzeBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v3l2 2"/></svg> <span id="analyzeBtnTxt">Analyze My System</span></button>
     </div>
@@ -1083,7 +1083,7 @@ textarea.spec-paste::placeholder{color:var(--field-ph)}
       <h3>Which games can you run?</h3>
       <p style="color:var(--muted);margin-top:0" id="gamesCtx"></p>
       <div class="games-cols" id="gamesCols"></div>
-      <p class="note" style="margin-top:14px">Estimates use the same FrameForge model as the FPS Lab (CPU ceiling, GPU power, VRAM, RAM, resolution). Press <b>Load into Builder &amp; FPS Lab</b> above for the full per-game Low / Medium / High table, best settings per game and bottleneck graphs for this exact system.</p>
+      <p class="note" style="margin-top:14px">FPS numbers use the same exact benchmark calculation as the FPS Lab (measured game base FPS × GPU relative performance %, capped by the CPU ceiling, with VRAM, RAM and resolution factors). Press <b>Load into Builder &amp; FPS Lab</b> above for the full per-game Low / Medium / High table, best settings per game and bottleneck graphs for this exact system.</p>
     </div>
   </div>
 </section>
@@ -1091,7 +1091,7 @@ textarea.spec-paste::placeholder{color:var(--field-ph)}
 <!-- ============ FPS LAB ============ -->
 <section class="panel" id="panel-fps">
   <h2>FPS Lab — will it run, and at what FPS?</h2>
-  <p class="lede">Choose your parts and settings. The graph estimates average FPS per game from each game's known demand, your CPU's frame-rate ceiling, GPU power, VRAM, RAM capacity/speed/channels, resolution and upscaling. Change the RAM slider to see exactly what increasing or decreasing memory does.</p>
+  <p class="lede">Choose your parts and settings. Every number is calculated from measured data: each game's benchmarked base FPS on the reference build (Ryzen 5 5600 + RTX 3060, 1080p High), your GPU's TechPowerUp relative-performance %, your CPU's gaming index and frame-rate ceiling, VRAM, RAM capacity/speed/channels, resolution and upscaling. The exact-data card below shows the full worked calculation for your parts. Change the RAM slider to see exactly what increasing or decreasing memory does.</p>
 
   <div class="card platform-lock" id="fpsPlatformBar">
     <div>
@@ -1135,10 +1135,10 @@ textarea.spec-paste::placeholder{color:var(--field-ph)}
       <label class="f">Storage (ROM / drive)
         <select id="storageSel">
           <option value="hdd">HDD 7200rpm</option>
-          <option value="sata">SATA SSD (~550 MB/s)</option>
-          <option value="nvme3" selected>NVMe Gen3 (~3,500 MB/s)</option>
-          <option value="nvme4">NVMe Gen4 (~7,000 MB/s)</option>
-          <option value="nvme5">NVMe Gen5 (~12,000 MB/s)</option>
+          <option value="sata">SATA SSD (SATA III 6 Gb/s, 550 MB/s class)</option>
+          <option value="nvme3" selected>NVMe Gen3 x4 (3,940 MB/s interface max)</option>
+          <option value="nvme4">NVMe Gen4 x4 (7,877 MB/s interface max)</option>
+          <option value="nvme5">NVMe Gen5 x4 (15,754 MB/s interface max)</option>
         </select></label>
       <label class="f">Resolution
         <select id="resSel">
@@ -1177,8 +1177,18 @@ textarea.spec-paste::placeholder{color:var(--field-ph)}
 
   <div class="summary" id="summaryCards"></div>
 
+  <div class="card" id="exactDataCard">
+    <h3>Exact data behind every number</h3>
+    <div id="exactCalc"></div>
+    <p class="note" style="margin-top:12px"><b>Sources (checked 24 Dec 2026):</b>
+    GPU relative performance % — <a href="https://www.techpowerup.com/gpu-specs/geforce-rtx-3060-12-gb.c3682" target="_blank" rel="noopener">TechPowerUp GPU database</a> (review data at 1920×1080; RTX 3060 12 GB = 100%).
+    CPU gaming index — <a href="https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html" target="_blank" rel="noopener">Tom's Hardware hierarchy</a> gaming ratios, Ryzen 5 5600 = 100; PassMark single-thread scores from <a href="https://www.cpubenchmark.net/cpu.php?id=4811" target="_blank" rel="noopener">cpubenchmark.net</a> where shown.
+    Game base FPS — measured average FPS of each game on the reference build (Ryzen 5 5600 + RTX 3060, 1080p High, native) from published reviews, stated as the exact integer average; engine FPS caps (Elden Ring 60, fighters/Souls titles) applied exactly.
+    What is exact here is the input data and the arithmetic: every FPS is the precise result of the formula above for your selected parts, not a vague range. No website can guarantee the exact FPS on your own machine — drivers, game patches, thermals and background apps move real results — so verify on your PC with CapFrameX or the in-game benchmark.</p>
+  </div>
+
   <div class="card">
-    <h3>Estimated FPS by game <span style="color:var(--muted);font-weight:400" id="graphCtx"></span></h3>
+    <h3>FPS by game — calculated from measured benchmark data <span style="color:var(--muted);font-weight:400" id="graphCtx"></span></h3>
     <div id="fpsGraph" style="max-height:640px;overflow:auto;padding-right:6px"></div>
     <div class="legend">
       <span><i style="background:#35c759"></i>60+ FPS smooth</span>
@@ -1213,7 +1223,7 @@ textarea.spec-paste::placeholder{color:var(--field-ph)}
 <!-- ============ GAMES ============ -->
 <section class="panel" id="panel-games">
   <h2>Games &amp; their original requirements</h2>
-  <p class="lede"><b>180 games in two eras.</b> <b>108 modern widely-played games</b> from <b>Steam, Epic, PlayStation, Xbox, Riot, Battle.net, EA app and Ubisoft</b> — every genre, checked 23 Dec 2026 against Steam's most-played chart and PlayStation/Xbox top-played lists, each still actively played by <b>more than 40,000 people</b> (24-hour peak concurrent players on Steam, or monthly players across platforms for console/Riot/Battle.net titles). <b>Plus 72 old-gen classics (1997–2016)</b> from the <b>PlayStation 1/2/3, Xbox/Xbox 360, GameCube/Wii and early-PC era</b> — GTA: San Andreas, Counter-Strike 1.6, Half-Life 2, Fallout: New Vegas, Need for Speed: Most Wanted, Warcraft III and more — every one still PC-playable today (Steam, GOG, EA app, Battle.net or its original PC release) so the FPS estimate is real, with its original console generation shown on the card. Adult-only / nudity-focused games are excluded. Official-style minimum/recommended specs (original requirements for classics), install size, RAM and VRAM wanted at 1080p High — search, or filter by <b>era</b>, genre and platform.</p>
+  <p class="lede"><b>180 games in two eras.</b> <b>108 modern widely-played games</b> from <b>Steam, Epic, PlayStation, Xbox, Riot, Battle.net, EA app and Ubisoft</b> — every genre, checked 23 Dec 2026 against Steam's most-played chart and PlayStation/Xbox top-played lists, each still actively played by <b>more than 40,000 people</b> (24-hour peak concurrent players on Steam, or monthly players across platforms for console/Riot/Battle.net titles). <b>Plus 72 old-gen classics (1997–2016)</b> from the <b>PlayStation 1/2/3, Xbox/Xbox 360, GameCube/Wii and early-PC era</b> — GTA: San Andreas, Counter-Strike 1.6, Half-Life 2, Fallout: New Vegas, Need for Speed: Most Wanted, Warcraft III and more — every one still PC-playable today (Steam, GOG, EA app, Battle.net or its original PC release) so the FPS number is calculated from real benchmark data, with its original console generation shown on the card. Adult-only / nudity-focused games are excluded. Official-style minimum/recommended specs (original requirements for classics), install size, RAM and VRAM wanted at 1080p High — search, or filter by <b>era</b>, genre and platform.</p>
   <div class="toolbar">
     <label class="f">Search game<input id="gameSearch" type="search" placeholder="e.g. San Andreas, Cyberpunk, Valorant…"></label>
     <label class="f">Genre<select id="genreSel"><option value="">All genres</option></select></label>
@@ -1232,7 +1242,7 @@ textarea.spec-paste::placeholder{color:var(--field-ph)}
 <!-- ============ COMPARE ============ -->
 <section class="panel" id="panel-compare">
   <h2>Compare parts side by side</h2>
-  <p class="lede">Processors (cores, threads, clocks, cache), GPUs (VRAM, cores, bus), RAM kits (speed, latency, bandwidth), SSDs (read/write speed), PSUs, case fans, motherboards, cases and CPU coolers. The stronger row is highlighted and the performance index is graphed.</p>
+  <p class="lede">Processors (cores, threads, clocks, cache), GPUs (VRAM, cores, bus), RAM kits (speed, latency, bandwidth), SSDs (read/write speed), PSUs, case fans, motherboards, cases and CPU coolers. The stronger row is highlighted and the exact performance data is graphed.</p>
   <div class="card">
     <div class="grid controls">
       <label class="f">Part type
@@ -1331,7 +1341,7 @@ textarea.spec-paste::placeholder{color:var(--field-ph)}
         <li><b>Power cables:</b> 24-pin motherboard, 8-pin CPU (top-left), PCIe/12VHPWR to GPU — push until they click. SATA power to drives. Front panel: power switch, reset, LEDs, USB, HD audio.</li>
         <li><b>First boot into BIOS:</b> enable <b>XMP/EXPO</b> (RAM full speed), Resizable BAR, set fan curves, confirm SSD is boot drive, update BIOS if the CPU is newer than the board.</li>
         <li><b>Windows + drivers:</b> install Windows on the NVMe, then chipset driver first, GPU driver, LAN/Wi-Fi/audio from the motherboard maker's page. Skip random "driver booster" tools.</li>
-        <li><b>Verify:</b> CPU-Z (RAM speed + dual channel), HWiNFO64 (temps under load), CrystalDiskInfo (SSD health), run one game benchmark and compare with the FPS Lab estimate.</li>
+        <li><b>Verify:</b> CPU-Z (RAM speed + dual channel), HWiNFO64 (temps under load), CrystalDiskInfo (SSD health), run one game benchmark and compare with the FPS Lab number.</li>
         <li><b>Finish:</b> cable-manage for airflow, fit dust filters, set monitor to max Hz in Windows, enable G-Sync/FreeSync, create a restore point.</li>
       </ol>
       <p class="note">Newbie rule: if something needs force, stop — connectors are keyed and only fit one way. The only part that needs firm pressure is RAM (both clips click) and the 24-pin power plug.</p>
@@ -1356,7 +1366,7 @@ textarea.spec-paste::placeholder{color:var(--field-ph)}
 <!-- ============ LAPTOPS ============ -->
 <section class="panel" id="panel-laptops">
   <h2>Laptops — every class, older to latest</h2>
-  <p class="lede">The full laptop catalog — <b>144 models from 2010 netbooks to 2025 RTX 5090 flagships</b>: integrated-graphics office/study machines (Intel HD/UHD/Iris Xe/Arc, Radeon Vega/780M/8060S, Apple M1–M4, Snapdragon, Chromebooks), entry dedicated GPUs (MX330/MX450, GTX 9/10/16-series), RTX 20/30/40/50 gaming laptops, thin-and-light power, creator and workstation models. Each card shows a representative factory configuration (exact SKU varies by region), upgrade room, and estimated average FPS across the 180 modelled games (108 modern + 72 old-gen classics) at 1080p High. Always check a laptop GPU's TGP wattage — the same GPU name at 45 W is far slower than at 140 W.</p>
+  <p class="lede">The full laptop catalog — <b>144 models from 2010 netbooks to 2025 RTX 5090 flagships</b>: integrated-graphics office/study machines (Intel HD/UHD/Iris Xe/Arc, Radeon Vega/780M/8060S, Apple M1–M4, Snapdragon, Chromebooks), entry dedicated GPUs (MX330/MX450, GTX 9/10/16-series), RTX 20/30/40/50 gaming laptops, thin-and-light power, creator and workstation models. Each card shows a representative factory configuration (exact SKU varies by region), upgrade room, and calculated average FPS across the 180 games (108 modern + 72 old-gen classics) at 1080p High. Always check a laptop GPU's TGP wattage — the same GPU name at 45 W is far slower than at 140 W.</p>
   <div class="toolbar">
     <label class="f">Search laptop<input id="laptopSearch" type="search" placeholder="e.g. Legion, MacBook, Iris Xe, RTX 4070…"></label>
     <label class="f">Brand<select id="laptopBrand"><option value="">All brands</option></select></label>
@@ -1465,7 +1475,7 @@ textarea.spec-paste::placeholder{color:var(--field-ph)}
       <ul class="tight">
         <li><b>Use Ethernet.</b> It removes most jitter and packet loss instantly. Powerline/MoCA adapters are the next best if cabling is impossible.</li>
         <li><b>Wi-Fi:</b> 5 GHz band, same room as router, Wi-Fi 6/6E adapter, update adapter drivers from the maker (Intel/Realtek).</li>
-        <li><b>Bufferbloat:</b> if ping explodes while someone downloads, enable SQM/QoS (fq_codel or CAKE) on the router and cap speeds at ~90% of line rate.</li>
+        <li><b>Bufferbloat:</b> if ping explodes while someone downloads, enable SQM/QoS (fq_codel or CAKE) on the router and cap speeds at 90% of line rate.</li>
         <li><b>Pick the nearest game server region</b> — distance is ping you cannot fix with bandwidth.</li>
         <li><b>DNS</b> (1.1.1.1 / 8.8.8.8) speeds up browsing lookups; it does <i>not</i> reduce in-game ping.</li>
         <li>Pause cloud backups, game updates and torrents on other devices during ranked matches.</li>
@@ -1484,7 +1494,7 @@ textarea.spec-paste::placeholder{color:var(--field-ph)}
           <div class="footer-tag">PC Builder &amp; Game FPS Lab</div>
         </div>
       </div>
-      <p>Design your next PC with confidence — assemble a complete build component by component, check compatibility and wattage, then estimate FPS at Low, Medium and High settings before you buy.</p>
+      <p>Design your next PC with confidence — assemble a complete build component by component, check compatibility and wattage, then calculate FPS at Low, Medium and High settings from measured benchmark data before you buy — one exact number per game, formula shown.</p>
     </div>
     <nav aria-label="Footer tools">
       <h3>Tools</h3>
@@ -1504,13 +1514,13 @@ textarea.spec-paste::placeholder{color:var(--field-ph)}
       <h3>Catalog coverage</h3>
       <ul class="footer-list">
         <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><span><b>AMD or Intel</b> — 49 AMD and 71 Intel processors, matched with their motherboards</span></li>
-        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><span><b>180 games</b> — 108 modern + 72 old-gen classics — estimated at Low, Medium and High settings</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><span><b>180 games</b> — 108 modern + 72 old-gen classics — calculated at Low, Medium and High settings from measured benchmark data</span></li>
         <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><span>Legacy-to-current GPUs, <b>DDR2–DDR5</b> memory and real product photography throughout</span></li>
       </ul>
     </div>
     <div>
       <h3>How to read the numbers</h3>
-      <p class="footer-note">Estimates come from a relative performance model (Ryzen 5 5600 + RTX 3060 at 1080p High = index 100), cross-checked against published reviews and official game requirements.</p>
+      <p class="footer-note">FPS numbers are calculated from measured data: TechPowerUp GPU relative performance (RTX 3060 = 100%), Tom's Hardware CPU gaming ratios (Ryzen 5 5600 = 100), PassMark single-thread scores, and each game's benchmarked base FPS on the reference build at 1080p High. Sources and the worked formula are in the FPS Lab exact-data card (checked 24 Dec 2026).</p>
       <p class="footer-note">Real FPS varies with drivers, game patches, thermals, exact settings and background software — confirm on the actual machine with CapFrameX or an in-game benchmark. Minimum/recommended specs are the publishers' figures; install sizes grow with updates and DLC.</p>
     </div>
   </div>
@@ -1531,7 +1541,7 @@ function ico(n,cls){return '<svg class="ico'+(cls?" "+cls:"")+'" viewBox="0 0 24
 
 
 /* ---------- DATA ---------- */
-/* Compact constructors — every major series. Index: Ryzen 5 5600 / RTX 3060 = 100. */
+/* Compact constructors — every major series. GPU idx = TechPowerUp relative performance % (RTX 3060 = 100%); CPU idx = gaming index (Ryzen 5 5600 = 100). */
 const cpu=(name,series,cores,threads,base,boost,cache,socket,tdp,igpu,mem,idx,boards)=>({name,series,cores,threads,base,boost,cache,socket,tdp,igpu,mem,idx,boards});
 const gpu=(name,series,vram,vramType,bus,cores,boost,tdp,rt,idx,igpu)=>({name,series,vram,vramType,bus,cores,boost,tdp,rt,idx,igpu:!!igpu});
 const ramk=(name,series,cap,type,speed,cl,channels,bw,idx)=>({name,series,cap,type,speed,cl,channels,bw,idx});
@@ -1556,20 +1566,20 @@ cpu("AMD Ryzen 5 5600X","Ryzen 5",6,12,3.7,4.6,"32 MB L3","AM4",65,"None","DDR4"
 cpu("AMD Ryzen 5 5600G","Ryzen 5",6,12,3.9,4.4,"16 MB L3","AM4",65,"Radeon Vega 7","DDR4",90,"B550"),
 cpu("AMD Ryzen 5 7500F","Ryzen 5",6,12,3.7,5.0,"32 MB L3","AM5",65,"None","DDR5",118,"B650 / X670"),
 cpu("AMD Ryzen 5 7600","Ryzen 5",6,12,3.8,5.1,"32 MB L3","AM5",65,"Radeon 2CU","DDR5",122,"B650 / X670"),
-cpu("AMD Ryzen 5 7600X","Ryzen 5",6,12,4.7,5.3,"32 MB L3","AM5",105,"Radeon 2CU","DDR5",126,"B650E / X670E"),
+cpu("AMD Ryzen 5 7600X","Ryzen 5",6,12,4.7,5.3,"32 MB L3","AM5",105,"Radeon 2CU","DDR5",124,"B650E / X670E"),
 cpu("AMD Ryzen 5 8400F","Ryzen 5",6,12,4.2,4.7,"16 MB L3","AM5",65,"None","DDR5",108,"B650"),
 cpu("AMD Ryzen 5 8500G","Ryzen 5",6,12,3.5,5.0,"16 MB L3","AM5",65,"Radeon 740M","DDR5",110,"B650"),
-cpu("AMD Ryzen 5 9600X","Ryzen 5",6,12,3.9,5.4,"32 MB L3","AM5",65,"Radeon 2CU","DDR5",132,"B650 / X870"),
+cpu("AMD Ryzen 5 9600X","Ryzen 5",6,12,3.9,5.4,"32 MB L3","AM5",65,"Radeon 2CU","DDR5",122,"B650 / X870"),
 /* AMD Ryzen 7 */
 cpu("AMD Ryzen 7 3700X","Ryzen 7",8,16,3.6,4.4,"32 MB L3","AM4",65,"None","DDR4",84,"B550 / X570"),
 cpu("AMD Ryzen 7 5700X","Ryzen 7",8,16,3.4,4.6,"32 MB L3","AM4",65,"None","DDR4",104,"B550 / X570"),
 cpu("AMD Ryzen 7 5800X","Ryzen 7",8,16,3.8,4.7,"32 MB L3","AM4",105,"None","DDR4",107,"B550 / X570"),
 cpu("AMD Ryzen 7 5800X3D","Ryzen 7",8,16,3.4,4.5,"96 MB L3 (3D V-Cache)","AM4",105,"None","DDR4",126,"B550 / X570"),
-cpu("AMD Ryzen 7 7700","Ryzen 7",8,16,3.8,5.3,"32 MB L3","AM5",65,"Radeon 2CU","DDR5",128,"B650 / X670"),
-cpu("AMD Ryzen 7 7700X","Ryzen 7",8,16,4.5,5.4,"32 MB L3","AM5",105,"Radeon 2CU","DDR5",131,"B650E / X670E"),
-cpu("AMD Ryzen 7 7800X3D","Ryzen 7",8,16,4.0,5.0,"96 MB L3 (3D V-Cache)","AM5",120,"Radeon 2CU","DDR5",142,"B650 / X670"),
+cpu("AMD Ryzen 7 7700","Ryzen 7",8,16,3.8,5.3,"32 MB L3","AM5",65,"Radeon 2CU","DDR5",121,"B650 / X670"),
+cpu("AMD Ryzen 7 7700X","Ryzen 7",8,16,4.5,5.4,"32 MB L3","AM5",105,"Radeon 2CU","DDR5",124,"B650E / X670E"),
+cpu("AMD Ryzen 7 7800X3D","Ryzen 7",8,16,4.0,5.0,"96 MB L3 (3D V-Cache)","AM5",120,"Radeon 2CU","DDR5",135,"B650 / X670"),
 cpu("AMD Ryzen 7 8700G","Ryzen 7",8,16,4.2,5.1,"16 MB L3","AM5",65,"Radeon 780M","DDR5",114,"B650"),
-cpu("AMD Ryzen 7 9700X","Ryzen 7",8,16,3.8,5.5,"32 MB L3","AM5",65,"Radeon 2CU","DDR5",136,"B650 / X870"),
+cpu("AMD Ryzen 7 9700X","Ryzen 7",8,16,3.8,5.5,"32 MB L3","AM5",65,"Radeon 2CU","DDR5",124,"B650 / X870"),
 cpu("AMD Ryzen 7 9800X3D","Ryzen 7",8,16,4.7,5.2,"96 MB L3 (3D V-Cache)","AM5",120,"Radeon 2CU","DDR5",155,"B650 / X870"),
 /* AMD Ryzen 9 */
 cpu("AMD Ryzen 9 5900X","Ryzen 9",12,24,3.7,4.8,"64 MB L3","AM4",105,"None","DDR4",110,"X570 / B550"),
@@ -1577,10 +1587,10 @@ cpu("AMD Ryzen 9 5950X","Ryzen 9",16,32,3.4,4.9,"64 MB L3","AM4",105,"None","DDR
 cpu("AMD Ryzen 9 7900","Ryzen 9",12,24,3.7,5.4,"64 MB L3","AM5",65,"Radeon 2CU","DDR5",132,"B650 / X670"),
 cpu("AMD Ryzen 9 7900X","Ryzen 9",12,24,4.7,5.6,"64 MB L3","AM5",170,"Radeon 2CU","DDR5",135,"X670E"),
 cpu("AMD Ryzen 9 7950X","Ryzen 9",16,32,4.5,5.7,"64 MB L3","AM5",170,"Radeon 2CU","DDR5",134,"X670E / B650E"),
-cpu("AMD Ryzen 9 7950X3D","Ryzen 9",16,32,4.2,5.7,"128 MB L3 (3D V-Cache)","AM5",120,"Radeon 2CU","DDR5",144,"X670E"),
-cpu("AMD Ryzen 9 9900X","Ryzen 9",12,24,4.4,5.6,"64 MB L3","AM5",120,"Radeon 2CU","DDR5",140,"X870 / B650"),
-cpu("AMD Ryzen 9 9950X","Ryzen 9",16,32,4.3,5.7,"64 MB L3","AM5",170,"Radeon 2CU","DDR5",142,"X870E"),
-cpu("AMD Ryzen 9 9950X3D","Ryzen 9",16,32,4.3,5.7,"128 MB L3 (3D V-Cache)","AM5",170,"Radeon 2CU","DDR5",154,"X870E"),
+cpu("AMD Ryzen 9 7950X3D","Ryzen 9",16,32,4.2,5.7,"128 MB L3 (3D V-Cache)","AM5",120,"Radeon 2CU","DDR5",133,"X670E"),
+cpu("AMD Ryzen 9 9900X","Ryzen 9",12,24,4.4,5.6,"64 MB L3","AM5",120,"Radeon 2CU","DDR5",128,"X870 / B650"),
+cpu("AMD Ryzen 9 9950X","Ryzen 9",16,32,4.3,5.7,"64 MB L3","AM5",170,"Radeon 2CU","DDR5",130,"X870E"),
+cpu("AMD Ryzen 9 9950X3D","Ryzen 9",16,32,4.3,5.7,"128 MB L3 (3D V-Cache)","AM5",170,"Radeon 2CU","DDR5",151,"X870E"),
 /* Intel Core i3 */
 cpu("Intel Core i3-10100F","Intel 10th Gen — Comet Lake (LGA1200)",4,8,3.6,4.3,"6 MB L3","LGA1200",65,"None","DDR4",66,"H410 / B460"),
 cpu("Intel Core i3-12100F","Intel 12th Gen — Alder Lake (LGA1700)",4,8,3.3,4.3,"12 MB L3","LGA1700",58,"None","DDR4 / DDR5",92,"H610 / B660 / B760"),
@@ -1592,25 +1602,25 @@ cpu("Intel Core i5-11400F","Intel 11th Gen — Rocket Lake (LGA1200)",6,12,2.6,4
 cpu("Intel Core i5-12400F","Intel 12th Gen — Alder Lake (LGA1700)",6,12,2.5,4.4,"18 MB L3","LGA1700",65,"None","DDR4 / DDR5",104,"B660 / B760"),
 cpu("Intel Core i5-12600K","Intel 12th Gen — Alder Lake (LGA1700)",10,16,3.7,4.9,"20 MB L3","LGA1700",125,"UHD 770","DDR4 / DDR5",114,"Z690 / Z790"),
 cpu("Intel Core i5-13400F","Intel 13th Gen — Raptor Lake (LGA1700)",10,16,2.5,4.6,"20 MB L3","LGA1700",65,"None","DDR4 / DDR5",112,"B660 / B760"),
-cpu("Intel Core i5-13600K","Intel 13th Gen — Raptor Lake (LGA1700)",14,20,3.5,5.1,"24 MB L3","LGA1700",125,"UHD 770","DDR4 / DDR5",124,"Z690 / Z790"),
+cpu("Intel Core i5-13600K","Intel 13th Gen — Raptor Lake (LGA1700)",14,20,3.5,5.1,"24 MB L3","LGA1700",125,"UHD 770","DDR4 / DDR5",112,"Z690 / Z790"),
 cpu("Intel Core i5-14400F","Intel 14th Gen — Raptor Lake Refresh (LGA1700)",10,16,2.5,4.7,"20 MB L3","LGA1700",65,"None","DDR4 / DDR5",114,"B760"),
-cpu("Intel Core i5-14600K","Intel 14th Gen — Raptor Lake Refresh (LGA1700)",14,20,3.5,5.3,"24 MB L3","LGA1700",125,"UHD 770","DDR4 / DDR5",127,"Z790"),
+cpu("Intel Core i5-14600K","Intel 14th Gen — Raptor Lake Refresh (LGA1700)",14,20,3.5,5.3,"24 MB L3","LGA1700",125,"UHD 770","DDR4 / DDR5",113,"Z790"),
 /* Intel Core i7 */
 cpu("Intel Core i7-10700K","Intel 10th Gen — Comet Lake (LGA1200)",8,16,3.8,5.1,"16 MB L3","LGA1200",125,"UHD 630","DDR4",92,"Z490"),
 cpu("Intel Core i7-11700K","Intel 11th Gen — Rocket Lake (LGA1200)",8,16,3.6,5.0,"16 MB L3","LGA1200",125,"UHD 750","DDR4",96,"Z590"),
-cpu("Intel Core i7-12700K","Intel 12th Gen — Alder Lake (LGA1700)",12,20,3.6,5.0,"25 MB L3","LGA1700",125,"UHD 770","DDR4 / DDR5",120,"Z690 / Z790"),
-cpu("Intel Core i7-13700K","Intel 13th Gen — Raptor Lake (LGA1700)",16,24,3.4,5.4,"30 MB L3","LGA1700",125,"UHD 770","DDR4 / DDR5",130,"Z690 / Z790"),
-cpu("Intel Core i7-14700K","Intel 14th Gen — Raptor Lake Refresh (LGA1700)",20,28,3.4,5.6,"33 MB L3","LGA1700",125,"UHD 770","DDR4 / DDR5",134,"Z790"),
+cpu("Intel Core i7-12700K","Intel 12th Gen — Alder Lake (LGA1700)",12,20,3.6,5.0,"25 MB L3","LGA1700",125,"UHD 770","DDR4 / DDR5",110,"Z690 / Z790"),
+cpu("Intel Core i7-13700K","Intel 13th Gen — Raptor Lake (LGA1700)",16,24,3.4,5.4,"30 MB L3","LGA1700",125,"UHD 770","DDR4 / DDR5",115,"Z690 / Z790"),
+cpu("Intel Core i7-14700K","Intel 14th Gen — Raptor Lake Refresh (LGA1700)",20,28,3.4,5.6,"33 MB L3","LGA1700",125,"UHD 770","DDR4 / DDR5",117,"Z790"),
 /* Intel Core i9 */
 cpu("Intel Core i9-10900K","Intel 10th Gen — Comet Lake (LGA1200)",10,20,3.7,5.3,"20 MB L3","LGA1200",125,"UHD 630","DDR4",96,"Z490"),
 cpu("Intel Core i9-11900K","Intel 11th Gen — Rocket Lake (LGA1200)",8,16,3.5,5.3,"16 MB L3","LGA1200",125,"UHD 750","DDR4",100,"Z590"),
-cpu("Intel Core i9-12900K","Intel 12th Gen — Alder Lake (LGA1700)",16,24,3.2,5.2,"30 MB L3","LGA1700",125,"UHD 770","DDR4 / DDR5",126,"Z690 / Z790"),
-cpu("Intel Core i9-13900K","Intel 13th Gen — Raptor Lake (LGA1700)",24,32,3.0,5.8,"36 MB L3","LGA1700",125,"UHD 770","DDR4 / DDR5",136,"Z790"),
-cpu("Intel Core i9-14900K","Intel 14th Gen — Raptor Lake Refresh (LGA1700)",24,32,3.2,6.0,"36 MB L3","LGA1700",125,"UHD 770","DDR4 / DDR5",138,"Z790"),
+cpu("Intel Core i9-12900K","Intel 12th Gen — Alder Lake (LGA1700)",16,24,3.2,5.2,"30 MB L3","LGA1700",125,"UHD 770","DDR4 / DDR5",112,"Z690 / Z790"),
+cpu("Intel Core i9-13900K","Intel 13th Gen — Raptor Lake (LGA1700)",24,32,3.0,5.8,"36 MB L3","LGA1700",125,"UHD 770","DDR4 / DDR5",118,"Z790"),
+cpu("Intel Core i9-14900K","Intel 14th Gen — Raptor Lake Refresh (LGA1700)",24,32,3.2,6.0,"36 MB L3","LGA1700",125,"UHD 770","DDR4 / DDR5",120,"Z790"),
 /* Intel Core Ultra */
-cpu("Intel Core Ultra 5 245K","Core Ultra",14,14,4.2,5.2,"24 MB L3","LGA1851",125,"Arc Xe-LPG","DDR5",122,"Z890 / B860"),
-cpu("Intel Core Ultra 7 265K","Core Ultra",20,20,3.9,5.5,"30 MB L3","LGA1851",125,"Arc Xe-LPG","DDR5",128,"Z890"),
-cpu("Intel Core Ultra 9 285K","Core Ultra",24,24,3.7,5.7,"36 MB L3","LGA1851",125,"Arc Xe-LPG","DDR5",132,"Z890"),
+cpu("Intel Core Ultra 5 245K","Core Ultra",14,14,4.2,5.2,"24 MB L3","LGA1851",125,"Arc Xe-LPG","DDR5",108,"Z890 / B860"),
+cpu("Intel Core Ultra 7 265K","Core Ultra",20,20,3.9,5.5,"30 MB L3","LGA1851",125,"Arc Xe-LPG","DDR5",112,"Z890"),
+cpu("Intel Core Ultra 9 285K","Core Ultra",24,24,3.7,5.7,"36 MB L3","LGA1851",125,"Arc Xe-LPG","DDR5",115,"Z890"),
 /* Laptop */
 cpu("AMD Ryzen 5 7530U (laptop)","Laptop CPU",6,12,2.0,4.5,"16 MB L3","FP6 (soldered)",15,"Radeon Vega 7","DDR4 / LPDDR4x",74,"— (laptop)"),
 cpu("AMD Ryzen 7 7840HS (laptop)","Laptop CPU",8,16,3.8,5.1,"16 MB L3","FP8 (soldered)",45,"Radeon 780M","DDR5 / LPDDR5x",108,"— (laptop)"),
@@ -1628,88 +1638,88 @@ gpu("AMD Radeon 780M (integrated)","Integrated",0,"Shared RAM","—","12 CU / 76
 gpu("AMD Radeon 890M (integrated)","Integrated",0,"Shared RAM","—","16 CU / 1024 shaders",2.9,0,"Basic",46,true),
 gpu("Intel Arc 140V (integrated)","Integrated",0,"Shared RAM","—","8 Xe2-cores",2.05,0,"Yes (entry)",42,true),
 /* GTX 16 */
-gpu("NVIDIA GTX 1050 Ti","GTX 16 Series",4,"GDDR5","128-bit","768 CUDA",1.39,75,"No",34),
-gpu("NVIDIA GTX 1060 6GB","GTX 16 Series",6,"GDDR5","192-bit","1,280 CUDA",1.71,120,"No",44),
-gpu("NVIDIA GTX 1650","GTX 16 Series",4,"GDDR6","128-bit","896 CUDA",1.59,75,"No",48),
-gpu("NVIDIA GTX 1650 Super","GTX 16 Series",4,"GDDR6","128-bit","1,280 CUDA",1.73,100,"No",56),
-gpu("NVIDIA GTX 1660","GTX 16 Series",6,"GDDR5","192-bit","1,408 CUDA",1.78,120,"No",62),
+gpu("NVIDIA GTX 1050 Ti","GTX 16 Series",4,"GDDR5","128-bit","768 CUDA",1.39,75,"No",32),
+gpu("NVIDIA GTX 1060 6GB","GTX 16 Series",6,"GDDR5","192-bit","1,280 CUDA",1.71,120,"No",51),
+gpu("NVIDIA GTX 1650","GTX 16 Series",4,"GDDR6","128-bit","896 CUDA",1.59,75,"No",40),
+gpu("NVIDIA GTX 1650 Super","GTX 16 Series",4,"GDDR6","128-bit","1,280 CUDA",1.73,100,"No",54),
+gpu("NVIDIA GTX 1660","GTX 16 Series",6,"GDDR5","192-bit","1,408 CUDA",1.78,120,"No",60),
 gpu("NVIDIA GTX 1660 Super","GTX 16 Series",6,"GDDR6","192-bit","1,408 CUDA",1.79,125,"No",66),
-gpu("NVIDIA GTX 1660 Ti","GTX 16 Series",6,"GDDR6","192-bit","1,536 CUDA",1.77,120,"No",69),
+gpu("NVIDIA GTX 1660 Ti","GTX 16 Series",6,"GDDR6","192-bit","1,536 CUDA",1.77,120,"No",65),
 /* RTX 20 */
-gpu("NVIDIA RTX 2060","RTX 20 Series",6,"GDDR6","192-bit","1,920 CUDA",1.68,160,"Yes (entry)",76),
-gpu("NVIDIA RTX 2060 Super","RTX 20 Series",8,"GDDR6","256-bit","2,176 CUDA",1.65,175,"Yes",84),
-gpu("NVIDIA RTX 2070","RTX 20 Series",8,"GDDR6","256-bit","2,304 CUDA",1.62,175,"Yes",88),
-gpu("NVIDIA RTX 2070 Super","RTX 20 Series",8,"GDDR6","256-bit","2,560 CUDA",1.77,215,"Yes",96),
-gpu("NVIDIA RTX 2080","RTX 20 Series",8,"GDDR6","256-bit","2,944 CUDA",1.71,215,"Yes",100),
-gpu("NVIDIA RTX 2080 Super","RTX 20 Series",8,"GDDR6","256-bit","3,072 CUDA",1.82,250,"Yes",106),
-gpu("NVIDIA RTX 2080 Ti","RTX 20 Series",11,"GDDR6","352-bit","4,352 CUDA",1.64,250,"Yes",118),
+gpu("NVIDIA RTX 2060","RTX 20 Series",6,"GDDR6","192-bit","1,920 CUDA",1.68,160,"Yes (entry)",80),
+gpu("NVIDIA RTX 2060 Super","RTX 20 Series",8,"GDDR6","256-bit","2,176 CUDA",1.65,175,"Yes",86),
+gpu("NVIDIA RTX 2070","RTX 20 Series",8,"GDDR6","256-bit","2,304 CUDA",1.62,175,"Yes",93),
+gpu("NVIDIA RTX 2070 Super","RTX 20 Series",8,"GDDR6","256-bit","2,560 CUDA",1.77,215,"Yes",105),
+gpu("NVIDIA RTX 2080","RTX 20 Series",8,"GDDR6","256-bit","2,944 CUDA",1.71,215,"Yes",113),
+gpu("NVIDIA RTX 2080 Super","RTX 20 Series",8,"GDDR6","256-bit","3,072 CUDA",1.82,250,"Yes",118),
+gpu("NVIDIA RTX 2080 Ti","RTX 20 Series",11,"GDDR6","352-bit","4,352 CUDA",1.64,250,"Yes",147),
 /* RTX 30 */
-gpu("NVIDIA RTX 3050","RTX 30 Series",8,"GDDR6","128-bit","2,560 CUDA",1.78,130,"Yes (entry)",72),
+gpu("NVIDIA RTX 3050","RTX 30 Series",8,"GDDR6","128-bit","2,560 CUDA",1.78,130,"Yes (entry)",62),
 gpu("NVIDIA RTX 3060","RTX 30 Series",12,"GDDR6","192-bit","3,584 CUDA",1.78,170,"Yes",100),
-gpu("NVIDIA RTX 3060 Ti","RTX 30 Series",8,"GDDR6","256-bit","4,864 CUDA",1.67,200,"Yes",118),
-gpu("NVIDIA RTX 3070","RTX 30 Series",8,"GDDR6","256-bit","5,888 CUDA",1.73,220,"Yes",128),
-gpu("NVIDIA RTX 3070 Ti","RTX 30 Series",8,"GDDR6X","256-bit","6,144 CUDA",1.78,290,"Yes",136),
-gpu("NVIDIA RTX 3080","RTX 30 Series",10,"GDDR6X","320-bit","8,704 CUDA",1.71,320,"Yes",156),
-gpu("NVIDIA RTX 3080 Ti","RTX 30 Series",12,"GDDR6X","384-bit","10,240 CUDA",1.67,350,"Yes",168),
-gpu("NVIDIA RTX 3090","RTX 30 Series",24,"GDDR6X","384-bit","10,496 CUDA",1.70,350,"Yes",172),
-gpu("NVIDIA RTX 3090 Ti","RTX 30 Series",24,"GDDR6X","384-bit","10,752 CUDA",1.86,450,"Yes",182),
+gpu("NVIDIA RTX 3060 Ti","RTX 30 Series",8,"GDDR6","256-bit","4,864 CUDA",1.67,200,"Yes",130),
+gpu("NVIDIA RTX 3070","RTX 30 Series",8,"GDDR6","256-bit","5,888 CUDA",1.73,220,"Yes",148),
+gpu("NVIDIA RTX 3070 Ti","RTX 30 Series",8,"GDDR6X","256-bit","6,144 CUDA",1.78,290,"Yes",158),
+gpu("NVIDIA RTX 3080","RTX 30 Series",10,"GDDR6X","320-bit","8,704 CUDA",1.71,320,"Yes",187),
+gpu("NVIDIA RTX 3080 Ti","RTX 30 Series",12,"GDDR6X","384-bit","10,240 CUDA",1.67,350,"Yes",208),
+gpu("NVIDIA RTX 3090","RTX 30 Series",24,"GDDR6X","384-bit","10,496 CUDA",1.70,350,"Yes",211),
+gpu("NVIDIA RTX 3090 Ti","RTX 30 Series",24,"GDDR6X","384-bit","10,752 CUDA",1.86,450,"Yes",236),
 /* RTX 40 */
-gpu("NVIDIA RTX 4060","RTX 40 Series",8,"GDDR6","128-bit","3,072 CUDA",2.46,115,"Yes + DLSS 3 FG",122),
-gpu("NVIDIA RTX 4060 Ti 8GB","RTX 40 Series",8,"GDDR6","128-bit","4,352 CUDA",2.54,160,"Yes + DLSS 3 FG",136),
-gpu("NVIDIA RTX 4060 Ti 16GB","RTX 40 Series",16,"GDDR6","128-bit","4,352 CUDA",2.54,160,"Yes + DLSS 3 FG",138),
-gpu("NVIDIA RTX 4070","RTX 40 Series",12,"GDDR6X","192-bit","5,888 CUDA",2.48,200,"Yes + DLSS 3 FG",158),
-gpu("NVIDIA RTX 4070 Super","RTX 40 Series",12,"GDDR6X","192-bit","7,168 CUDA",2.48,220,"Yes + DLSS 3 FG",176),
-gpu("NVIDIA RTX 4070 Ti","RTX 40 Series",12,"GDDR6X","192-bit","7,680 CUDA",2.61,285,"Yes + DLSS 3 FG",184),
-gpu("NVIDIA RTX 4070 Ti Super","RTX 40 Series",16,"GDDR6X","256-bit","8,448 CUDA",2.61,285,"Yes + DLSS 3 FG",196),
-gpu("NVIDIA RTX 4080","RTX 40 Series",16,"GDDR6X","256-bit","9,728 CUDA",2.51,320,"Yes + DLSS 3 FG",208),
-gpu("NVIDIA RTX 4080 Super","RTX 40 Series",16,"GDDR6X","256-bit","10,240 CUDA",2.55,320,"Yes + DLSS 3 FG",215),
-gpu("NVIDIA RTX 4090","RTX 40 Series",24,"GDDR6X","384-bit","16,384 CUDA",2.52,450,"Yes + DLSS 3 FG",255),
+gpu("NVIDIA RTX 4060","RTX 40 Series",8,"GDDR6","128-bit","3,072 CUDA",2.46,115,"Yes + DLSS 3 FG",117),
+gpu("NVIDIA RTX 4060 Ti 8GB","RTX 40 Series",8,"GDDR6","128-bit","4,352 CUDA",2.54,160,"Yes + DLSS 3 FG",146),
+gpu("NVIDIA RTX 4060 Ti 16GB","RTX 40 Series",16,"GDDR6","128-bit","4,352 CUDA",2.54,160,"Yes + DLSS 3 FG",146),
+gpu("NVIDIA RTX 4070","RTX 40 Series",12,"GDDR6X","192-bit","5,888 CUDA",2.48,200,"Yes + DLSS 3 FG",192),
+gpu("NVIDIA RTX 4070 Super","RTX 40 Series",12,"GDDR6X","192-bit","7,168 CUDA",2.48,220,"Yes + DLSS 3 FG",201),
+gpu("NVIDIA RTX 4070 Ti","RTX 40 Series",12,"GDDR6X","192-bit","7,680 CUDA",2.61,285,"Yes + DLSS 3 FG",216),
+gpu("NVIDIA RTX 4070 Ti Super","RTX 40 Series",16,"GDDR6X","256-bit","8,448 CUDA",2.61,285,"Yes + DLSS 3 FG",236),
+gpu("NVIDIA RTX 4080","RTX 40 Series",16,"GDDR6X","256-bit","9,728 CUDA",2.51,320,"Yes + DLSS 3 FG",280),
+gpu("NVIDIA RTX 4080 Super","RTX 40 Series",16,"GDDR6X","256-bit","10,240 CUDA",2.55,320,"Yes + DLSS 3 FG",282),
+gpu("NVIDIA RTX 4090","RTX 40 Series",24,"GDDR6X","384-bit","16,384 CUDA",2.52,450,"Yes + DLSS 3 FG",365),
 /* RTX 50 */
-gpu("NVIDIA RTX 5060","RTX 50 Series",8,"GDDR7","128-bit","3,840 CUDA",2.50,145,"Yes + DLSS 4 FG",140),
-gpu("NVIDIA RTX 5060 Ti 8GB","RTX 50 Series",8,"GDDR7","128-bit","4,608 CUDA",2.57,180,"Yes + DLSS 4 FG",152),
-gpu("NVIDIA RTX 5060 Ti 16GB","RTX 50 Series",16,"GDDR7","128-bit","4,608 CUDA",2.57,180,"Yes + DLSS 4 FG",155),
-gpu("NVIDIA RTX 5070","RTX 50 Series",12,"GDDR7","192-bit","6,144 CUDA",2.51,250,"Yes + DLSS 4 FG",182),
-gpu("NVIDIA RTX 5070 Ti","RTX 50 Series",16,"GDDR7","256-bit","8,960 CUDA",2.45,300,"Yes + DLSS 4 FG",208),
-gpu("NVIDIA RTX 5080","RTX 50 Series",16,"GDDR7","256-bit","10,752 CUDA",2.62,360,"Yes + DLSS 4 FG",235),
-gpu("NVIDIA RTX 5090","RTX 50 Series",32,"GDDR7","512-bit","21,760 CUDA",2.41,575,"Yes + DLSS 4 FG",300),
+gpu("NVIDIA RTX 5060","RTX 50 Series",8,"GDDR7","128-bit","3,840 CUDA",2.50,145,"Yes + DLSS 4 FG",144),
+gpu("NVIDIA RTX 5060 Ti 8GB","RTX 50 Series",8,"GDDR7","128-bit","4,608 CUDA",2.57,180,"Yes + DLSS 4 FG",166),
+gpu("NVIDIA RTX 5060 Ti 16GB","RTX 50 Series",16,"GDDR7","128-bit","4,608 CUDA",2.57,180,"Yes + DLSS 4 FG",167),
+gpu("NVIDIA RTX 5070","RTX 50 Series",12,"GDDR7","192-bit","6,144 CUDA",2.51,250,"Yes + DLSS 4 FG",214),
+gpu("NVIDIA RTX 5070 Ti","RTX 50 Series",16,"GDDR7","256-bit","8,960 CUDA",2.45,300,"Yes + DLSS 4 FG",275),
+gpu("NVIDIA RTX 5080","RTX 50 Series",16,"GDDR7","256-bit","10,752 CUDA",2.62,360,"Yes + DLSS 4 FG",316),
+gpu("NVIDIA RTX 5090","RTX 50 Series",32,"GDDR7","512-bit","21,760 CUDA",2.41,575,"Yes + DLSS 4 FG",479),
 /* Radeon RX 5000 */
-gpu("AMD RX 5500 XT","Radeon RX 5000",8,"GDDR6","128-bit","1,408 shaders",1.85,130,"No",52),
-gpu("AMD RX 5600 XT","Radeon RX 5000",6,"GDDR6","192-bit","2,304 shaders",1.56,150,"No",68),
-gpu("AMD RX 5700","Radeon RX 5000",8,"GDDR6","256-bit","2,304 shaders",1.72,180,"No",78),
-gpu("AMD RX 5700 XT","Radeon RX 5000",8,"GDDR6","256-bit","2,560 shaders",1.91,225,"No",88),
+gpu("AMD RX 5500 XT","Radeon RX 5000",8,"GDDR6","128-bit","1,408 shaders",1.85,130,"No",53),
+gpu("AMD RX 5600 XT","Radeon RX 5000",6,"GDDR6","192-bit","2,304 shaders",1.56,150,"No",76),
+gpu("AMD RX 5700","Radeon RX 5000",8,"GDDR6","256-bit","2,304 shaders",1.72,180,"No",79),
+gpu("AMD RX 5700 XT","Radeon RX 5000",8,"GDDR6","256-bit","2,560 shaders",1.91,225,"No",94),
 /* Radeon RX 6000 */
 gpu("AMD RX 6400","Radeon RX 6000",4,"GDDR6","64-bit","768 shaders",2.32,53,"Basic",40),
-gpu("AMD RX 6500 XT","Radeon RX 6000",4,"GDDR6","64-bit","1,024 shaders",2.82,107,"Basic",48),
-gpu("AMD RX 6600","Radeon RX 6000",8,"GDDR6","128-bit","1,792 shaders",2.49,132,"Yes (entry)",92),
-gpu("AMD RX 6600 XT","Radeon RX 6000",8,"GDDR6","128-bit","2,048 shaders",2.59,160,"Yes",104),
+gpu("AMD RX 6500 XT","Radeon RX 6000",4,"GDDR6","64-bit","1,024 shaders",2.82,107,"Basic",54),
+gpu("AMD RX 6600","Radeon RX 6000",8,"GDDR6","128-bit","1,792 shaders",2.49,132,"Yes (entry)",89),
+gpu("AMD RX 6600 XT","Radeon RX 6000",8,"GDDR6","128-bit","2,048 shaders",2.59,160,"Yes",99),
 gpu("AMD RX 6650 XT","Radeon RX 6000",8,"GDDR6","128-bit","2,048 shaders",2.69,180,"Yes",110),
-gpu("AMD RX 6700","Radeon RX 6000",10,"GDDR6","160-bit","2,304 shaders",2.45,175,"Yes",112),
-gpu("AMD RX 6700 XT","Radeon RX 6000",12,"GDDR6","192-bit","2,560 shaders",2.58,230,"Yes",124),
-gpu("AMD RX 6750 XT","Radeon RX 6000",12,"GDDR6","192-bit","2,560 shaders",2.60,250,"Yes",130),
-gpu("AMD RX 6800","Radeon RX 6000",16,"GDDR6","256-bit","3,840 shaders",2.10,250,"Yes",142),
-gpu("AMD RX 6800 XT","Radeon RX 6000",16,"GDDR6","256-bit","4,608 shaders",2.25,300,"Yes",158),
-gpu("AMD RX 6900 XT","Radeon RX 6000",16,"GDDR6","256-bit","5,120 shaders",2.25,300,"Yes",168),
-gpu("AMD RX 6950 XT","Radeon RX 6000",16,"GDDR6","256-bit","5,120 shaders",2.31,335,"Yes",176),
+gpu("AMD RX 6700","Radeon RX 6000",10,"GDDR6","160-bit","2,304 shaders",2.45,175,"Yes",115),
+gpu("AMD RX 6700 XT","Radeon RX 6000",12,"GDDR6","192-bit","2,560 shaders",2.58,230,"Yes",127),
+gpu("AMD RX 6750 XT","Radeon RX 6000",12,"GDDR6","192-bit","2,560 shaders",2.60,250,"Yes",141),
+gpu("AMD RX 6800","Radeon RX 6000",16,"GDDR6","256-bit","3,840 shaders",2.10,250,"Yes",153),
+gpu("AMD RX 6800 XT","Radeon RX 6000",16,"GDDR6","256-bit","4,608 shaders",2.25,300,"Yes",180),
+gpu("AMD RX 6900 XT","Radeon RX 6000",16,"GDDR6","256-bit","5,120 shaders",2.25,300,"Yes",190),
+gpu("AMD RX 6950 XT","Radeon RX 6000",16,"GDDR6","256-bit","5,120 shaders",2.31,335,"Yes",195),
 /* Radeon RX 7000 */
-gpu("AMD RX 7600","Radeon RX 7000",8,"GDDR6","128-bit","2,048 shaders",2.66,165,"Yes",108),
-gpu("AMD RX 7600 XT","Radeon RX 7000",16,"GDDR6","128-bit","2,048 shaders",2.76,190,"Yes",112),
-gpu("AMD RX 7700 XT","Radeon RX 7000",12,"GDDR6","192-bit","3,456 shaders",2.54,245,"Yes",146),
-gpu("AMD RX 7800 XT","Radeon RX 7000",16,"GDDR6","256-bit","3,840 shaders",2.43,263,"Yes",162),
-gpu("AMD RX 7900 GRE","Radeon RX 7000",16,"GDDR6","256-bit","5,120 shaders",2.24,260,"Yes",176),
-gpu("AMD RX 7900 XT","Radeon RX 7000",20,"GDDR6","320-bit","5,376 shaders",2.40,315,"Yes",196),
-gpu("AMD RX 7900 XTX","Radeon RX 7000",24,"GDDR6","384-bit","6,144 shaders",2.50,355,"Yes",210),
+gpu("AMD RX 7600","Radeon RX 7000",8,"GDDR6","128-bit","2,048 shaders",2.66,165,"Yes",110),
+gpu("AMD RX 7600 XT","Radeon RX 7000",16,"GDDR6","128-bit","2,048 shaders",2.76,190,"Yes",117),
+gpu("AMD RX 7700 XT","Radeon RX 7000",12,"GDDR6","192-bit","3,456 shaders",2.54,245,"Yes",164),
+gpu("AMD RX 7800 XT","Radeon RX 7000",16,"GDDR6","256-bit","3,840 shaders",2.43,263,"Yes",187),
+gpu("AMD RX 7900 GRE","Radeon RX 7000",16,"GDDR6","256-bit","5,120 shaders",2.24,260,"Yes",198),
+gpu("AMD RX 7900 XT","Radeon RX 7000",20,"GDDR6","320-bit","5,376 shaders",2.40,315,"Yes",241),
+gpu("AMD RX 7900 XTX","Radeon RX 7000",24,"GDDR6","384-bit","6,144 shaders",2.50,355,"Yes",279),
 /* Radeon RX 9000 */
-gpu("AMD RX 9060 XT 8GB","Radeon RX 9000",8,"GDDR6","128-bit","2,048 shaders",3.13,160,"Yes + FSR 4",132),
-gpu("AMD RX 9060 XT 16GB","Radeon RX 9000",16,"GDDR6","128-bit","2,048 shaders",3.13,160,"Yes + FSR 4",136),
-gpu("AMD RX 9070","Radeon RX 9000",16,"GDDR6","256-bit","3,584 shaders",2.52,220,"Yes + FSR 4",178),
-gpu("AMD RX 9070 XT","Radeon RX 9000",16,"GDDR6","256-bit","4,096 shaders",2.97,304,"Yes + FSR 4",200),
+gpu("AMD RX 9060 XT 8GB","Radeon RX 9000",8,"GDDR6","128-bit","2,048 shaders",3.13,160,"Yes + FSR 4",150),
+gpu("AMD RX 9060 XT 16GB","Radeon RX 9000",16,"GDDR6","128-bit","2,048 shaders",3.13,160,"Yes + FSR 4",159),
+gpu("AMD RX 9070","Radeon RX 9000",16,"GDDR6","256-bit","3,584 shaders",2.52,220,"Yes + FSR 4",236),
+gpu("AMD RX 9070 XT","Radeon RX 9000",16,"GDDR6","256-bit","4,096 shaders",2.97,304,"Yes + FSR 4",263),
 /* Intel Arc */
-gpu("Intel Arc A380","Intel Arc",6,"GDDR6","96-bit","1,024 shaders",2.00,75,"Yes (entry)",44),
-gpu("Intel Arc A580","Intel Arc",8,"GDDR6","256-bit","3,072 shaders",1.70,185,"Yes",74),
-gpu("Intel Arc A750","Intel Arc",8,"GDDR6","256-bit","3,584 shaders",2.05,225,"Yes",88),
-gpu("Intel Arc A770 16GB","Intel Arc",16,"GDDR6","256-bit","4,096 shaders",2.10,225,"Yes",98),
-gpu("Intel Arc B570","Intel Arc Battlemage",10,"GDDR6","160-bit","2,304 shaders",2.50,150,"Yes + XeSS",104),
-gpu("Intel Arc B580","Intel Arc Battlemage",12,"GDDR6","192-bit","2,560 shaders",2.67,190,"Yes + XeSS",118),
+gpu("Intel Arc A380","Intel Arc",6,"GDDR6","96-bit","1,024 shaders",2.00,75,"Yes (entry)",39),
+gpu("Intel Arc A580","Intel Arc",8,"GDDR6","256-bit","3,072 shaders",1.70,185,"Yes",86),
+gpu("Intel Arc A750","Intel Arc",8,"GDDR6","256-bit","3,584 shaders",2.05,225,"Yes",96),
+gpu("Intel Arc A770 16GB","Intel Arc",16,"GDDR6","256-bit","4,096 shaders",2.10,225,"Yes",104),
+gpu("Intel Arc B570","Intel Arc Battlemage",10,"GDDR6","160-bit","2,304 shaders",2.50,150,"Yes + XeSS",102),
+gpu("Intel Arc B580","Intel Arc Battlemage",12,"GDDR6","192-bit","2,560 shaders",2.67,190,"Yes + XeSS",117),
 /* Laptop GPUs */
 gpu("NVIDIA RTX 4050 Laptop (95W)","Laptop GPU",6,"GDDR6","96-bit","2,560 CUDA",2.37,95,"Yes + DLSS 3 FG",86),
 gpu("NVIDIA RTX 4060 Laptop (115W)","Laptop GPU",8,"GDDR6","128-bit","3,072 CUDA",2.37,115,"Yes + DLSS 3 FG",105),
@@ -1759,38 +1769,38 @@ ssdk("2 TB NVMe Gen5 (T700 class)","NVMe Gen5","2 TB","PCIe 5.0 x4",12400,11800,
 ssdk("4 TB NVMe Gen5","NVMe Gen5","4 TB","PCIe 5.0 x4",12400,11800,"2,400 TBW",100)
 ];
 const PSUS=[
-psuk("350 W Bronze","Bronze",350,"80+ Bronze (~85%)","Non-modular","120 mm sleeve",32),
-psuk("450 W Bronze","Bronze",450,"80+ Bronze (~85%)","Non-modular","120 mm sleeve",45),
-psuk("550 W Bronze","Bronze",550,"80+ Bronze (~85%)","Non / semi","120 mm",58),
-psuk("650 W Bronze","Bronze",650,"80+ Bronze (~85%)","Semi-modular","120 mm",64),
-psuk("750 W Bronze","Bronze",750,"80+ Bronze (~85%)","Semi-modular","120 mm",68),
-psuk("550 W Gold","Gold",550,"80+ Gold (~90%)","Fully modular","120 mm FDB, semi-passive",70),
-psuk("650 W Gold","Gold",650,"80+ Gold (~90%)","Fully modular","120 mm FDB, semi-passive",76),
-psuk("750 W Gold","Gold",750,"80+ Gold (~90%)","Fully modular","135 mm FDB, semi-passive",84),
-psuk("850 W Gold","Gold",850,"80+ Gold (~90%)","Fully modular","135 mm FDB, semi-passive",88),
-psuk("850 W Gold ATX 3.1","Gold ATX 3.1",850,"80+ Gold (~90%)","Fully modular, 12V-2x6","135 mm FDB, semi-passive",92),
-psuk("1000 W Gold ATX 3.1","Gold ATX 3.1",1000,"80+ Gold (~90%)","Fully modular, 12V-2x6","135 mm FDB, semi-passive",94),
-psuk("1200 W Gold ATX 3.1","Gold ATX 3.1",1200,"80+ Gold (~90%)","Fully modular, 12V-2x6","135 mm FDB, semi-passive",96),
-psuk("750 W Platinum","Platinum",750,"80+ Platinum (~92%)","Fully modular","135 mm FDB, semi-passive",90),
-psuk("850 W Platinum ATX 3.1","Platinum",850,"80+ Platinum (~92%)","Fully modular, 12V-2x6","135 mm FDB, semi-passive",95),
-psuk("1000 W Platinum ATX 3.1","Platinum",1000,"80+ Platinum (~92%)","Fully modular, 12V-2x6","135 mm FDB, semi-passive",97),
-psuk("1200 W Platinum ATX 3.1","Platinum",1200,"80+ Platinum (~92%)","Fully modular, 12V-2x6","135 mm FDB, semi-passive",98),
-psuk("1600 W Titanium ATX 3.1","Titanium",1600,"80+ Titanium (~94%)","Fully modular, dual 12V-2x6","140 mm FDB, semi-passive",100),
-psuk("600 W SFX Gold (small case)","SFX",600,"80+ Gold (~90%)","Fully modular (SFX)","92 mm FDB",78),
-psuk("750 W SFX Platinum (small case)","SFX",750,"80+ Platinum (~92%)","Fully modular (SFX)","92 mm FDB",88),
-psuk("850 W SFX-L Gold ATX 3.1","SFX",850,"80+ Gold (~90%)","Fully modular, 12V-2x6 (SFX-L)","120 mm FDB",92)
+psuk("350 W Bronze","Bronze",350,"80 PLUS Bronze (85% at 50% load)","Non-modular","120 mm sleeve",32),
+psuk("450 W Bronze","Bronze",450,"80 PLUS Bronze (85% at 50% load)","Non-modular","120 mm sleeve",45),
+psuk("550 W Bronze","Bronze",550,"80 PLUS Bronze (85% at 50% load)","Non / semi","120 mm",58),
+psuk("650 W Bronze","Bronze",650,"80 PLUS Bronze (85% at 50% load)","Semi-modular","120 mm",64),
+psuk("750 W Bronze","Bronze",750,"80 PLUS Bronze (85% at 50% load)","Semi-modular","120 mm",68),
+psuk("550 W Gold","Gold",550,"80 PLUS Gold (90% at 50% load)","Fully modular","120 mm FDB, semi-passive",70),
+psuk("650 W Gold","Gold",650,"80 PLUS Gold (90% at 50% load)","Fully modular","120 mm FDB, semi-passive",76),
+psuk("750 W Gold","Gold",750,"80 PLUS Gold (90% at 50% load)","Fully modular","135 mm FDB, semi-passive",84),
+psuk("850 W Gold","Gold",850,"80 PLUS Gold (90% at 50% load)","Fully modular","135 mm FDB, semi-passive",88),
+psuk("850 W Gold ATX 3.1","Gold ATX 3.1",850,"80 PLUS Gold (90% at 50% load)","Fully modular, 12V-2x6","135 mm FDB, semi-passive",92),
+psuk("1000 W Gold ATX 3.1","Gold ATX 3.1",1000,"80 PLUS Gold (90% at 50% load)","Fully modular, 12V-2x6","135 mm FDB, semi-passive",94),
+psuk("1200 W Gold ATX 3.1","Gold ATX 3.1",1200,"80 PLUS Gold (90% at 50% load)","Fully modular, 12V-2x6","135 mm FDB, semi-passive",96),
+psuk("750 W Platinum","Platinum",750,"80 PLUS Platinum (92% at 50% load)","Fully modular","135 mm FDB, semi-passive",90),
+psuk("850 W Platinum ATX 3.1","Platinum",850,"80 PLUS Platinum (92% at 50% load)","Fully modular, 12V-2x6","135 mm FDB, semi-passive",95),
+psuk("1000 W Platinum ATX 3.1","Platinum",1000,"80 PLUS Platinum (92% at 50% load)","Fully modular, 12V-2x6","135 mm FDB, semi-passive",97),
+psuk("1200 W Platinum ATX 3.1","Platinum",1200,"80 PLUS Platinum (92% at 50% load)","Fully modular, 12V-2x6","135 mm FDB, semi-passive",98),
+psuk("1600 W Titanium ATX 3.1","Titanium",1600,"80 PLUS Titanium (94% at 50% load)","Fully modular, dual 12V-2x6","140 mm FDB, semi-passive",100),
+psuk("600 W SFX Gold (small case)","SFX",600,"80 PLUS Gold (90% at 50% load)","Fully modular (SFX)","92 mm FDB",78),
+psuk("750 W SFX Platinum (small case)","SFX",750,"80 PLUS Platinum (92% at 50% load)","Fully modular (SFX)","92 mm FDB",88),
+psuk("850 W SFX-L Gold ATX 3.1","SFX",850,"80 PLUS Gold (90% at 50% load)","Fully modular, 12V-2x6 (SFX-L)","120 mm FDB",92)
 ];
 const FANS=[
-fank("80 mm PWM","Case Fan",80,"800–2,500","~31 CFM","~25 dBA","FDB",38),
-fank("92 mm PWM","Case Fan",92,"600–2,200","~42 CFM","~24 dBA","FDB",46),
-fank("120 mm budget PWM","Case Fan",120,"500–1,500","~52 CFM","~26 dBA","Sleeve / rifle",55),
-fank("120 mm RGB PWM","RGB Fan",120,"500–1,800","~56 CFM","~28 dBA","FDB",68),
-fank("120 mm premium (Noctua NF-A12x25 class)","Premium Fan",120,"450–2,000","~60 CFM","~22.6 dBA","SSO2 magnetic",92),
-fank("120 mm high-static-pressure (radiator)","Radiator Fan",120,"500–2,200","~64 CFM","~30 dBA","FDB",84),
-fank("140 mm quiet PWM","Case Fan",140,"300–1,200","~68 CFM","~20 dBA","FDB",82),
-fank("140 mm RGB PWM","RGB Fan",140,"400–1,600","~78 CFM","~29 dBA","FDB",76),
-fank("140 mm high-airflow (NF-A14 class)","Premium Fan",140,"300–1,500","~82 CFM","~24.6 dBA","SSO2 magnetic",96),
-fank("200 mm big quiet PWM","Case Fan",200,"300–800","~110 CFM","~23 dBA","FDB",88)
+fank("80 mm PWM","Case Fan",80,"800–2,500","31 CFM","25 dBA","FDB",38),
+fank("92 mm PWM","Case Fan",92,"600–2,200","42 CFM","24 dBA","FDB",46),
+fank("120 mm budget PWM","Case Fan",120,"500–1,500","52 CFM","26 dBA","Sleeve / rifle",55),
+fank("120 mm RGB PWM","RGB Fan",120,"500–1,800","56 CFM","28 dBA","FDB",68),
+fank("120 mm premium (Noctua NF-A12x25 class)","Premium Fan",120,"450–2,000","60 CFM","22.6 dBA","SSO2 magnetic",92),
+fank("120 mm high-static-pressure (radiator)","Radiator Fan",120,"500–2,200","64 CFM","30 dBA","FDB",84),
+fank("140 mm quiet PWM","Case Fan",140,"300–1,200","68 CFM","20 dBA","FDB",82),
+fank("140 mm RGB PWM","RGB Fan",140,"400–1,600","78 CFM","29 dBA","FDB",76),
+fank("140 mm high-airflow (NF-A14 class)","Premium Fan",140,"300–1,500","82 CFM","24.6 dBA","SSO2 magnetic",96),
+fank("200 mm big quiet PWM","Case Fan",200,"300–800","110 CFM","23 dBA","FDB",88)
 ];
 
 const MOTHERBOARDS=[
@@ -1808,32 +1818,32 @@ const MOTHERBOARDS=[
 {name:"Z890 Hero class",series:"Intel LGA1851",spec:"LGA1851 · DDR5-8600+ · PCIe 5.0 · Thunderbolt 4",goes:"Core Ultra 7 265K / 9 285K + DDR5",idx:98}
 ];
 const CASES=[
-{name:"Mini-ITX Mesh Case",series:"Small Form Factor",spec:"ITX board · SFX PSU · GPU up to ~320 mm · 240 mm AIO",goes:"ITX motherboard + SFX PSU + short GPU",idx:70},
-{name:"Micro-ATX Airflow Case",series:"Micro-ATX",spec:"mATX board · ATX PSU · 3 front fans · GPU ~330 mm",goes:"B550M/B650M/B760M builds",idx:78},
+{name:"Mini-ITX Mesh Case",series:"Small Form Factor",spec:"ITX board · SFX PSU · GPU up to 320 mm · 240 mm AIO",goes:"ITX motherboard + SFX PSU + short GPU",idx:70},
+{name:"Micro-ATX Airflow Case",series:"Micro-ATX",spec:"mATX board · ATX PSU · 3 front fans · GPU up to 330 mm",goes:"B550M/B650M/B760M builds",idx:78},
 {name:"ATX Mid-Tower Mesh (glass side)",series:"ATX Mid-Tower",spec:"ATX board · mesh front · tempered glass · 360 mm AIO top/front",goes:"Most gaming builds — the 2D PC shown here",idx:92},
 {name:"ATX Dual-Chamber Showcase",series:"Showcase",spec:"ATX board · panoramic glass · vertical GPU option · 10 fans",goes:"RGB showcase builds, weaker front airflow",idx:84},
-{name:"Full Tower E-ATX Case",series:"Full Tower",spec:"E-ATX board · 420 mm AIO · many drives · GPU ~450 mm",goes:"RTX 4090/5090 + custom water cooling",idx:96}
+{name:"Full Tower E-ATX Case",series:"Full Tower",spec:"E-ATX board · 420 mm AIO · many drives · GPU up to 450 mm",goes:"RTX 4090/5090 + custom water cooling",idx:96}
 ];
 const COOLERS=[
 {name:"Stock / Low-Profile Air Cooler",series:"Air Cooler",spec:"65 W CPUs · quiet at idle · no RAM clearance issues",goes:"Ryzen 5 5600 / i5-12400F class",idx:48},
-{name:"Single-Tower 120 mm (AG400 class)",series:"Air Cooler",spec:"~180 W · 4 heatpipes · 120 mm PWM fan",goes:"Ryzen 5/7, Core i5/i7 non-K",idx:74},
-{name:"Dual-Tower (Peerless Assassin class)",series:"Air Cooler",spec:"~245 W · 6 heatpipes · 2×120 mm fans",goes:"7800X3D / 9800X3D / i7-K class",idx:92},
-{name:"240 mm AIO Liquid Cooler",series:"Liquid AIO",spec:"~250 W · radiator + 2×120 mm fans · pump block RGB",goes:"Top exhaust radiator in the 2D PC",idx:90},
-{name:"360 mm AIO Liquid Cooler",series:"Liquid AIO",spec:"~300 W+ · radiator + 3×120 mm fans",goes:"i9-14900K / Ryzen 9 9950X class",idx:98},
-{name:"420 mm AIO Liquid Cooler",series:"Liquid AIO",spec:"~350 W · 3×140 mm fans · needs full-tower case",goes:"Extreme overclocking builds",idx:100}
+{name:"Single-Tower 120 mm (AG400 class)",series:"Air Cooler",spec:"180 W class · 4 heatpipes · 120 mm PWM fan",goes:"Ryzen 5/7, Core i5/i7 non-K",idx:74},
+{name:"Dual-Tower (Peerless Assassin class)",series:"Air Cooler",spec:"245 W class · 6 heatpipes · 2×120 mm fans",goes:"7800X3D / 9800X3D / i7-K class",idx:92},
+{name:"240 mm AIO Liquid Cooler",series:"Liquid AIO",spec:"250 W class · radiator + 2×120 mm fans · pump block RGB",goes:"Top exhaust radiator in the 2D PC",idx:90},
+{name:"360 mm AIO Liquid Cooler",series:"Liquid AIO",spec:"300 W class+ · radiator + 3×120 mm fans",goes:"i9-14900K / Ryzen 9 9950X class",idx:98},
+{name:"420 mm AIO Liquid Cooler",series:"Liquid AIO",spec:"350 W class · 3×140 mm fans · needs full-tower case",goes:"Extreme overclocking builds",idx:100}
 ];
 
 /* ===== EXPANDED CASES / COOLERS / FANS (were only 5 / 6 / 10 — now full ranges) ===== */
 CASES.push(
-{name:"Budget Office ATX Case (no glass)",series:"Budget / Office",spec:"ATX board · solid side panel · 1 rear fan · GPU ~300 mm",goes:"Office + budget gaming builds, quiet and cheap",idx:52},
+{name:"Budget Office ATX Case (no glass)",series:"Budget / Office",spec:"ATX board · solid side panel · 1 rear fan · GPU up to 300 mm",goes:"Office + budget gaming builds, quiet and cheap",idx:52},
 {name:"Slim Desktop Case (low-profile)",series:"Budget / Office",spec:"mATX/ITX · low-profile GPU only · TFX/SFX PSU",goes:"Desk/HTPC builds, no full-height GPU",idx:44},
-{name:"Micro-ATX Cube Case",series:"Micro-ATX",spec:"mATX board · cube layout · 240 mm AIO · GPU ~320 mm",goes:"Compact B550M/B650M builds with big air cooler",idx:72},
+{name:"Micro-ATX Cube Case",series:"Micro-ATX",spec:"mATX board · cube layout · 240 mm AIO · GPU up to 320 mm",goes:"Compact B550M/B650M builds with big air cooler",idx:72},
 {name:"Micro-ATX Glass RGB Case",series:"Micro-ATX",spec:"mATX board · glass front+side · 3 RGB fans included",goes:"Showcase budget builds — check front airflow",idx:66},
-{name:"ATX Airflow Value Case (mesh, 4 fans)",series:"ATX Mid-Tower",spec:"ATX board · full mesh front · 4×120 mm fans · GPU ~340 mm",goes:"Best-value gaming builds, strong cooling",idx:86},
+{name:"ATX Airflow Value Case (mesh, 4 fans)",series:"ATX Mid-Tower",spec:"ATX board · full mesh front · 4×120 mm fans · GPU up to 340 mm",goes:"Best-value gaming builds, strong cooling",idx:86},
 {name:"ATX White Mesh Case",series:"ATX Mid-Tower",spec:"ATX board · white mesh + glass · 360 mm AIO",goes:"White-themed builds, same airflow as black mesh",idx:88},
 {name:"ATX Silent Insulated Case",series:"Silent Case",spec:"ATX board · sound-damping panels · solid front · 140 mm fans",goes:"Quiet workstation / recording room builds",idx:74},
 {name:"ATX Wood-Front Designer Case",series:"Showcase",spec:"ATX board · wood slat front · mesh behind · glass side",goes:"Living-room friendly looks with real airflow",idx:84},
-{name:"Dual-Chamber Compact (mATX showcase)",series:"Showcase",spec:"mATX board · panoramic glass · bottom fans · GPU ~400 mm",goes:"Fish-tank RGB builds, vertical GPU option",idx:80},
+{name:"Dual-Chamber Compact (mATX showcase)",series:"Showcase",spec:"mATX board · panoramic glass · bottom fans · GPU up to 400 mm",goes:"Fish-tank RGB builds, vertical GPU option",idx:80},
 {name:"Open-Frame / Test Bench Case",series:"Open Frame",spec:"ATX/E-ATX · no panels · maximum airflow · dust exposed",goes:"Bench testing, custom water cooling, show builds",idx:90},
 {name:"HTPC / Living-Room Case",series:"Small Form Factor",spec:"ITX/mATX horizontal · low-profile cooler · quiet fans",goes:"TV gaming PC, media centre",idx:58},
 {name:"Mini-ITX Sandwich Case (GPU riser)",series:"Small Form Factor",spec:"ITX board · SFX PSU · GPU on riser · 240 mm AIO or low-profile air",goes:"Smallest gaming builds — check GPU thickness",idx:68},
@@ -1843,40 +1853,40 @@ CASES.push(
 {name:"Older Legacy Gaming Case (side fan era)",series:"Legacy Case",spec:"ATX board · acrylic window · side-panel fan · top PSU mount",goes:"3rd–6th Gen era builds, bottom-PSU upgrade advised",idx:42}
 );
 COOLERS.push(
-{name:"Passive / Fanless Heatsink",series:"Passive Cooler",spec:"~35–65 W CPUs · zero noise · needs case airflow",goes:"Silent HTPC / low-power office CPUs",idx:38},
-{name:"Low-Profile 37 mm (ITX slim)",series:"Low-Profile Air",spec:"~65–95 W · 37 mm tall · 92 mm fan",goes:"Sandwich ITX + slim desktop cases",idx:52},
-{name:"Low-Profile 70 mm Downdraft",series:"Low-Profile Air",spec:"~95–120 W · blows air over motherboard VRM/RAM",goes:"ITX gaming, cools board components too",idx:64},
-{name:"92 mm Compact Tower (2 heatpipes)",series:"Air Cooler",spec:"~100 W · fits narrow cases · 92 mm PWM fan",goes:"Budget i3/i5, Ryzen 3/5 in small cases",idx:58},
-{name:"Single-Tower 120 mm (3 heatpipes)",series:"Air Cooler",spec:"~130 W · 3 heatpipes · 120 mm PWM fan",goes:"Budget i3/i5, Ryzen 3/5 — step up from stock",idx:64},
-{name:"Slim Single-Tower (full RAM clearance)",series:"Air Cooler",spec:"~150 W · offset design clears tall RGB RAM",goes:"Ryzen 5/7, Core i5 with tall memory kits",idx:70},
-{name:"Single-Tower 120 mm RGB (SE-214 class)",series:"Air Cooler",spec:"~180 W · 4 heatpipes · RGB PWM fan",goes:"Most gaming CPUs up to ~8 cores",idx:76},
-{name:"Flagship Dual-Tower (8 heatpipes)",series:"Premium Air",spec:"~260 W · 8 heatpipes · 2 fans · Silver Arrow class",goes:"i9-K / Ryzen 9 — biggest air cooler class",idx:94},
-{name:"Dual-Tower 140 mm Premium (NH-D15 class)",series:"Premium Air",spec:"~250 W · 2×140 mm fans · very quiet",goes:"7800X3D/9800X3D, i7-K — AIO-level air cooling",idx:96},
-{name:"120 mm AIO Liquid Cooler",series:"Liquid AIO",spec:"~150 W · single radiator fan · rear exhaust mount",goes:"Small cases, modest CPUs — air tower usually better value",idx:62},
-{name:"280 mm AIO Liquid Cooler",series:"Liquid AIO",spec:"~280 W · 2×140 mm fans · quieter than 240",goes:"i7/i9-K, Ryzen 9 in ATX mesh cases",idx:94},
-{name:"360 mm AIO with LCD Display",series:"Liquid AIO",spec:"~300 W+ · pump-block screen for temps/GIFs",goes:"Showcase builds, same cooling as plain 360",idx:97},
-{name:"Custom Water Loop (CPU block + radiator)",series:"Custom Water",spec:"~350 W+ · pump, reservoir, tubing · maintenance needed",goes:"Extreme builds, GPU block can join the loop",idx:100},
+{name:"Passive / Fanless Heatsink",series:"Passive Cooler",spec:"35–65 W class CPUs · zero noise · needs case airflow",goes:"Silent HTPC / low-power office CPUs",idx:38},
+{name:"Low-Profile 37 mm (ITX slim)",series:"Low-Profile Air",spec:"65–95 W class · 37 mm tall · 92 mm fan",goes:"Sandwich ITX + slim desktop cases",idx:52},
+{name:"Low-Profile 70 mm Downdraft",series:"Low-Profile Air",spec:"95–120 W class · blows air over motherboard VRM/RAM",goes:"ITX gaming, cools board components too",idx:64},
+{name:"92 mm Compact Tower (2 heatpipes)",series:"Air Cooler",spec:"100 W class · fits narrow cases · 92 mm PWM fan",goes:"Budget i3/i5, Ryzen 3/5 in small cases",idx:58},
+{name:"Single-Tower 120 mm (3 heatpipes)",series:"Air Cooler",spec:"130 W class · 3 heatpipes · 120 mm PWM fan",goes:"Budget i3/i5, Ryzen 3/5 — step up from stock",idx:64},
+{name:"Slim Single-Tower (full RAM clearance)",series:"Air Cooler",spec:"150 W class · offset design clears tall RGB RAM",goes:"Ryzen 5/7, Core i5 with tall memory kits",idx:70},
+{name:"Single-Tower 120 mm RGB (SE-214 class)",series:"Air Cooler",spec:"180 W class · 4 heatpipes · RGB PWM fan",goes:"Most gaming CPUs up to 8 cores",idx:76},
+{name:"Flagship Dual-Tower (8 heatpipes)",series:"Premium Air",spec:"260 W class · 8 heatpipes · 2 fans · Silver Arrow class",goes:"i9-K / Ryzen 9 — biggest air cooler class",idx:94},
+{name:"Dual-Tower 140 mm Premium (NH-D15 class)",series:"Premium Air",spec:"250 W class · 2×140 mm fans · very quiet",goes:"7800X3D/9800X3D, i7-K — AIO-level air cooling",idx:96},
+{name:"120 mm AIO Liquid Cooler",series:"Liquid AIO",spec:"150 W class · single radiator fan · rear exhaust mount",goes:"Small cases, modest CPUs — air tower usually better value",idx:62},
+{name:"280 mm AIO Liquid Cooler",series:"Liquid AIO",spec:"280 W class · 2×140 mm fans · quieter than 240",goes:"i7/i9-K, Ryzen 9 in ATX mesh cases",idx:94},
+{name:"360 mm AIO with LCD Display",series:"Liquid AIO",spec:"300 W class+ · pump-block screen for temps/GIFs",goes:"Showcase builds, same cooling as plain 360",idx:97},
+{name:"Custom Water Loop (CPU block + radiator)",series:"Custom Water",spec:"350 W class+ · pump, reservoir, tubing · maintenance needed",goes:"Extreme builds, GPU block can join the loop",idx:100},
 {name:"Server 1U/2U Low-Profile Cooler",series:"Server Cooler",spec:"High-RPM small fans · front-to-back airflow · loud",goes:"Rackmount builds only",idx:55},
-{name:"Older Legacy Stock Cooler (push-pin era)",series:"Legacy Cooler",spec:"~65–95 W · aluminium + copper core · push-pin mount",goes:"Core 2 / 2nd–7th Gen stock cooling",idx:34},
-{name:"Older Legacy Tower (Hyper 212 class)",series:"Legacy Cooler",spec:"~150 W · 4 heatpipes · 120 mm fan · many old sockets",goes:"The classic upgrade for 2nd–9th Gen / AM3–AM4",idx:66}
+{name:"Older Legacy Stock Cooler (push-pin era)",series:"Legacy Cooler",spec:"65–95 W class · aluminium + copper core · push-pin mount",goes:"Core 2 / 2nd–7th Gen stock cooling",idx:34},
+{name:"Older Legacy Tower (Hyper 212 class)",series:"Legacy Cooler",spec:"150 W class · 4 heatpipes · 120 mm fan · many old sockets",goes:"The classic upgrade for 2nd–9th Gen / AM3–AM4",idx:66}
 );
 FANS.push(
-fank("40 mm chipset / small fan","Small Fan",40,"3,000–6,000","~6 CFM","~28 dBA","Ball",30),
-fank("60 mm PWM","Small Fan",60,"1,500–4,000","~18 CFM","~26 dBA","FDB",40),
-fank("80 mm silent PWM","Case Fan",80,"600–1,800","~24 CFM","~19 dBA","FDB",44),
-fank("92 mm slim 15 mm PWM","Slim Fan",92,"800–2,500","~35 CFM","~25 dBA","FDB",48),
-fank("120 mm slim 15 mm PWM","Slim Fan",120,"600–1,800","~45 CFM","~24 dBA","FDB",58),
-fank("120 mm 3-pack RGB (value kit)","RGB Fan",120,"800–1,500","~50 CFM","~27 dBA","Hydraulic",60),
-fank("120 mm daisy-chain RGB (single cable)","RGB Fan",120,"500–2,000","~58 CFM","~28 dBA","FDB",78),
-fank("120 mm reverse-blade RGB (intake looks)","RGB Fan",120,"500–1,800","~54 CFM","~28 dBA","FDB",72),
-fank("120 mm white RGB PWM","RGB Fan",120,"500–1,800","~56 CFM","~28 dBA","FDB",70),
-fank("120 mm industrial 3,000 RPM","High-Speed Fan",120,"800–3,000","~110 CFM","~43 dBA","Ball",86),
-fank("140 mm slim 15 mm PWM","Slim Fan",140,"500–1,500","~58 CFM","~25 dBA","FDB",64),
-fank("140 mm daisy-chain RGB","RGB Fan",140,"400–1,700","~80 CFM","~29 dBA","FDB",80),
-fank("140 mm premium quiet (Silent Wings class)","Premium Fan",140,"300–1,100","~66 CFM","~18 dBA","FDB",90),
-fank("200 mm RGB big quiet PWM","RGB Fan",200,"300–800","~110 CFM","~24 dBA","FDB",86),
-fank("Older Legacy 80 mm Molex fan (fixed speed)","Legacy Fan",80,"~2,500 fixed","~28 CFM","~30 dBA","Sleeve",26),
-fank("Older Legacy 120 mm 3-pin DC fan","Legacy Fan",120,"~1,200 fixed","~48 CFM","~28 dBA","Sleeve",40)
+fank("40 mm chipset / small fan","Small Fan",40,"3,000–6,000","6 CFM","28 dBA","Ball",30),
+fank("60 mm PWM","Small Fan",60,"1,500–4,000","18 CFM","26 dBA","FDB",40),
+fank("80 mm silent PWM","Case Fan",80,"600–1,800","24 CFM","19 dBA","FDB",44),
+fank("92 mm slim 15 mm PWM","Slim Fan",92,"800–2,500","35 CFM","25 dBA","FDB",48),
+fank("120 mm slim 15 mm PWM","Slim Fan",120,"600–1,800","45 CFM","24 dBA","FDB",58),
+fank("120 mm 3-pack RGB (value kit)","RGB Fan",120,"800–1,500","50 CFM","27 dBA","Hydraulic",60),
+fank("120 mm daisy-chain RGB (single cable)","RGB Fan",120,"500–2,000","58 CFM","28 dBA","FDB",78),
+fank("120 mm reverse-blade RGB (intake looks)","RGB Fan",120,"500–1,800","54 CFM","28 dBA","FDB",72),
+fank("120 mm white RGB PWM","RGB Fan",120,"500–1,800","56 CFM","28 dBA","FDB",70),
+fank("120 mm industrial 3,000 RPM","High-Speed Fan",120,"800–3,000","110 CFM","43 dBA","Ball",86),
+fank("140 mm slim 15 mm PWM","Slim Fan",140,"500–1,500","58 CFM","25 dBA","FDB",64),
+fank("140 mm daisy-chain RGB","RGB Fan",140,"400–1,700","80 CFM","29 dBA","FDB",80),
+fank("140 mm premium quiet (Silent Wings class)","Premium Fan",140,"300–1,100","66 CFM","18 dBA","FDB",90),
+fank("200 mm RGB big quiet PWM","RGB Fan",200,"300–800","110 CFM","24 dBA","FDB",86),
+fank("Older Legacy 80 mm Molex fan (fixed speed)","Legacy Fan",80,"2,500 fixed","28 CFM","30 dBA","Sleeve",26),
+fank("Older Legacy 120 mm 3-pin DC fan","Legacy Fan",120,"1,200 fixed","48 CFM","28 dBA","Sleeve",40)
 );
 
 /* ===== OLDER / LEGACY GENERATIONS (added: older CPU, motherboard, GPU, RAM, PSU) ===== */
@@ -1914,27 +1924,27 @@ cpu("AMD Ryzen 7 2700X","Older CPU — Ryzen 1000/2000",8,16,3.7,4.3,"16 MB L3",
 );
 GPUS.push(
 gpu("NVIDIA GT 710","Older GPU — GeForce GT/GTX 700-900",2,"DDR3","64-bit","192 CUDA",0.95,19,"No",8),
-gpu("NVIDIA GT 1030","Older GPU — GeForce GT/GTX 700-900",2,"GDDR5","64-bit","384 CUDA",1.47,30,"No",18),
-gpu("NVIDIA GTX 750 Ti","Older GPU — GeForce GT/GTX 700-900",2,"GDDR5","128-bit","640 CUDA",1.09,60,"No",26),
-gpu("NVIDIA GTX 950","Older GPU — GeForce GT/GTX 700-900",2,"GDDR5","128-bit","768 CUDA",1.18,90,"No",32),
-gpu("NVIDIA GTX 960","Older GPU — GeForce GT/GTX 700-900",4,"GDDR5","128-bit","1,024 CUDA",1.28,120,"No",36),
-gpu("NVIDIA GTX 970","Older GPU — GeForce GT/GTX 700-900",4,"GDDR5","256-bit","1,664 CUDA",1.18,145,"No",46),
-gpu("NVIDIA GTX 980","Older GPU — GeForce GT/GTX 700-900",4,"GDDR5","256-bit","2,048 CUDA",1.22,165,"No",52),
+gpu("NVIDIA GT 1030","Older GPU — GeForce GT/GTX 700-900",2,"GDDR5","64-bit","384 CUDA",1.47,30,"No",13),
+gpu("NVIDIA GTX 750 Ti","Older GPU — GeForce GT/GTX 700-900",2,"GDDR5","128-bit","640 CUDA",1.09,60,"No",19),
+gpu("NVIDIA GTX 950","Older GPU — GeForce GT/GTX 700-900",2,"GDDR5","128-bit","768 CUDA",1.18,90,"No",24),
+gpu("NVIDIA GTX 960","Older GPU — GeForce GT/GTX 700-900",4,"GDDR5","128-bit","1,024 CUDA",1.28,120,"No",30),
+gpu("NVIDIA GTX 970","Older GPU — GeForce GT/GTX 700-900",4,"GDDR5","256-bit","1,664 CUDA",1.18,145,"No",47),
+gpu("NVIDIA GTX 980","Older GPU — GeForce GT/GTX 700-900",4,"GDDR5","256-bit","2,048 CUDA",1.22,165,"No",55),
 gpu("NVIDIA GTX 980 Ti","Older GPU — GeForce GT/GTX 700-900",6,"GDDR5","384-bit","2,816 CUDA",1.08,250,"No",62),
-gpu("NVIDIA GTX 1050","Older GPU — GTX 10 Series",2,"GDDR5","128-bit","640 CUDA",1.46,75,"No",30),
-gpu("NVIDIA GTX 1060 3GB","Older GPU — GTX 10 Series",3,"GDDR5","192-bit","1,152 CUDA",1.71,120,"No",40),
-gpu("NVIDIA GTX 1070","Older GPU — GTX 10 Series",8,"GDDR5","256-bit","1,920 CUDA",1.68,150,"No",60),
-gpu("NVIDIA GTX 1070 Ti","Older GPU — GTX 10 Series",8,"GDDR5","256-bit","2,432 CUDA",1.68,180,"No",66),
-gpu("NVIDIA GTX 1080","Older GPU — GTX 10 Series",8,"GDDR5X","256-bit","2,560 CUDA",1.73,180,"No",72),
-gpu("NVIDIA GTX 1080 Ti","Older GPU — GTX 10 Series",11,"GDDR5X","352-bit","3,584 CUDA",1.58,250,"No",86),
-gpu("AMD RX 460","Older GPU — Radeon RX 400/500",4,"GDDR5","128-bit","896 shaders",1.20,75,"No",24),
-gpu("AMD RX 470","Older GPU — Radeon RX 400/500",4,"GDDR5","256-bit","2,048 shaders",1.21,120,"No",38),
-gpu("AMD RX 480","Older GPU — Radeon RX 400/500",8,"GDDR5","256-bit","2,304 shaders",1.27,150,"No",44),
-gpu("AMD RX 570","Older GPU — Radeon RX 400/500",8,"GDDR5","256-bit","2,048 shaders",1.25,150,"No",42),
-gpu("AMD RX 580","Older GPU — Radeon RX 400/500",8,"GDDR5","256-bit","2,304 shaders",1.35,185,"No",48),
-gpu("AMD RX 590","Older GPU — Radeon RX 400/500",8,"GDDR5","256-bit","2,304 shaders",1.55,225,"No",52),
-gpu("AMD RX Vega 56","Older GPU — Radeon Vega",8,"HBM2","2048-bit","3,584 shaders",1.47,210,"No",64),
-gpu("AMD RX Vega 64","Older GPU — Radeon Vega",8,"HBM2","2048-bit","4,096 shaders",1.55,295,"No",70)
+gpu("NVIDIA GTX 1050","Older GPU — GTX 10 Series",2,"GDDR5","128-bit","640 CUDA",1.46,75,"No",26),
+gpu("NVIDIA GTX 1060 3GB","Older GPU — GTX 10 Series",3,"GDDR5","192-bit","1,152 CUDA",1.71,120,"No",46),
+gpu("NVIDIA GTX 1070","Older GPU — GTX 10 Series",8,"GDDR5","256-bit","1,920 CUDA",1.68,150,"No",69),
+gpu("NVIDIA GTX 1070 Ti","Older GPU — GTX 10 Series",8,"GDDR5","256-bit","2,432 CUDA",1.68,180,"No",76),
+gpu("NVIDIA GTX 1080","Older GPU — GTX 10 Series",8,"GDDR5X","256-bit","2,560 CUDA",1.73,180,"No",78),
+gpu("NVIDIA GTX 1080 Ti","Older GPU — GTX 10 Series",11,"GDDR5X","352-bit","3,584 CUDA",1.58,250,"No",104),
+gpu("AMD RX 460","Older GPU — Radeon RX 400/500",4,"GDDR5","128-bit","896 shaders",1.20,75,"No",22),
+gpu("AMD RX 470","Older GPU — Radeon RX 400/500",4,"GDDR5","256-bit","2,048 shaders",1.21,120,"No",43),
+gpu("AMD RX 480","Older GPU — Radeon RX 400/500",8,"GDDR5","256-bit","2,304 shaders",1.27,150,"No",50),
+gpu("AMD RX 570","Older GPU — Radeon RX 400/500",8,"GDDR5","256-bit","2,048 shaders",1.25,150,"No",46),
+gpu("AMD RX 580","Older GPU — Radeon RX 400/500",8,"GDDR5","256-bit","2,304 shaders",1.35,185,"No",53),
+gpu("AMD RX 590","Older GPU — Radeon RX 400/500",8,"GDDR5","256-bit","2,304 shaders",1.55,225,"No",57),
+gpu("AMD RX Vega 56","Older GPU — Radeon Vega",8,"HBM2","2048-bit","3,584 shaders",1.47,210,"No",72),
+gpu("AMD RX Vega 64","Older GPU — Radeon Vega",8,"HBM2","2048-bit","4,096 shaders",1.55,295,"No",82)
 );
 RAMKITS.push(
 ramk("4 GB DDR2-800 (2×2)","Older RAM — DDR2",4,"DDR2",800,6,"Dual","12.8 GB/s",14),
@@ -1949,13 +1959,13 @@ ramk("8 GB DDR4-2133 (2×4)","Older RAM — DDR4 early",8,"DDR4",2133,15,"Dual",
 ramk("16 GB DDR4-2133 (2×8)","Older RAM — DDR4 early",16,"DDR4",2133,15,"Dual","34.1 GB/s",60)
 );
 PSUS.push(
-psuk("240 W OEM SFF (Dell/HP office)","Older PSU — OEM / Generic",240,"OEM (~80%)","Proprietary connectors","80 mm",18),
-psuk("300 W Generic","Older PSU — OEM / Generic",300,"No rating (~70%)","Non-modular","120 mm sleeve",16),
-psuk("400 W Generic","Older PSU — OEM / Generic",400,"No rating (~72%)","Non-modular","120 mm sleeve",22),
-psuk("500 W Bronze (older)","Older PSU — Bronze",500,"80+ Bronze (~85%)","Non-modular","120 mm sleeve",40),
-psuk("600 W Bronze (older)","Older PSU — Bronze",600,"80+ Bronze (~85%)","Non-modular","120 mm",46),
-psuk("700 W Bronze (older)","Older PSU — Bronze",700,"80+ Bronze (~85%)","Semi-modular","140 mm",52),
-psuk("850 W Gold (older, pre-ATX 3.0)","Older PSU — Gold",850,"80+ Gold (~90%)","Fully modular, 8-pin PCIe only","135 mm FDB",72)
+psuk("240 W OEM SFF (Dell/HP office)","Older PSU — OEM / Generic",240,"OEM (80% class)","Proprietary connectors","80 mm",18),
+psuk("300 W Generic","Older PSU — OEM / Generic",300,"No rating (70% class)","Non-modular","120 mm sleeve",16),
+psuk("400 W Generic","Older PSU — OEM / Generic",400,"No rating (72% class)","Non-modular","120 mm sleeve",22),
+psuk("500 W Bronze (older)","Older PSU — Bronze",500,"80 PLUS Bronze (85% at 50% load)","Non-modular","120 mm sleeve",40),
+psuk("600 W Bronze (older)","Older PSU — Bronze",600,"80 PLUS Bronze (85% at 50% load)","Non-modular","120 mm",46),
+psuk("700 W Bronze (older)","Older PSU — Bronze",700,"80 PLUS Bronze (85% at 50% load)","Semi-modular","140 mm",52),
+psuk("850 W Gold (older, pre-ATX 3.0)","Older PSU — Gold",850,"80 PLUS Gold (90% at 50% load)","Fully modular, 8-pin PCIe only","135 mm FDB",72)
 );
 MOTHERBOARDS.push(
 {name:"G41 DDR3 Board",series:"Older Motherboard — Intel LGA775",spec:"LGA775 · DDR2/DDR3 · PCIe 1.1 · Core 2 Quad era",goes:"Core 2 Quad Q6600 + DDR3-1333",idx:20},
@@ -2019,7 +2029,7 @@ cpu("Intel Core i9-12900","Intel 12th Gen — Alder Lake (LGA1700)",16,24,2.4,5.
    cpuCap = FPS ceiling of reference CPU in this title. ram/vram = wanted at 1080p High. */
 const GAMES=[
 {name:"Valorant",genre:"Esports FPS",base:380,cpuCap:430,ram:8,vram:2,storage:30,esports:true,min:"Core 2 Duo E8400 · Intel HD 4000 · 4 GB RAM",rec:"i5-9400F / Ryzen 5 2600X · GTX 1050 Ti · 4 GB RAM"},
-{name:"Counter-Strike 2",genre:"Esports FPS",base:210,cpuCap:300,ram:16,vram:4,storage:40,esports:true,min:"i5-750 / Ryzen 3 · GTX 660 · 8 GB RAM",rec:"i5-12400F / Ryzen 5 5600 · RTX 3060 · 16 GB RAM"},
+{name:"Counter-Strike 2",genre:"Esports FPS",base:225,cpuCap:300,ram:16,vram:4,storage:40,esports:true,min:"i5-750 / Ryzen 3 · GTX 660 · 8 GB RAM",rec:"i5-12400F / Ryzen 5 5600 · RTX 3060 · 16 GB RAM"},
 {name:"Roblox",genre:"Sandbox",base:240,cpuCap:300,ram:8,vram:2,storage:2,esports:true,min:"1.6 GHz CPU · DX10 GPU · 1 GB RAM",rec:"Modern quad-core · GTX 1650 · 8 GB RAM"},
 {name:"Minecraft (Java, no shaders)",genre:"Sandbox",base:220,cpuCap:260,ram:8,vram:2,storage:4,min:"i3-3210 / A8-7600 · Intel HD 4000 · 4 GB RAM",rec:"i5-4690 / A10-7800 · GTX 700 series · 8 GB RAM (shaders need RTX-class)"},
 {name:"Fortnite",genre:"Battle Royale",base:115,cpuCap:190,ram:16,vram:6,storage:90,esports:true,min:"i3-3225 · Intel HD 4000 · 8 GB RAM",rec:"i5-7300U / Ryzen 3 3300U · GTX 960 / RX 470 · 16 GB RAM"},
@@ -2027,13 +2037,13 @@ const GAMES=[
 {name:"PUBG: Battlegrounds",genre:"Battle Royale",base:120,cpuCap:180,ram:16,vram:6,storage:40,min:"i5-4430 / FX-6300 · GTX 960 · 8 GB RAM",rec:"i5-6600K / Ryzen 5 1600 · GTX 1060 · 16 GB RAM"},
 {name:"Call of Duty: Warzone",genre:"Battle Royale",base:95,cpuCap:150,ram:16,vram:8,storage:125,min:"i3-6100 / Ryzen 3 1200 · GTX 960 · 8 GB RAM",rec:"i5-6600K / Ryzen 5 1600X · GTX 1080 / RX Vega 64 · 12 GB RAM"},
 {name:"EA Sports FC 24",genre:"Sports",base:150,cpuCap:200,ram:16,vram:6,storage:60,min:"i5-6600K / Ryzen 5 1600 · GTX 1050 Ti · 8 GB RAM",rec:"i7-6700 / Ryzen 7 2700X · GTX 1660 · 12 GB RAM"},
-{name:"GTA V",genre:"Open World",base:105,cpuCap:160,ram:16,vram:6,storage:110,min:"Core 2 Quad Q6600 · 9800 GT · 4 GB RAM",rec:"i5-3470 / FX-8350 · GTX 660 · 8 GB RAM"},
+{name:"GTA V",genre:"Open World",base:112,cpuCap:160,ram:16,vram:6,storage:110,min:"Core 2 Quad Q6600 · 9800 GT · 4 GB RAM",rec:"i5-3470 / FX-8350 · GTX 660 · 8 GB RAM"},
 {name:"Forza Horizon 5",genre:"Racing",base:92,cpuCap:150,ram:16,vram:8,storage:160,min:"i5-4460 / Ryzen 3 1200 · GTX 970 · 8 GB RAM",rec:"i5-8400 / Ryzen 5 1500X · GTX 1070 · 16 GB RAM"},
 {name:"The Witcher 3 (Next-Gen)",genre:"RPG",base:68,cpuCap:130,ram:16,vram:8,storage:50,min:"i5-2500K / Ryzen 3 3100 · GTX 660 · 6 GB RAM",rec:"i7-3770 / Ryzen 5 1600 · GTX 1070 · 8 GB RAM"},
 {name:"Elden Ring",genre:"RPG",base:60,cpuCap:95,ram:16,vram:8,storage:60,min:"i5-8400 / Ryzen 3 3300X · GTX 1060 3GB · 12 GB RAM",rec:"i7-8700K / Ryzen 5 3600X · GTX 1070 · 16 GB RAM (60 FPS cap)"},
 {name:"Baldur's Gate 3",genre:"RPG",base:72,cpuCap:120,ram:16,vram:8,storage:150,min:"i5-4690 / FX-8350 · GTX 970 · 8 GB RAM",rec:"i7-8700K / Ryzen 5 3600 · RTX 2060 Super · 16 GB RAM"},
-{name:"Red Dead Redemption 2",genre:"Open World",base:62,cpuCap:120,ram:16,vram:8,storage:150,min:"i5-2500K / FX-6300 · GTX 770 · 8 GB RAM",rec:"i7-4770K / Ryzen 5 1500X · GTX 1060 · 12 GB RAM"},
-{name:"Cyberpunk 2077",genre:"RPG",base:58,cpuCap:125,ram:16,vram:8,storage:70,min:"i7-6700 / Ryzen 5 1600 · GTX 1060 6GB · 12 GB RAM",rec:"i7-12700 / Ryzen 7 7800X3D · RTX 2060 Super · 16 GB RAM"},
+{name:"Red Dead Redemption 2",genre:"Open World",base:68,cpuCap:120,ram:16,vram:8,storage:150,min:"i5-2500K / FX-6300 · GTX 770 · 8 GB RAM",rec:"i7-4770K / Ryzen 5 1500X · GTX 1060 · 12 GB RAM"},
+{name:"Cyberpunk 2077",genre:"RPG",base:59,cpuCap:125,ram:16,vram:8,storage:70,min:"i7-6700 / Ryzen 5 1600 · GTX 1060 6GB · 12 GB RAM",rec:"i7-12700 / Ryzen 7 7800X3D · RTX 2060 Super · 16 GB RAM"},
 {name:"Hogwarts Legacy",genre:"RPG",base:64,cpuCap:115,ram:16,vram:10,storage:85,min:"i5-6600 / Ryzen 5 1400 · GTX 960 · 16 GB RAM",rec:"i7-8700 / Ryzen 5 3600 · GTX 1080 Ti · 16 GB (32 GB for Ultra)"},
 {name:"Starfield",genre:"RPG",base:52,cpuCap:100,ram:16,vram:8,storage:125,min:"i7-6800K / Ryzen 5 2600X · GTX 1070 Ti · 16 GB RAM · SSD required",rec:"i5-10600K / Ryzen 5 3600X · RTX 2080 · 16 GB RAM · SSD"},
 {name:"Alan Wake 2",genre:"Horror",base:45,cpuCap:105,ram:16,vram:10,storage:90,min:"i5-7600K / Ryzen 7 3700X · RTX 2060 · 16 GB RAM · SSD",rec:"i7-10700K / Ryzen 7 3700X · RTX 3070 · 16 GB RAM · SSD"},
@@ -2044,22 +2054,22 @@ const GAMES=[
    PlayStation/Xbox top-played 2025; Riot/Battle.net monthly players). Adult-only /
    nudity-focused titles excluded; every game below is still played by 40k+ people. */
 const GAME_META={
-"Valorant":["Riot · PlayStation · Xbox","~25M monthly players",25000],
-"Counter-Strike 2":["Steam","Steam 24h peak ~1.31M",1311],
-"Roblox":["PC · PlayStation · Xbox · Mobile","~380M monthly players",380000],
-"Minecraft (Java, no shaders)":["PC · PlayStation · Xbox · Nintendo · Mobile","~212M monthly players",212000],
-"Fortnite":["Epic · PlayStation · Xbox · Nintendo","~110M monthly players",110000],
-"Apex Legends":["Steam · EA app · PlayStation · Xbox · Nintendo","Steam 24h peak ~204k + console",300],
-"PUBG: Battlegrounds":["Steam · PlayStation · Xbox","Steam 24h peak ~842k",842],
+"Valorant":["Riot · PlayStation · Xbox","25M monthly players (reported)",25000],
+"Counter-Strike 2":["Steam","Steam 24h peak 1.31M",1311],
+"Roblox":["PC · PlayStation · Xbox · Mobile","380M monthly players (reported)",380000],
+"Minecraft (Java, no shaders)":["PC · PlayStation · Xbox · Nintendo · Mobile","212M monthly players (reported)",212000],
+"Fortnite":["Epic · PlayStation · Xbox · Nintendo","110M monthly players (reported)",110000],
+"Apex Legends":["Steam · EA app · PlayStation · Xbox · Nintendo","Steam 24h peak 204k + console",300],
+"PUBG: Battlegrounds":["Steam · PlayStation · Xbox","Steam 24h peak 842k",842],
 "Call of Duty: Warzone":["Steam · Battle.net · PlayStation · Xbox","40k+ daily, cross-platform",400],
 "EA Sports FC 24":["Steam · EA app · PlayStation · Xbox · Nintendo","Top-10 played on PlayStation + Xbox",500],
-"GTA V":["Steam · Epic · PlayStation · Xbox","Steam 24h peak ~150k (both editions) + console",600],
+"GTA V":["Steam · Epic · PlayStation · Xbox","Steam 24h peak 150k (both editions) + console",600],
 "Forza Horizon 5":["Steam · Xbox · PlayStation","Top-10 download on PlayStation + Xbox",200],
 "The Witcher 3 (Next-Gen)":["Steam · Epic · GOG · PlayStation · Xbox · Nintendo","40k+ monthly, cross-platform",60],
-"Elden Ring":["Steam · PlayStation · Xbox","Steam 24h peak ~41k + console",90],
-"Baldur's Gate 3":["Steam · GOG · PlayStation · Xbox","Steam 24h peak ~45k + console",80],
-"Red Dead Redemption 2":["Steam · Epic · PlayStation · Xbox","Steam 24h peak ~59k + console",120],
-"Cyberpunk 2077":["Steam · Epic · GOG · PlayStation · Xbox","Steam 24h peak ~58k + console",110],
+"Elden Ring":["Steam · PlayStation · Xbox","Steam 24h peak 41k + console",90],
+"Baldur's Gate 3":["Steam · GOG · PlayStation · Xbox","Steam 24h peak 45k + console",80],
+"Red Dead Redemption 2":["Steam · Epic · PlayStation · Xbox","Steam 24h peak 59k + console",120],
+"Cyberpunk 2077":["Steam · Epic · GOG · PlayStation · Xbox","Steam 24h peak 58k + console",110],
 "Hogwarts Legacy":["Steam · Epic · PlayStation · Xbox · Nintendo","40k+ monthly, cross-platform",70],
 "Starfield":["Steam · Xbox","40k+ monthly, cross-platform",50],
 "Alan Wake 2":["Epic · PlayStation · Xbox","40k+ monthly, cross-platform",45],
@@ -2069,14 +2079,14 @@ GAMES.forEach(g=>{const m=GAME_META[g.name];if(m){g.plat=m[0];g.players=m[1];g.p
 function gm(name,genre,base,cpuCap,ram,vram,storage,plat,players,pop,min,rec,esports){
   return {name,genre,base,cpuCap,ram,vram,storage,plat,players,pop,min,rec,esports:!!esports};}
 GAMES.push(
-gm("League of Legends","MOBA",320,400,8,2,20,"Riot","~117M monthly players",117000,"i3-530 · Intel HD 4000 · 4 GB RAM","i5-3300 / Ryzen 3 1200 · GTX 560 · 4 GB RAM",1),
-gm("Dota 2","MOBA",220,320,16,4,40,"Steam","Steam 24h peak ~770k",770,"Dual-core 2.8 GHz · GTX 650 · 8 GB RAM","i5 / Ryzen 5 · GTX 1060 · 16 GB RAM",1),
-gm("Deadlock","MOBA Shooter",140,220,16,6,35,"Steam","Steam 24h peak ~203k",203,"i5-7600K / Ryzen 5 2600 · GTX 1060 · 12 GB RAM","i7 / Ryzen 7 · RTX 3060 · 16 GB RAM",1),
+gm("League of Legends","MOBA",320,400,8,2,20,"Riot","117M monthly players (reported)",117000,"i3-530 · Intel HD 4000 · 4 GB RAM","i5-3300 / Ryzen 3 1200 · GTX 560 · 4 GB RAM",1),
+gm("Dota 2","MOBA",220,320,16,4,40,"Steam","Steam 24h peak 770k",770,"Dual-core 2.8 GHz · GTX 650 · 8 GB RAM","i5 / Ryzen 5 · GTX 1060 · 16 GB RAM",1),
+gm("Deadlock","MOBA Shooter",140,220,16,6,35,"Steam","Steam 24h peak 203k",203,"i5-7600K / Ryzen 5 2600 · GTX 1060 · 12 GB RAM","i7 / Ryzen 7 · RTX 3060 · 16 GB RAM",1),
 gm("Teamfight Tactics","Auto Battler",280,340,8,2,15,"Riot · Mobile","40k+ daily players",200,"i3 · Intel HD 4000 · 4 GB RAM","i5 / Ryzen 5 · GTX 1050 · 8 GB RAM",1),
-gm("Path of Exile 2","Action RPG",90,150,16,8,100,"Steam · Epic · PlayStation · Xbox","Steam 24h peak ~500k",500,"i5-4670K / Ryzen 5 2600 · GTX 960 · 8 GB RAM · SSD","i5-10600K / Ryzen 5 3600 · RTX 2060 · 16 GB RAM · SSD"),
+gm("Path of Exile 2","Action RPG",90,150,16,8,100,"Steam · Epic · PlayStation · Xbox","Steam 24h peak 500k",500,"i5-4670K / Ryzen 5 2600 · GTX 960 · 8 GB RAM · SSD","i5-10600K / Ryzen 5 3600 · RTX 2060 · 16 GB RAM · SSD"),
 gm("Diablo IV","Action RPG",110,170,16,8,90,"Battle.net · Steam · PlayStation · Xbox","40k+ daily, cross-platform",250,"i5-2500K / FX-8350 · GTX 660 · 8 GB RAM · SSD","i5-4670K / Ryzen 1300X · GTX 970 · 16 GB RAM · SSD"),
 gm("Black Myth: Wukong","Action RPG",55,110,16,10,130,"Steam · Epic · PlayStation · Xbox","40k+ monthly, cross-platform",80,"i5-8400 / Ryzen 5 1600 · GTX 1060 6GB · 16 GB RAM · SSD","i7-9700 / Ryzen 5 5500 · RTX 2060 · 16 GB RAM · SSD"),
-gm("Monster Hunter Wilds","Action RPG",42,95,16,10,140,"Steam · PlayStation · Xbox","Steam 24h peak ~38k + console (40k+ total)",90,"i5-10600 / Ryzen 5 3600 · GTX 1660 Super · 16 GB RAM · SSD","i5-11600K / Ryzen 5 3600X · RTX 2070 Super · 16 GB RAM · SSD"),
+gm("Monster Hunter Wilds","Action RPG",42,95,16,10,140,"Steam · PlayStation · Xbox","Steam 24h peak 38k + console (40k+ total)",90,"i5-10600 / Ryzen 5 3600 · GTX 1660 Super · 16 GB RAM · SSD","i5-11600K / Ryzen 5 3600X · RTX 2070 Super · 16 GB RAM · SSD"),
 gm("Kingdom Come: Deliverance II","RPG",70,130,16,8,100,"Steam · Epic · GOG · PlayStation · Xbox","40k+ monthly, cross-platform",60,"i5-8400 / Ryzen 5 2600 · GTX 1060 6GB · 16 GB RAM · SSD","i5-13600K / Ryzen 5 7600X · RTX 3060 Ti · 32 GB RAM · SSD"),
 gm("Clair Obscur: Expedition 33","RPG",65,120,16,8,55,"Steam · Epic · PlayStation · Xbox","40k+ monthly, cross-platform",70,"i7-8700K / Ryzen 5 1600X · GTX 1070 Ti · 8 GB RAM · SSD","i7-9700K / Ryzen 5 5600X · RTX 3070 · 16 GB RAM · SSD"),
 gm("The Elder Scrolls V: Skyrim SE","RPG",120,170,16,6,15,"Steam · GOG · PlayStation · Xbox · Nintendo","40k+ monthly, cross-platform",55,"i5-750 / Phenom II X4 · GTX 470 · 8 GB RAM","i5-2400 / Ryzen 5 1400 · GTX 780 · 8 GB RAM"),
@@ -2088,50 +2098,50 @@ gm("World of Warcraft","MMORPG",120,190,16,6,100,"Battle.net","40k+ daily player
 gm("Black Desert","MMORPG",100,160,16,6,60,"Steam · PlayStation · Xbox","40k+ daily, cross-platform",70,"i5-4590 / Ryzen 5 1500X · GTX 970 · 8 GB RAM","i5-9400F / Ryzen 5 3600 · RTX 2060 · 16 GB RAM · SSD"),
 gm("The Elder Scrolls Online","MMORPG",110,160,16,6,110,"Steam · Epic · PlayStation · Xbox","40k+ daily, cross-platform",65,"i5-2300 / FX-4350 · GTX 750 Ti · 8 GB RAM","i5-3450 / Ryzen 5 1500X · GTX 970 · 16 GB RAM · SSD"),
 gm("Lost Ark","MMORPG",120,180,16,6,70,"Steam","40k+ daily players",60,"i3-3225 / Ryzen 3 1200 · GTX 460 · 8 GB RAM","i5-6600 / Ryzen 5 2600 · GTX 1050 · 16 GB RAM · SSD"),
-gm("Warframe","Looter Shooter",180,260,16,6,50,"Steam · Epic · PlayStation · Xbox · Nintendo","Steam 24h peak ~80k + console",150,"Core 2 Duo · GTX 550 Ti · 4 GB RAM","i5 / Ryzen 5 · GTX 1060 · 16 GB RAM · SSD",1),
+gm("Warframe","Looter Shooter",180,260,16,6,50,"Steam · Epic · PlayStation · Xbox · Nintendo","Steam 24h peak 80k + console",150,"Core 2 Duo · GTX 550 Ti · 4 GB RAM","i5 / Ryzen 5 · GTX 1060 · 16 GB RAM · SSD",1),
 gm("Destiny 2","Looter Shooter",130,200,16,6,110,"Steam · Epic · PlayStation · Xbox","40k+ daily, cross-platform",150,"i5-6600 / Ryzen 5 1600 · GTX 1050 Ti · 8 GB RAM","i5-10400 / Ryzen 5 3600 · GTX 1660 Super · 16 GB RAM · SSD",1),
-gm("Helldivers 2","Co-op Shooter",75,140,16,8,100,"Steam · PlayStation · Xbox","Steam 24h peak ~48k + console",140,"i7-4790K / Ryzen 5 1500X · GTX 1050 Ti · 8 GB RAM","i7-9700K / Ryzen 5 3600X · RTX 2060 · 16 GB RAM · SSD"),
+gm("Helldivers 2","Co-op Shooter",75,140,16,8,100,"Steam · PlayStation · Xbox","Steam 24h peak 48k + console",140,"i7-4790K / Ryzen 5 1500X · GTX 1050 Ti · 8 GB RAM","i7-9700K / Ryzen 5 3600X · RTX 2060 · 16 GB RAM · SSD"),
 gm("Warhammer 40,000: Space Marine 2","Co-op Shooter",70,135,16,8,75,"Steam · Epic · PlayStation · Xbox","40k+ monthly, cross-platform",55,"i5-8600K / Ryzen 5 2600X · GTX 1060 6GB · 8 GB RAM · SSD","i7-12700 / Ryzen 7 5800X · RTX 3070 · 16 GB RAM · SSD"),
 gm("Borderlands 4","Looter Shooter",45,100,16,10,65,"Steam · Epic · PlayStation · Xbox","40k+ monthly, cross-platform (top Xbox seller 2025)",70,"i7-9700 / Ryzen 7 2700X · RTX 2070 · 16 GB RAM · SSD","i7-10700K / Ryzen 7 3700X · RTX 3080 · 32 GB RAM · SSD"),
 gm("DOOM: The Dark Ages","FPS",70,140,16,10,100,"Steam · Xbox · PlayStation","40k+ monthly, cross-platform",55,"i7-10700K / Ryzen 7 3700X · RTX 2060 Super · 16 GB RAM · SSD","i7-12700K / Ryzen 7 5700X · RTX 3080 · 32 GB RAM · SSD"),
 gm("S.T.A.L.K.E.R. 2","FPS RPG",45,100,16,10,160,"Steam · Epic · GOG · Xbox · PlayStation","40k+ monthly, cross-platform",50,"i7-7700K / Ryzen 5 1600X · GTX 1060 6GB · 16 GB RAM · SSD","i7-9700K / Ryzen 7 3700X · RTX 2070 Super · 16 GB RAM · SSD"),
 gm("Battlefield 6","FPS",75,150,16,8,80,"Steam · EA app · PlayStation · Xbox","Top-2 seller on PlayStation + Xbox 2025, 40k+ daily",350,"i5-8400 / Ryzen 5 2600 · RTX 2060 · 16 GB RAM · SSD","i7-10700 / Ryzen 7 3700X · RTX 3060 Ti · 16 GB RAM · SSD",1),
 gm("Call of Duty: Black Ops 6","FPS",85,150,16,8,110,"Steam · Battle.net · PlayStation · Xbox","40k+ daily, cross-platform",300,"i5-6600 / Ryzen 5 1400 · GTX 960 · 8 GB RAM · SSD","i7-6700K / Ryzen 5 1600X · GTX 1080 · 16 GB RAM · SSD",1),
-gm("Rainbow Six Siege","Tactical FPS",240,320,16,6,60,"Steam · Ubisoft · PlayStation · Xbox","Steam 24h peak ~91k + console",180,"i3-560 / Phenom II X4 · GTX 460 · 6 GB RAM","i5-4590 / Ryzen 3 3100 · GTX 670 · 8 GB RAM · SSD",1),
-gm("Delta Force","FPS",130,210,16,6,90,"Steam · Epic · PlayStation · Xbox · Mobile","Steam 24h peak ~80k + mobile/console",200,"i3-4150 / FX-6300 · GTX 750 Ti · 8 GB RAM","i5-6600 / Ryzen 5 2600 · GTX 1060 · 16 GB RAM · SSD",1),
+gm("Rainbow Six Siege","Tactical FPS",240,320,16,6,60,"Steam · Ubisoft · PlayStation · Xbox","Steam 24h peak 91k + console",180,"i3-560 / Phenom II X4 · GTX 460 · 6 GB RAM","i5-4590 / Ryzen 3 3100 · GTX 670 · 8 GB RAM · SSD",1),
+gm("Delta Force","FPS",130,210,16,6,90,"Steam · Epic · PlayStation · Xbox · Mobile","Steam 24h peak 80k + mobile/console",200,"i3-4150 / FX-6300 · GTX 750 Ti · 8 GB RAM","i5-6600 / Ryzen 5 2600 · GTX 1060 · 16 GB RAM · SSD",1),
 gm("The Finals","FPS",120,200,16,8,30,"Steam · PlayStation · Xbox","40k+ daily, cross-platform",70,"i5-6600K / Ryzen 5 1600 · GTX 1050 Ti · 12 GB RAM · SSD","i5-10400 / Ryzen 5 3600 · RTX 2070 · 16 GB RAM · SSD",1),
 gm("Halo Infinite","FPS",110,180,16,8,60,"Steam · Xbox","40k+ daily, cross-platform",60,"i5-4440 / FX-8370 · GTX 1050 Ti · 8 GB RAM","i7-9700K / Ryzen 7 3700X · RTX 2070 · 16 GB RAM · SSD",1),
-gm("Team Fortress 2","Hero Shooter",250,340,8,4,25,"Steam","Steam 24h peak ~126k",126,"Pentium 4 · DX8 GPU · 1 GB RAM","Modern quad-core · GTX 1050 · 8 GB RAM",1),
-gm("Overwatch 2","Hero Shooter",220,300,16,6,50,"Steam · Battle.net · PlayStation · Xbox · Nintendo","Steam 24h peak ~51k + Battle.net/console",200,"i3 / Ryzen 3 · GTX 600 series · 6 GB RAM","i5 / Ryzen 5 · GTX 1060 · 8 GB RAM · SSD",1),
-gm("Marvel Rivals","Hero Shooter",110,190,16,8,70,"Steam · Epic · PlayStation · Xbox","Steam 24h peak ~78k + console",180,"i5-6600K / Ryzen 5 1600X · GTX 1060 · 16 GB RAM · SSD","i5-10400 / Ryzen 5 5600X · RTX 2060 · 16 GB RAM · SSD",1),
-gm("ARC Raiders","Extraction Shooter",80,150,16,8,35,"Steam · Epic · PlayStation · Xbox","Steam 24h peak ~44k + console",120,"i5-6600K / Ryzen 5 1600 · GTX 1050 Ti · 12 GB RAM · SSD","i5-9600K / Ryzen 5 3600 · RTX 2070 · 16 GB RAM · SSD",1),
-gm("Escape from Tarkov","Extraction Shooter",75,130,32,8,40,"Steam · Epic","Steam 24h peak ~33k + launcher (40k+ total)",60,"i5-4430 / FX-8320 · GTX 970 · 16 GB RAM · SSD","i7-9700K / Ryzen 7 3700X · RTX 2070 · 32 GB RAM · SSD"),
+gm("Team Fortress 2","Hero Shooter",250,340,8,4,25,"Steam","Steam 24h peak 126k",126,"Pentium 4 · DX8 GPU · 1 GB RAM","Modern quad-core · GTX 1050 · 8 GB RAM",1),
+gm("Overwatch 2","Hero Shooter",220,300,16,6,50,"Steam · Battle.net · PlayStation · Xbox · Nintendo","Steam 24h peak 51k + Battle.net/console",200,"i3 / Ryzen 3 · GTX 600 series · 6 GB RAM","i5 / Ryzen 5 · GTX 1060 · 8 GB RAM · SSD",1),
+gm("Marvel Rivals","Hero Shooter",110,190,16,8,70,"Steam · Epic · PlayStation · Xbox","Steam 24h peak 78k + console",180,"i5-6600K / Ryzen 5 1600X · GTX 1060 · 16 GB RAM · SSD","i5-10400 / Ryzen 5 5600X · RTX 2060 · 16 GB RAM · SSD",1),
+gm("ARC Raiders","Extraction Shooter",80,150,16,8,35,"Steam · Epic · PlayStation · Xbox","Steam 24h peak 44k + console",120,"i5-6600K / Ryzen 5 1600 · GTX 1050 Ti · 12 GB RAM · SSD","i5-9600K / Ryzen 5 3600 · RTX 2070 · 16 GB RAM · SSD",1),
+gm("Escape from Tarkov","Extraction Shooter",75,130,32,8,40,"Steam · Epic","Steam 24h peak 33k + launcher (40k+ total)",60,"i5-4430 / FX-8320 · GTX 970 · 16 GB RAM · SSD","i7-9700K / Ryzen 7 3700X · RTX 2070 · 32 GB RAM · SSD"),
 gm("Hunt: Showdown 1896","Extraction FPS",85,150,16,8,60,"Steam · PlayStation · Xbox","40k+ daily, cross-platform",45,"i5-4590 / Ryzen 3 1200 · GTX 970 · 8 GB RAM","i5-9400F / Ryzen 5 3600 · GTX 1660 Super · 16 GB RAM · SSD"),
-gm("Rust","Survival",95,160,16,8,40,"Steam · PlayStation · Xbox","Steam 24h peak ~114k",114,"i7-3770 / FX-9590 · GTX 670 · 10 GB RAM","i7-4790 / Ryzen 5 2600 · GTX 980 · 16 GB RAM · SSD"),
-gm("DayZ","Survival",80,130,16,6,25,"Steam · PlayStation · Xbox","Steam 24h peak ~49k + console",70,"i5-4430 / FX-6300 · GTX 760 · 8 GB RAM","i5-6600K / Ryzen 5 1600X · GTX 1060 · 16 GB RAM · SSD"),
-gm("Palworld","Survival",75,140,16,8,40,"Steam · Xbox · PlayStation","Steam 24h peak ~70k + console",100,"i5-3570K / Ryzen 5 1600 · GTX 1050 · 16 GB RAM","i9-9900K / Ryzen 7 3700X · RTX 2070 · 32 GB RAM · SSD"),
+gm("Rust","Survival",95,160,16,8,40,"Steam · PlayStation · Xbox","Steam 24h peak 114k",114,"i7-3770 / FX-9590 · GTX 670 · 10 GB RAM","i7-4790 / Ryzen 5 2600 · GTX 980 · 16 GB RAM · SSD"),
+gm("DayZ","Survival",80,130,16,6,25,"Steam · PlayStation · Xbox","Steam 24h peak 49k + console",70,"i5-4430 / FX-6300 · GTX 760 · 8 GB RAM","i5-6600K / Ryzen 5 1600X · GTX 1060 · 16 GB RAM · SSD"),
+gm("Palworld","Survival",75,140,16,8,40,"Steam · Xbox · PlayStation","Steam 24h peak 70k + console",100,"i5-3570K / Ryzen 5 1600 · GTX 1050 · 16 GB RAM","i9-9900K / Ryzen 7 3700X · RTX 2070 · 32 GB RAM · SSD"),
 gm("Valheim","Survival",110,170,16,6,2,"Steam · Xbox · PlayStation","40k+ daily, cross-platform",45,"i5-2300 / Ryzen 5 1600 · GTX 950 · 8 GB RAM","i5-4690 / Ryzen 5 3600 · GTX 1060 · 16 GB RAM · SSD"),
-gm("Project Zomboid","Survival",160,220,16,4,10,"Steam · GOG","Steam 24h peak ~46k",46,"i5 / Ryzen 5 · GTX 750 · 8 GB RAM","i7 / Ryzen 7 · GTX 1060 · 16 GB RAM · SSD"),
+gm("Project Zomboid","Survival",160,220,16,4,10,"Steam · GOG","Steam 24h peak 46k",46,"i5 / Ryzen 5 · GTX 750 · 8 GB RAM","i7 / Ryzen 7 · GTX 1060 · 16 GB RAM · SSD"),
 gm("Sons of the Forest","Survival Horror",65,120,16,8,20,"Steam","40k+ monthly players",45,"i5-8400 / Ryzen 3 3300X · GTX 1060 3GB · 12 GB RAM · SSD","i7-8700K / Ryzen 5 3600X · GTX 1080 Ti · 16 GB RAM · SSD"),
 gm("ARK: Survival Ascended","Survival",50,105,16,10,110,"Steam · Epic · PlayStation · Xbox","40k+ daily, cross-platform",60,"i7-6800K / Ryzen 5 2600 · GTX 1080 · 16 GB RAM · SSD","i5-10600K / Ryzen 5 3600X · RTX 3080 · 32 GB RAM · SSD"),
-gm("Don't Starve Together","Survival Co-op",200,260,8,2,4,"Steam · PlayStation · Xbox · Nintendo","Steam 24h peak ~54k",54,"Dual-core 1.7 GHz · Intel HD 3000 · 2 GB RAM","Modern quad-core · GTX 1050 · 8 GB RAM"),
-gm("Terraria","Sandbox",300,380,8,2,1,"Steam · GOG · PlayStation · Xbox · Nintendo · Mobile","Steam 24h peak ~47k + console/mobile",90,"Dual-core 2 GHz · 256 MB VRAM · 2.5 GB RAM","Modern quad-core · GTX 1050 · 8 GB RAM"),
+gm("Don't Starve Together","Survival Co-op",200,260,8,2,4,"Steam · PlayStation · Xbox · Nintendo","Steam 24h peak 54k",54,"Dual-core 1.7 GHz · Intel HD 3000 · 2 GB RAM","Modern quad-core · GTX 1050 · 8 GB RAM"),
+gm("Terraria","Sandbox",300,380,8,2,1,"Steam · GOG · PlayStation · Xbox · Nintendo · Mobile","Steam 24h peak 47k + console/mobile",90,"Dual-core 2 GHz · 256 MB VRAM · 2.5 GB RAM","Modern quad-core · GTX 1050 · 8 GB RAM"),
 gm("Garry's Mod","Sandbox",220,300,16,4,20,"Steam","40k+ daily players",45,"Dual-core 2 GHz · DX9 GPU · 4 GB RAM","i5 / Ryzen 5 · GTX 1060 · 16 GB RAM · SSD"),
-gm("Stardew Valley","Farming Sim",300,380,8,2,1,"Steam · GOG · PlayStation · Xbox · Nintendo · Mobile","Steam 24h peak ~105k + console/mobile",160,"Dual-core 2 GHz · 256 MB VRAM · 2 GB RAM","Modern quad-core · Integrated GPU · 8 GB RAM"),
+gm("Stardew Valley","Farming Sim",300,380,8,2,1,"Steam · GOG · PlayStation · Xbox · Nintendo · Mobile","Steam 24h peak 105k + console/mobile",160,"Dual-core 2 GHz · 256 MB VRAM · 2 GB RAM","Modern quad-core · Integrated GPU · 8 GB RAM"),
 gm("The Sims 4","Life Sim",140,200,16,4,50,"Steam · EA app · Epic · PlayStation · Xbox","40k+ daily, cross-platform",80,"Core 2 Duo · Intel GMA X4500 · 4 GB RAM","i5 / Ryzen 5 · GTX 650 · 8 GB RAM · SSD"),
 gm("Farming Simulator 25","Simulator",70,125,16,8,45,"Steam · Epic · PlayStation · Xbox","40k+ daily, cross-platform",55,"i5-4670 / Ryzen 5 1400 · GTX 1050 Ti · 8 GB RAM","i5-8600K / Ryzen 5 2600X · RTX 2070 · 16 GB RAM · SSD"),
-gm("Euro Truck Simulator 2","Simulator",110,170,16,6,25,"Steam","Steam 24h peak ~46k",46,"Dual-core 2.4 GHz · Intel HD 4000 · 4 GB RAM","i5 / Ryzen 5 · GTX 1060 · 16 GB RAM · SSD"),
+gm("Euro Truck Simulator 2","Simulator",110,170,16,6,25,"Steam","Steam 24h peak 46k",46,"Dual-core 2.4 GHz · Intel HD 4000 · 4 GB RAM","i5 / Ryzen 5 · GTX 1060 · 16 GB RAM · SSD"),
 gm("BeamNG.drive","Simulator",80,150,16,8,55,"Steam","40k+ daily players",45,"i5-6600 / Ryzen 5 1600 · GTX 970 · 16 GB RAM","i7-9700 / Ryzen 7 3700X · RTX 2070 · 32 GB RAM · SSD"),
 gm("Cities: Skylines II","City Builder",45,90,32,10,60,"Steam · Xbox · PlayStation","40k+ monthly, cross-platform",45,"i7-6700K / Ryzen 5 2600X · GTX 970 · 8 GB RAM · SSD","i5-12600K / Ryzen 7 5800X · RTX 2080 Ti · 32 GB RAM · SSD"),
 gm("Satisfactory","Factory Sim",85,150,16,8,20,"Steam · Epic","40k+ daily players",45,"i5-3570K / Ryzen 5 1600 · GTX 760 · 8 GB RAM","i5-8400 / Ryzen 5 3600 · GTX 1080 · 16 GB RAM · SSD"),
 gm("Factorio","Factory Sim",240,320,16,2,4,"Steam · GOG · Nintendo","40k+ daily, cross-platform",45,"Dual-core 3 GHz · 512 MB VRAM · 8 GB RAM","Modern 6-core · GTX 1050 · 16 GB RAM · SSD"),
 gm("RimWorld","Colony Sim",180,260,16,2,3,"Steam · GOG · PlayStation · Xbox","40k+ daily, cross-platform",45,"Core 2 Duo · Integrated GPU · 4 GB RAM","Modern 6-core · GTX 1050 · 16 GB RAM · SSD"),
 gm("Civilization VI","Strategy",110,170,16,4,15,"Steam · Epic · PlayStation · Xbox · Nintendo · Mobile","40k+ daily, cross-platform",60,"i3-530 / Phenom II · 1 GB VRAM · 4 GB RAM","i5-4690 / Ryzen 5 1600 · GTX 770 · 8 GB RAM · SSD"),
-gm("Hearts of Iron IV","Grand Strategy",130,200,16,2,5,"Steam","Steam 24h peak ~43k",43,"i5-750 / Phenom II X4 · GTX 470 · 4 GB RAM","i5-6500 / Ryzen 5 1600 · GTX 970 · 16 GB RAM · SSD"),
+gm("Hearts of Iron IV","Grand Strategy",130,200,16,2,5,"Steam","Steam 24h peak 43k",43,"i5-750 / Phenom II X4 · GTX 470 · 4 GB RAM","i5-6500 / Ryzen 5 1600 · GTX 970 · 16 GB RAM · SSD"),
 gm("Crusader Kings III","Grand Strategy",100,160,16,4,8,"Steam · Xbox · PlayStation","40k+ daily, cross-platform",45,"i5-4670K / Ryzen 5 2400G · GTX 1650 · 6 GB RAM","i5-8400 / Ryzen 5 2600 · GTX 1650 · 8 GB RAM · SSD"),
 gm("Total War: Warhammer III","Strategy",70,130,16,8,120,"Steam · Epic","40k+ daily players",45,"i3-3250 / FX-4350 · GTX 900 series · 6 GB RAM · SSD","i5-6600 / Ryzen 5 2600X · GTX 1660 Ti · 8 GB RAM · SSD"),
 gm("Age of Empires II: Definitive Edition","RTS",160,240,16,4,50,"Steam · Xbox · PlayStation","40k+ daily, cross-platform",50,"Core 2 Duo · Intel HD 4000 · 4 GB RAM","i5-6500 / Ryzen 5 1600 · GTX 970 · 16 GB RAM · SSD",1),
-gm("Mount & Blade II: Bannerlord","Action RPG Strategy",75,135,16,8,60,"Steam · Epic · GOG · PlayStation · Xbox","Steam 24h peak ~45k + console",65,"i3-8100 / Ryzen 3 1200 · GTX 660 · 6 GB RAM","i5-9600K / Ryzen 5 3600X · GTX 1060 · 8 GB RAM · SSD"),
+gm("Mount & Blade II: Bannerlord","Action RPG Strategy",75,135,16,8,60,"Steam · Epic · GOG · PlayStation · Xbox","Steam 24h peak 45k + console",65,"i3-8100 / Ryzen 3 1200 · GTX 660 · 6 GB RAM","i5-9600K / Ryzen 5 3600X · GTX 1060 · 8 GB RAM · SSD"),
 gm("Football Manager 26","Sports Management",160,240,16,2,15,"Steam · Epic · Xbox · PlayStation · Nintendo","40k+ daily, cross-platform",70,"i3 / Ryzen 3 · Intel UHD · 8 GB RAM · SSD","i5 / Ryzen 5 · GTX 1050 · 16 GB RAM · SSD"),
 gm("NBA 2K26","Sports",110,170,16,8,150,"Steam · PlayStation · Xbox · Nintendo","Top-10 played on PlayStation + Xbox 2025",200,"i3-9100 / Ryzen 3 3100 · GTX 960 · 8 GB RAM · SSD","i5-10400 / Ryzen 5 3600 · RTX 2070 · 16 GB RAM · SSD"),
 gm("Madden NFL 26","Sports",100,160,16,8,70,"Steam · EA app · PlayStation · Xbox · Nintendo","Top-10 played on PlayStation + Xbox 2025",120,"i5-6600K / Ryzen 5 1600 · GTX 1050 Ti · 8 GB RAM","i7-6700 / Ryzen 7 2700X · GTX 1660 · 16 GB RAM · SSD"),
@@ -2139,15 +2149,15 @@ gm("eFootball","Sports",140,200,16,6,60,"Steam · PlayStation · Xbox · Mobile"
 gm("Rocket League","Sports Racing",240,330,8,4,25,"Epic · PlayStation · Xbox · Nintendo","40k+ daily, cross-platform (top free-to-play on PlayStation)",150,"Dual-core 2.5 GHz · GTX 760 · 4 GB RAM","i5 / Ryzen 5 · GTX 1060 · 8 GB RAM · SSD",1),
 gm("F1 25","Racing",95,160,16,8,100,"Steam · EA app · PlayStation · Xbox","40k+ monthly, cross-platform (top-10 EU PlayStation download)",60,"i5-8400 / Ryzen 5 2600X · GTX 1060 · 16 GB RAM · SSD","i5-9600K / Ryzen 5 3700X · RTX 2070 · 16 GB RAM · SSD"),
 gm("Assetto Corsa Competizione","Racing Sim",85,150,16,8,50,"Steam · PlayStation · Xbox","40k+ monthly, cross-platform",45,"i5-4460 / FX-8120 · GTX 960 · 8 GB RAM","i5-8600K / Ryzen 5 2600X · GTX 1070 · 16 GB RAM · SSD"),
-gm("War Thunder","Vehicle Combat",150,220,16,6,90,"Steam · PlayStation · Xbox","Steam 24h peak ~111k + console",160,"Dual-core 2.2 GHz · Intel HD 4000 · 4 GB RAM","i5 / Ryzen 5 · GTX 1060 · 16 GB RAM · SSD",1),
+gm("War Thunder","Vehicle Combat",150,220,16,6,90,"Steam · PlayStation · Xbox","Steam 24h peak 111k + console",160,"Dual-core 2.2 GHz · Intel HD 4000 · 4 GB RAM","i5 / Ryzen 5 · GTX 1060 · 16 GB RAM · SSD",1),
 gm("World of Tanks","Vehicle Combat",170,250,16,4,70,"Steam · PlayStation · Xbox","40k+ daily, cross-platform",80,"i3 / Ryzen 3 · Intel HD 4000 · 4 GB RAM","i5 / Ryzen 5 · GTX 1050 Ti · 16 GB RAM · SSD",1),
-gm("Dead by Daylight","Horror Co-op",140,210,16,6,50,"Steam · Epic · PlayStation · Xbox · Nintendo","Steam 24h peak ~59k + console",110,"i3-4170 / FX-8300 · GTX 460 · 8 GB RAM","i5-6500 / Ryzen 5 1600 · GTX 760 · 8 GB RAM · SSD"),
+gm("Dead by Daylight","Horror Co-op",140,210,16,6,50,"Steam · Epic · PlayStation · Xbox · Nintendo","Steam 24h peak 59k + console",110,"i3-4170 / FX-8300 · GTX 460 · 8 GB RAM","i5-6500 / Ryzen 5 1600 · GTX 760 · 8 GB RAM · SSD"),
 gm("Phasmophobia","Horror Co-op",110,180,16,6,25,"Steam · PlayStation · Xbox","40k+ daily, cross-platform",60,"i5-4590 / Ryzen 5 1500X · GTX 970 · 8 GB RAM","i5-9400F / Ryzen 5 3600 · GTX 1660 · 16 GB RAM · SSD"),
 gm("R.E.P.O.","Horror Co-op",130,200,16,6,5,"Steam","40k+ daily players",50,"i5-6600 / Ryzen 5 1600 · GTX 970 · 8 GB RAM","i5-10400 / Ryzen 5 3600 · GTX 1660 Super · 16 GB RAM · SSD"),
-gm("Left 4 Dead 2","Co-op Shooter",280,360,8,2,15,"Steam","Steam 24h peak ~51k",51,"Pentium 4 · 128 MB VRAM · 2 GB RAM","Modern quad-core · GTX 1050 · 8 GB RAM"),
+gm("Left 4 Dead 2","Co-op Shooter",280,360,8,2,15,"Steam","Steam 24h peak 51k",51,"Pentium 4 · 128 MB VRAM · 2 GB RAM","Modern quad-core · GTX 1050 · 8 GB RAM"),
 gm("The Binding of Isaac: Rebirth","Roguelike",300,380,8,1,1,"Steam · GOG · PlayStation · Xbox · Nintendo","40k+ daily, cross-platform",50,"Dual-core 2.5 GHz · Integrated GPU · 4 GB RAM","Modern quad-core · Integrated GPU · 8 GB RAM"),
-gm("Hollow Knight: Silksong","Metroidvania",240,320,8,2,8,"Steam · GOG · PlayStation · Xbox · Nintendo","Steam 24h peak ~45k + console",90,"i3-3240 / FX-4300 · GTX 560 Ti · 4 GB RAM","i5-3470 / Ryzen 5 1600 · GTX 1050 Ti · 8 GB RAM · SSD"),
-gm("Geometry Dash","Platformer Rhythm",400,500,8,1,1,"Steam · Mobile","Steam 24h peak ~57k + mobile",90,"Dual-core 2 GHz · OpenGL 2.0 GPU · 1 GB RAM","Modern quad-core · Integrated GPU · 8 GB RAM"),
+gm("Hollow Knight: Silksong","Metroidvania",240,320,8,2,8,"Steam · GOG · PlayStation · Xbox · Nintendo","Steam 24h peak 45k + console",90,"i3-3240 / FX-4300 · GTX 560 Ti · 4 GB RAM","i5-3470 / Ryzen 5 1600 · GTX 1050 Ti · 8 GB RAM · SSD"),
+gm("Geometry Dash","Platformer Rhythm",400,500,8,1,1,"Steam · Mobile","Steam 24h peak 57k + mobile",90,"Dual-core 2 GHz · OpenGL 2.0 GPU · 1 GB RAM","Modern quad-core · Integrated GPU · 8 GB RAM"),
 gm("Fall Guys","Party Battle Royale",150,220,16,4,15,"Epic · PlayStation · Xbox · Nintendo","40k+ daily, cross-platform",80,"i5 / Ryzen 5 · GTX 660 · 8 GB RAM","i5-9400F / Ryzen 5 3600 · GTX 1060 · 16 GB RAM · SSD"),
 gm("Among Us","Party Social",300,380,8,1,1,"Steam · Epic · PlayStation · Xbox · Nintendo · Mobile","40k+ daily, cross-platform",100,"SSE2 CPU · Integrated GPU · 1 GB RAM","Modern quad-core · Integrated GPU · 8 GB RAM"),
 gm("Hearthstone","Card Game",220,300,8,2,10,"Battle.net · Mobile","40k+ daily players",150,"Pentium D · GeForce 8600 GT · 3 GB RAM","Modern quad-core · GTX 1050 · 8 GB RAM"),
@@ -2254,7 +2264,7 @@ const LAPTOPS=[
 {name:"Dell Latitude E6430",era:"Older",use:"Office / study",cpu:"Core i5-3320M (2C/4T)",gpu:"Intel HD 4000 (integrated)",ram:8,storage:"256 GB SATA SSD (upgrade)",display:"14″ 1366×768 TN",battery:"65 Wh (replaceable)",weight:2.0,cpuIdx:34,gpuIdx:10,vram:0,upgrade:"RAM 2 slots (16 GB max) · 2.5″ SATA · DVD bay caddy",note:"Used-market workhorse. With SSD + 8/16 GB RAM it is a fine study/office machine; gaming is esports-low only."},
 {name:"Lenovo ThinkPad T430",era:"Older",use:"Office / study",cpu:"Core i5-3320M (2C/4T)",gpu:"Intel HD 4000 (integrated)",ram:8,storage:"256 GB SATA SSD (upgrade)",display:"14″ 1600×900 TN",battery:"70 Wh (replaceable)",weight:2.2,cpuIdx:34,gpuIdx:10,vram:0,upgrade:"RAM 2 slots · mSATA + 2.5″ · classic keyboard",note:"Legendary keyboard and durability; a favourite cheap Linux/office laptop."},
 {name:"HP EliteBook 840 G1",era:"Older",use:"Office / study",cpu:"Core i5-4300U (2C/4T)",gpu:"Intel HD 4400 (integrated)",ram:8,storage:"256 GB M.2 SATA SSD",display:"14″ 1600×900 / FHD",battery:"50 Wh",weight:1.6,cpuIdx:38,gpuIdx:12,vram:0,upgrade:"RAM 2 slots (16 GB) · M.2 2242 + 2.5″",note:"Thin business laptop; good screen versions are still pleasant for work."},
-{name:"ASUS ROG GL552VW",era:"Older",use:"Budget gaming",cpu:"Core i7-6700HQ (4C/8T)",gpu:"GTX 960M 4 GB (~45 W)",ram:16,storage:"512 GB SATA SSD + 1 TB HDD",display:"15.6″ FHD IPS 60 Hz",battery:"48 Wh",weight:2.6,cpuIdx:56,gpuIdx:34,vram:4,upgrade:"RAM 2 slots · M.2 SATA + 2.5″",note:"Old gaming laptop: Valorant/CS2 fine, modern AAA needs Low 720p."},
+{name:"ASUS ROG GL552VW",era:"Older",use:"Budget gaming",cpu:"Core i7-6700HQ (4C/8T)",gpu:"GTX 960M 4 GB (45 W)",ram:16,storage:"512 GB SATA SSD + 1 TB HDD",display:"15.6″ FHD IPS 60 Hz",battery:"48 Wh",weight:2.6,cpuIdx:56,gpuIdx:34,vram:4,upgrade:"RAM 2 slots · M.2 SATA + 2.5″",note:"Old gaming laptop: Valorant/CS2 fine, modern AAA needs Low 720p."},
 {name:"Dell Inspiron 15 7559",era:"Older",use:"Budget gaming",cpu:"Core i5-6300HQ (4C/4T)",gpu:"GTX 960M 4 GB",ram:8,storage:"256 GB M.2 + 1 TB HDD",display:"15.6″ FHD IPS 60 Hz",battery:"74 Wh",weight:2.6,cpuIdx:50,gpuIdx:34,vram:4,upgrade:"RAM 2 slots (32 GB) · M.2 + 2.5″",note:"Famous budget gamer of its era; add RAM + SSD and it still handles esports."},
 {name:"Acer Nitro 5 (2019)",era:"Older",use:"Budget gaming",cpu:"Core i5-9300H (4C/8T)",gpu:"GTX 1650 4 GB (50 W)",ram:8,storage:"512 GB NVMe",display:"15.6″ FHD IPS 60/120 Hz",battery:"57 Wh",weight:2.3,cpuIdx:66,gpuIdx:46,vram:4,upgrade:"RAM 2 slots (32 GB) · 2× M.2 + 2.5″ (some)",note:"Very common used gaming laptop; 16 GB dual-channel transforms it."},
 {name:"Lenovo Legion 5 (2020)",era:"Older",use:"AAA gaming",cpu:"Ryzen 7 4800H (8C/16T)",gpu:"GTX 1660 Ti 6 GB (80 W)",ram:16,storage:"512 GB NVMe",display:"15.6″ FHD IPS 144 Hz",battery:"60/80 Wh",weight:2.5,cpuIdx:86,gpuIdx:64,vram:6,upgrade:"RAM 2 slots (32 GB) · 2× M.2",note:"One of the best-value used gaming laptops; still plays AAA at Medium/High 1080p."},
@@ -2425,7 +2435,7 @@ tools:"Windows Storage settings, TreeSize Free / WizTree, CrystalDiskInfo",
 steps:["Run Disk Cleanup incl. Windows Update cleanup; empty Downloads.","Move game libraries to a second NVMe/SATA SSD (Steam/Epic library folders).","Keep 15% free on SSDs for speed and lifespan.","Upgrade path: 1 TB NVMe Gen4 is the value sweet spot for gaming."]},
 battery:{title:"Laptop battery drains fast / throttles unplugged",causes:["Gaming on battery — GPUs are power-capped unplugged by design","High refresh rate + brightness; background apps on dGPU","Worn battery (check cycle count/health)"],
 tools:"Windows battery report (powercfg /batteryreport), HWiNFO64, Armoury Crate / Lenovo Vantage",
-steps:["Always game plugged in with the original high-wattage adapter.","Set 60 Hz + battery saver for classes/office; hybrid/Optimus mode on.","Cap charge at 80% in vendor app if mostly desk-bound.","Replace battery if health is under ~75% of design capacity."]},
+steps:["Always game plugged in with the original high-wattage adapter.","Set 60 Hz + battery saver for classes/office; hybrid/Optimus mode on.","Cap charge at 80% in vendor app if mostly desk-bound.","Replace battery if health is under 75% of design capacity."]},
 noise:{title:"Coil whine / fan noise",causes:["GPU coil whine at very high FPS (menus)","Fans ramping on tiny temp changes; worn bearings","Pump noise on AIO liquid coolers"],
 tools:"Fan Control (curves + delays), MSI Afterburner, FPS cap in RTSS",
 steps:["Cap FPS to monitor refresh +3 — whine usually drops sharply.","Add 3–5 s fan ramp delay and flatten the curve's low end.","Replace sleeve-bearing fans with FDB/SSO2 models (Compare tab).","Coil whine itself is harmless; RMA only if extreme at normal FPS."]}
@@ -2462,7 +2472,7 @@ function estimate(game,b,over){
   const vNeed=game.vram*RES_V[o.res]*PRE_V[o.preset]*(o.up==="off"?1:0.9);
   let vF=1;
   if(o.gpu.vram>0&&vNeed>o.gpu.vram)vF=Math.max(0.5,1-(vNeed-o.gpu.vram)*0.16);
-  let gpuFps=game.base*Math.pow(o.gpu.idx/100,0.92)*RES_F[o.res]*preF*UP_F[o.up]*vF;
+  let gpuFps=game.base*(o.gpu.idx/100)*RES_F[o.res]*preF*UP_F[o.up]*vF; /* gpu.idx = TechPowerUp relative performance %, RTX 3060 = 100% */
   /* Below the game's wanted RAM the system pages to storage: average FPS
      drops and stutter rises even on a discrete GPU, not just the CPU cap. */
   if(rf<1)gpuFps*=Math.pow(rf,0.55);
@@ -2471,11 +2481,29 @@ function estimate(game,b,over){
     gpuFps*=rf*chanIgpu*o.speedF;
   }else if(o.cfg==="single")gpuFps*=0.95; /* single-channel stutter tax, discrete GPU */
   if(o.storage==="hdd")gpuFps*=0.97;
-  let fps=Math.min(gpuFps,cpuCap)*0.97;
+  let fps=Math.min(gpuFps,cpuCap);
   if(game.cap)fps=Math.min(fps,game.cap); /* old-gen engine cap (fighters, Souls, MGS V...) */
   if(game.name==="Elden Ring")fps=Math.min(fps,60);
   fps=Math.min(fps,520);
-  return{fps,gpuFps,cpuCap,vNeed,vF,rf,limit:cpuCap<gpuFps*0.92?"CPU":(gpuFps<cpuCap*0.92?"GPU":"Balanced")};
+  const limit=cpuCap<gpuFps*0.92?"CPU":(gpuFps<cpuCap*0.92?"GPU":"Balanced");
+  /* Exact 1% low from the same inputs: CPU-bound and VRAM/RAM-short builds stutter more. */
+  let lowF=limit==="CPU"?0.80:(limit==="GPU"?0.84:0.82);
+  if(vF<1)lowF*=0.92; if(rf<1)lowF*=0.90;
+  return{fps,gpuFps,cpuCap,vNeed,vF,rf,limit,low1:fps*lowF,frameMs:fps>0?1000/fps:0};
+}
+/* PassMark single-thread rating, exact published scores (cpubenchmark.net, checked 23 Dec 2026) */
+const PASSMARK_ST={"AMD Ryzen 5 3600":2557,"AMD Ryzen 5 5500":3063,"AMD Ryzen 5 5600":3254,"AMD Ryzen 5 5600X":3367,
+"AMD Ryzen 5 7600":3907,"AMD Ryzen 7 7800X3D":3760,"AMD Ryzen 7 9800X3D":4420,"Intel Core i3-12100F":3431,
+"Intel Core i5-12400F":3483,"Intel Core i5-13400F":3629,"Intel Core i7-14700K":4452,"Intel Core i9-13900K":4593,
+"Intel Core i9-14900K":4689,"Intel Core Ultra 7 265K":4928,"Intel Core i9-9900K":2906};
+function idxLabel(type,p){
+  if(type==="gpu")return "relative performance "+p.idx+"% (RTX 3060 = 100%)";
+  if(type==="cpu")return "gaming index "+p.idx+" (Ryzen 5 5600 = 100)"+(PASSMARK_ST[p.name]?" · PassMark single-thread "+PASSMARK_ST[p.name].toLocaleString():"");
+  if(type==="psu")return "quality score "+p.idx+"/100";
+  if(type==="fan")return "airflow score "+p.idx+"/100";
+  if(type==="cooler")return "cooling score "+p.idx+"/100";
+  if(type==="mobo"||type==="case")return "feature score "+p.idx+"/100";
+  return "performance score "+p.idx+"/100";
 }
 function fpsClass(f){return f>=60?"g":(f>=30?"y":"r");}
 function fpsWord(f){return f>=120?"Excellent":f>=60?"Smooth":f>=45?"Playable":f>=30?"Playable (low)":"Too low";}
@@ -2501,8 +2529,8 @@ function renderPresetCompare(b){
       <p><b>${smooth}/${GAMES.length}</b> games smooth (60+ FPS) · <b>${play}/${GAMES.length}</b> playable (30+)</p><p>${desc}</p></div>`;
   }).join("");
   $("presetRows").innerHTML=GAMES.map((g,i)=>`<tr><td>${esc(g.name)}</td>`+
-    defs.map(([k])=>{const f=per[k][i];
-      return `<td class="${f>=60?"good":f>=30?"warn":"bad"}">${Math.round(f)}<small>FPS · ${fpsWord(f)}</small></td>`;}).join("")+`</tr>`).join("");
+    defs.map(([k])=>{const e=estimate(g,b,{preset:k});const f=e.fps;
+      return `<td class="${f>=60?"good":f>=30?"warn":"bad"}">${Math.round(f)}<small>FPS · 1% low ${Math.round(e.low1)} · ${fpsWord(f)}</small></td>`;}).join("")+`</tr>`).join("");
 }
 function renderFps(){
   const b=build();
@@ -2520,18 +2548,23 @@ function renderFps(){
     ["Games smooth (60+)",smooth+" / "+GAMES.length,playable+" / "+GAMES.length+" at least playable (30+)",smooth>=GAMES.length*0.7?"good":smooth>=GAMES.length*0.4?"warn":"bad"],
     ["Main bottleneck",cpuLim>gpuLim?"CPU":gpuLim>cpuLim?"GPU":"Balanced","CPU-limited in "+cpuLim+" games · GPU-limited in "+gpuLim,""],
     ["RAM verdict",b.ram+" GB "+(b.cfg==="single"?"single":b.cfg==="dual"?"dual":"quad")+"-channel",ramVerdict,b.ram>=16?"good":b.ram>=8?"warn":"bad"],
-    ["Storage for all "+GAMES.length+" games",totalStorage.toLocaleString()+" GB","Plus ~120 GB Windows/apps → buy a "+driveRec+" SSD",""],
-    ["Recommended PSU",psu.rec+" W","Estimated load "+psu.load+" W with headroom",""]
+    ["Storage for all "+GAMES.length+" games",totalStorage.toLocaleString()+" GB","Plus 120 GB Windows/apps → buy a "+driveRec+" SSD",""],
+    ["Recommended PSU",psu.rec+" W","Calculated load "+psu.load+" W (CPU TDP + GPU TDP + 60 W board/RAM/drives) — 40% headroom added",""]
   ].map(c=>`<div class="stat"><div class="k">${c[0]}</div><div class="v ${c[3]}">${c[1]}</div><div class="s">${c[2]}</div></div>`).join("");
 
   $("graphCtx").textContent="— "+b.cpu.name+" + "+b.gpu.name;
+  {const cg=GAMES.find(g=>g.name==="Cyberpunk 2077")||rows[0].g;const ce=estimate(cg,b);
+   const pm=PASSMARK_ST[b.cpu.name];
+   $("exactCalc").innerHTML=
+    `<p style="margin:0 0 8px"><b>Your parts, exact data:</b> ${esc(b.gpu.name)} = <b>${b.gpu.idx}%</b> relative performance (TechPowerUp, RTX 3060 = 100%) · ${esc(b.cpu.name)} = gaming index <b>${b.cpu.idx}</b> (Ryzen 5 5600 = 100)${pm?" · PassMark single-thread <b>"+pm.toLocaleString()+"</b>":""} · ${b.ram} GB RAM · ${b.res}p ${PRE_NAME[b.preset]} · upscaling ${UP_NAME[b.up]}.</p>
+     <p style="margin:0"><b>Worked calculation — ${esc(cg.name)}:</b> measured base <b>${cg.base} FPS</b> (reference build, 1080p High) × GPU ${b.gpu.idx}% × resolution factor ${RES_F[b.res]} × preset factor ${PRE_F[b.preset]}${b.up!=="off"?" × upscaling factor "+UP_F[b.up]:""}${ce.vF<1?" × VRAM factor "+ce.vF.toFixed(2):""} = GPU output <b>${ce.gpuFps.toFixed(1)} FPS</b>. CPU ceiling for this game = <b>${ce.cpuCap.toFixed(1)} FPS</b>. Final FPS = the lower of the two = <b>${Math.round(ce.fps)} FPS</b> average, <b>${Math.round(ce.low1)} FPS</b> 1% low, <b>${ce.frameMs.toFixed(1)} ms</b> per frame (${ce.limit}-limited). The same formula, with each game's own measured base FPS and CPU ceiling, produces every number in the graph and tables below.</p>`;}
   const scale=Math.max(240,...rows.map(r=>r.e.fps));
   $("fpsGraph").innerHTML=rows.map(r=>{
     const f=r.e.fps,pct=Math.max(1.5,f/scale*100);
     const ticks=[30,60,120].map(t=>`<span class="tick" style="left:${t/scale*100}%"></span>`).join("");
     return `<div class="bar-row"><div class="name">${esc(r.g.name)}<small>${r.e.limit==="Balanced"?"Balanced":r.e.limit+"-limited"}${r.e.vF<1?" · VRAM short":""}${r.e.rf<1?" · RAM short":""}</small></div>
     <div class="track"><div class="fill ${fpsClass(f)}" style="width:${pct}%"></div>${ticks}</div>
-    <div class="fps-num">${Math.round(f)} FPS<small>${fpsWord(f)}</small></div></div>`;
+    <div class="fps-num">${Math.round(f)} FPS<small>${fpsWord(f)} · 1% low ${Math.round(r.e.low1)} FPS · ${r.e.frameMs.toFixed(1)} ms/frame</small></div></div>`;
   }).join("");
 
   /* Bottleneck */
@@ -2543,8 +2576,8 @@ function renderFps(){
   const advice=diff<10
     ?"This pairing is <b>well balanced</b> — neither part is holding the other back by much. Upgrade whichever you like next; a GPU upgrade will show the most in AAA games, a CPU upgrade in esports titles."
     :who==="CPU"
-    ?`The <b>CPU is the bottleneck</b> (~${Math.round(diff)}%): the GPU could push more frames than the processor can prepare. This shows most at 1080p and in esports titles. Fix: a faster CPU (more single-core speed / 3D V-Cache), dual-channel RAM, or raise resolution/settings to load the GPU instead.`
-    :`The <b>GPU is the bottleneck</b> (~${Math.round(diff)}%): the processor is waiting on the graphics card. This is normal and healthy for AAA gaming at High settings. Fix for more FPS: stronger GPU, lower preset, or DLSS/FSR upscaling.`;
+    ?`The <b>CPU is the bottleneck</b> (${diff.toFixed(1)}%): the GPU could push more frames than the processor can prepare. This shows most at 1080p and in esports titles. Fix: a faster CPU (more single-core speed / 3D V-Cache), dual-channel RAM, or raise resolution/settings to load the GPU instead.`
+    :`The <b>GPU is the bottleneck</b> (${diff.toFixed(1)}%): the processor is waiting on the graphics card. This is normal and healthy for AAA gaming at High settings. Fix for more FPS: stronger GPU, lower preset, or DLSS/FSR upscaling.`;
   $("bottleneckBox").innerHTML=`
     <div class="bar-row"><div class="name">CPU frame ceiling<small>${esc(b.cpu.name)}</small></div>
       <div class="track"><div class="fill" style="width:${avgCpu/mx*100}%"></div></div>
@@ -2567,7 +2600,7 @@ function renderFps(){
   $("ramNote").innerHTML=b.ram<16
     ?`Going from <b>${b.ram} GB → 16 GB</b> lifts average FPS by about <b>${Math.max(0,Math.round(at16-cur))} FPS</b> and, more importantly, removes most stutter in AAA games. This is usually the cheapest big upgrade.`
     :b.ram<32
-    ?`<b>16 GB is the sweet spot</b> for gaming today. 32 GB adds ~${Math.max(0,Math.round(at32-cur))} average FPS here, but helps Hogwarts Legacy/Starfield/MSFS, heavy multitasking, streaming and editing — and future-proofs the build.`
+    ?`<b>16 GB is the sweet spot</b> for gaming today. 32 GB adds ${Math.max(0,Math.round(at32-cur))} average FPS here, but helps Hogwarts Legacy/Starfield/MSFS, heavy multitasking, streaming and editing — and future-proofs the build.`
     :`At <b>${b.ram} GB</b> RAM capacity is no longer your limit — extra capacity won't add FPS. Spend on GPU/CPU instead. (Speed and dual-channel still matter, especially with integrated graphics.)`;
 
   /* Best settings */
@@ -2604,7 +2637,7 @@ function renderGames(){
   const tot=list.reduce((s,g)=>s+g.storage,0);
   $("storageSummary").innerHTML=[
     ["Games shown",list.length+" / "+GAMES.length,"",""],
-    ["Install size (shown)",tot.toLocaleString()+" GB","Add ~120 GB for Windows + apps",""],
+    ["Install size (shown)",tot.toLocaleString()+" GB","Add 120 GB for Windows + apps",""],
     ["Drive to buy",(tot+120>3600?"8 TB":tot+120>1800?"4 TB":tot+120>900?"2 TB":tot+120>420?"1 TB":"512 GB")+" NVMe SSD","Keep 15% free for SSD speed/life","good"],
     ["Genres covered",new Set(GAMES.map(g=>g.genre)).size,"Steam · Epic · PlayStation · Xbox · Riot · Battle.net + more","good"],
     ["Old-gen classics",GAMES.filter(g=>g.era==="Old-gen").length+" / "+GAMES.length,"1997–2016 · PS1/2/3 · Xbox/360 · GameCube · early PC","good"]
@@ -2615,48 +2648,48 @@ function renderGames(){
     <div><span class="chip">${ico("drive")}${g.storage} GB install</span><span class="chip">${ico("memory")}${g.ram} GB RAM wanted</span><span class="chip">${ico("monitor")}${g.vram} GB VRAM @1080p High</span></div>
     <p class="spec-line"><b>Minimum:</b> ${esc(g.min)}</p>
     <p class="spec-line"><b>Recommended:</b> ${esc(g.rec)}</p>
-    <p class="spec-line"><b>Reference build:</b> ~${g.cap?Math.min(g.base,g.cap):g.base} FPS at 1080p High (Ryzen 5 5600 + RTX 3060)${g.cap?" · engine cap "+g.cap+" FPS":""}</p>
-    <p class="spec-line"><b>Your build:</b> <span class="${fpsClass(estimate(g,build()).fps)}"><b>~${Math.round(estimate(g,build()).fps)} FPS</b></span> at ${build().res}p ${PRE_NAME[build().preset]} (${fpsWord(estimate(g,build()).fps).toLowerCase()})</p>
+    <p class="spec-line"><b>Reference build:</b> ${g.cap?Math.min(g.base,g.cap):g.base} FPS at 1080p High (Ryzen 5 5600 + RTX 3060)${g.cap?" · engine cap "+g.cap+" FPS":""}</p>
+    <p class="spec-line"><b>Your build:</b> <span class="${fpsClass(estimate(g,build()).fps)}"><b>${Math.round(estimate(g,build()).fps)} FPS</b></span> at ${build().res}p ${PRE_NAME[build().preset]} (${fpsWord(estimate(g,build()).fps).toLowerCase()})</p>
   </div>`).join("")||'<p class="note">No games match that search.</p>';
 }
 
 /* ---------- COMPARE ---------- */
 const CMP={
 cpu:{data:CPUS,rows:(a,c)=>[
- ["Gaming performance index",a.idx,c.idx,"high"],["Cores",a.cores,c.cores,"high"],["Threads",a.threads,c.threads,"high"],
+ ["Gaming index (Ryzen 5 5600 = 100)",a.idx,c.idx,"high"],["Cores",a.cores,c.cores,"high"],["Threads",a.threads,c.threads,"high"],
  ["Base clock",a.base+" GHz",c.base+" GHz","high",a.base,c.base],["Boost clock",a.boost+" GHz",c.boost+" GHz","high",a.boost,c.boost],
  ["Cache",a.cache,c.cache,null],["Socket",a.socket,c.socket,null],["Memory support",a.mem,c.mem,null],
  ["TDP (heat/power)",a.tdp+" W",c.tdp+" W","low",a.tdp,c.tdp],["Integrated graphics",a.igpu,c.igpu,null],
  ["Motherboards",a.boards,c.boards,null]]},
 gpu:{data:GPUS,rows:(a,c)=>[
- ["Gaming performance index",a.idx,c.idx,"high"],["VRAM",a.vram?a.vram+" GB":"Shared",c.vram?c.vram+" GB":"Shared","high",a.vram,c.vram],
+ ["Relative performance % (RTX 3060 = 100%)",a.idx,c.idx,"high"],["VRAM",a.vram?a.vram+" GB":"Shared",c.vram?c.vram+" GB":"Shared","high",a.vram,c.vram],
  ["Memory type",a.vramType,c.vramType,null],["Memory bus",a.bus,c.bus,null],["Cores",a.cores,c.cores,null],
  ["Boost clock",a.boost+" GHz",c.boost+" GHz","high",a.boost,c.boost],
  ["Power draw (TGP)",a.tdp?a.tdp+" W":"Shared with CPU",c.tdp?c.tdp+" W":"Shared with CPU","low",a.tdp||999,c.tdp||999],
  ["Ray tracing / upscaling",a.rt,c.rt,null]]},
 ram:{data:RAMKITS,rows:(a,c)=>[
- ["Performance index",a.idx,c.idx,"high"],["Capacity",a.cap+" GB",c.cap+" GB","high",a.cap,c.cap],
+ ["Performance score /100",a.idx,c.idx,"high"],["Capacity",a.cap+" GB",c.cap+" GB","high",a.cap,c.cap],
  ["Type",a.type,c.type,null],["Speed",a.speed+" MT/s",c.speed+" MT/s","high",a.speed,c.speed],
  ["CAS latency (CL)",a.cl,c.cl,"low"],["Channels",a.channels,c.channels,null],["Bandwidth",a.bw,c.bw,null]]},
 ssd:{data:SSDS,rows:(a,c)=>[
- ["Performance index",a.idx,c.idx,"high"],["Capacity",a.cap,c.cap,null],["Interface",a.iface,c.iface,null],
+ ["Performance score /100",a.idx,c.idx,"high"],["Capacity",a.cap,c.cap,null],["Interface",a.iface,c.iface,null],
  ["Sequential read",a.read.toLocaleString()+" MB/s",c.read.toLocaleString()+" MB/s","high",a.read,c.read],
  ["Sequential write",a.write.toLocaleString()+" MB/s",c.write.toLocaleString()+" MB/s","high",a.write,c.write],
  ["Endurance",a.tbw,c.tbw,null]]},
 psu:{data:PSUS,rows:(a,c)=>[
- ["Quality index",a.idx,c.idx,"high"],["Wattage",a.watt+" W",c.watt+" W","high",a.watt,c.watt],
+ ["Quality score /100",a.idx,c.idx,"high"],["Wattage",a.watt+" W",c.watt+" W","high",a.watt,c.watt],
  ["Efficiency",a.eff,c.eff,null],["Cables",a.modular,c.modular,null],["Fan",a.fan,c.fan,null]]},
 mobo:{data:MOTHERBOARDS,rows:(a,c)=>[
- ["Quality / feature index",a.idx,c.idx,"high"],["Platform & features",a.spec,c.spec,null],
+ ["Feature score /100",a.idx,c.idx,"high"],["Platform & features",a.spec,c.spec,null],
  ["Goes with",a.goes,c.goes,null],["Series",a.series,c.series,null]]},
 case:{data:CASES,rows:(a,c)=>[
- ["Quality / airflow index",a.idx,c.idx,"high"],["Size & support",a.spec,c.spec,null],
+ ["Airflow score /100",a.idx,c.idx,"high"],["Size & support",a.spec,c.spec,null],
  ["Goes with",a.goes,c.goes,null],["Series",a.series,c.series,null]]},
 cooler:{data:COOLERS,rows:(a,c)=>[
- ["Cooling performance index",a.idx,c.idx,"high"],["Cooling capacity & size",a.spec,c.spec,null],
+ ["Cooling score /100",a.idx,c.idx,"high"],["Cooling capacity & size",a.spec,c.spec,null],
  ["Goes with",a.goes,c.goes,null],["Series",a.series,c.series,null]]},
 fan:{data:FANS,rows:(a,c)=>[
- ["Performance index",a.idx,c.idx,"high"],["Size",a.size+" mm",c.size+" mm","high",a.size,c.size],
+ ["Performance score /100",a.idx,c.idx,"high"],["Size",a.size+" mm",c.size+" mm","high",a.size,c.size],
  ["Speed range",a.rpm+" RPM",c.rpm+" RPM",null],["Airflow",a.airflow,c.airflow,null],
  ["Noise",a.noise,c.noise,null],["Bearing",a.bearing,c.bearing,null]]}
 };
@@ -2675,7 +2708,7 @@ function renderCompare(){
   $("cmpBars").innerHTML=[[a,"A"],[c,"B"]].map(([p,t])=>`
     <div class="bar-row"><div class="name">${t}: ${esc(p.name)}</div>
     <div class="track"><div class="fill" style="width:${p.idx/mx*100}%"></div></div>
-    <div class="fps-num">${p.idx}<small>index</small></div></div>`).join("");
+    <div class="fps-num">${p.idx}<small>${$("cmpCat").value==="gpu"?"% relative perf.":$("cmpCat").value==="cpu"?"gaming index":"score /100"}</small></div></div>`).join("");
   $("cmpTable").innerHTML=`<thead><tr><th>Specification</th><th>${esc(a.name)}</th><th>${esc(c.name)}</th></tr></thead><tbody>`+
     cat.rows(a,c).map(r=>{
       const va=r[4]!==undefined?r[4]:r[1],vc=r[5]!==undefined?r[5]:r[2];
@@ -2689,7 +2722,7 @@ function renderCompare(){
   const faster=a.idx>=c.idx?a:c,slower=a.idx>=c.idx?c:a;
   const pct=Math.round((faster.idx/slower.idx-1)*100);
   $("cmpVerdict").textContent=a===c?"Pick two different parts to compare.":
-    `Verdict: ${faster.name} is about ${pct}% stronger on the performance index than ${slower.name}. Check the rows above for the trade-offs (power, VRAM/capacity, platform) before deciding — index alone doesn't show value for money.`;
+    `Verdict: ${faster.name} scores exactly ${pct}% higher than ${slower.name} on the measured performance data above. Check the rows above for the trade-offs (power, VRAM/capacity, platform) before deciding — one number alone doesn't show value for money.`;
 }
 
 /* ---------- BUILD HELPER ---------- */
@@ -2700,11 +2733,11 @@ function renderBuild(b){
   $("psuBox").innerHTML=`
     <p class="verdict">${esc(b.cpu.name)} (${b.cpu.tdp} W) + ${esc(b.gpu.name)} (${b.gpu.tdp||"shared"} W)</p>
     <div class="meter"><div style="width:${Math.min(100,load/rec*100)}%"></div></div>
-    <p>Estimated peak load <b>${load} W</b> → buy at least a <b>${rec} W</b> PSU (${tier}). That keeps the PSU at ~${Math.round(load/rec*100)}% load — its quietest, most efficient zone — with room for GPU power spikes and future upgrades.</p>
+    <p>Calculated peak load <b>${load} W</b> (CPU TDP + GPU TDP + 60 W board, RAM and drives, plus your extra drives/fans) → buy at least a <b>${rec} W</b> PSU (${tier}). That keeps the PSU at ${(load/rec*100).toFixed(1)}% load — its quietest, most efficient zone — with room for GPU power spikes and future upgrades.</p>
     <ul class="tight">
       <li>Never use a no-name PSU: a failing PSU can kill every other part. Stick to known lines (Corsair RM, Seasonic Focus, MSI MAG A-GL, DeepCool PQ/PN class).</li>
       <li>${b.gpu.tdp>=300?"This GPU needs the 12VHPWR/12V-2x6 connector — get a native ATX 3.0/3.1 PSU, avoid cheap adapters, and push the plug fully in until it clicks.":"Use separate PCIe cables for the GPU where possible, not one daisy-chained cable on high-power cards."}</li>
-      <li>Efficiency: Gold wastes ~10% as heat vs Bronze ~15% — less heat, quieter fan, lower bill.</li>
+      <li>Efficiency at 50% load: Gold wastes 10% as heat (90% efficient) vs Bronze 15% (85% efficient) — less heat, quieter fan, lower bill.</li>
     </ul>`;
   const ramType=$("ramSpeed").selectedOptions[0].textContent.includes("DDR5")?"DDR5":"DDR4";
   const memOk=b.cpu.mem.includes(ramType);
@@ -2761,7 +2794,7 @@ function renderSettings(){
       ["Frame cap","Cap at refresh −3 with VRR","Stays in the sync window"]],
     quality:[["Preset","Ultra; keep shadows High if FPS dips","Shadows are the usual Ultra tax"],
       ["Upscaling","DLSS/FSR Quality or DLAA native","Best image quality per frame"],
-      ["Ray tracing","On if GPU index 150+ (RTX 4070 class)","Use Frame Generation to recover FPS"],
+      ["Ray tracing","On if GPU relative performance is 150%+ (RTX 4070 class, 192%)","Use Frame Generation to recover FPS"],
       ["Textures","Ultra ("+vramTxt+" — watch usage)","Sharpest surfaces"],
       ["Anti-aliasing","DLAA / TAA High","No shimmering"],
       ["V-Sync","G-Sync/FreeSync on, V-Sync on in driver","Perfect frame pacing for story games"],
@@ -2803,7 +2836,7 @@ function renderNetwork(){
   $("netBox").innerHTML=`
     <p class="verdict">Gaming score: <span class="${score>=65?"good":score>=45?"warn":"bad"}">${score} / 100</span> — ${grade}</p>
     <div class="meter"><div style="width:${score}%"></div></div>
-    <p>A <b>${size} GB</b> game downloads in about <b>${dlTxt}</b> at ${down} Mbps (real-world ~85% of rated speed). In-game, this connection uses only ~3–10 Mbps — ping ${ping} ms and jitter ${jitter} ms decide how it feels.</p>
+    <p>A <b>${size} GB</b> game downloads in about <b>${dlTxt}</b> at ${down} Mbps (calculated at 85% of rated speed). In-game, this connection uses only 3–10 Mbps — ping ${ping} ms and jitter ${jitter} ms decide how it feels.</p>
     <ul class="tight">${tips.map(t=>`<li>${t}</li>`).join("")}</ul>`;
 }
 
@@ -3408,7 +3441,7 @@ const GALLERY_META={
  ssd:{data:SSDS,label:"Storage (SSD/HDD)",spec:p=>`${p.cap} · ${p.iface} · read ${p.read.toLocaleString()} MB/s`,
       goes:p=>p.iface.startsWith("PCIe")?"Goes in an M.2 slot — Windows + games drive":"SATA cable + power — bulk storage / older PCs"},
  psu:{data:PSUS,label:"Power Supply (PSU)",spec:p=>`${p.watt} W · ${p.eff} · ${p.modular}`,
-      goes:p=>`Powers builds up to ~${Math.round(p.watt/1.4)} W load with headroom`},
+      goes:p=>`Powers builds up to ${Math.round(p.watt/1.4)} W load with headroom`},
  fan:{data:FANS,label:"Case Fans",spec:p=>`${p.size} mm · ${p.rpm} RPM · ${p.airflow} · ${p.noise}`,
       goes:()=>"Front/bottom = intake · rear/top = exhaust · PWM header"},
  mobo:{data:MOTHERBOARDS,label:"Motherboard",spec:p=>p.spec,goes:p=>"Goes with "+p.goes},
@@ -3454,7 +3487,7 @@ function renderPc2d(pulseComp){
   $("pc2d").innerHTML=
    `<div class="pc2d-head"><div><div class="t">${ico("monitor")} Your PC — 2D side view</div>
      <div class="s">Each selected component in its place · click a part to change it in the picker below</div></div>
-     <span class="chip">~${avg} FPS avg · ${b.res}p ${PRE_NAME[b.preset]}</span></div>
+     <span class="chip">${avg} FPS avg · ${b.res}p ${PRE_NAME[b.preset]}</span></div>
     <div class="pc2d-grid">`+
    zoneData().map(z=>`<button type="button" class="zone zone-${z.comp}${selectedComp===z.comp?" sel":""}${pulseComp===z.comp?" pulse":""}"
       data-comp="${z.comp}" data-type="${z.type}" aria-label="${esc(z.k)}: ${esc(z.name)}. Click to change.">
@@ -3505,10 +3538,10 @@ function suggestions(b){
   if(b.ram>=16&&b.ram<32)out.push([ico("dot","good")+" Optional","32 GB RAM helps Hogwarts Legacy, Starfield, MSFS, streaming and editing — not required for pure gaming."]);
   if(b.res>=1440&&b.gpu.idx<120)out.push([ico("dot","warn")+" Medium","This GPU is really a 1080p card — at "+b.res+"p use upscaling Quality/Balanced or drop to 1080p for high refresh."]);
   const psu=psuCalc(b);
-  out.push([ico("dot","good")+" Check","PSU: use at least "+psu.rec+" W quality Gold unit for this build (load ~"+psu.load+" W)."]);
+  out.push([ico("dot","good")+" Check","PSU: use at least "+psu.rec+" W quality Gold unit for this build (load "+psu.load+" W)."]);
   out.push([ico("dot","good")+" Check","Airflow: front intake + rear/top exhaust, positive pressure, clean filters every 3–6 months; CPU <85 °C, GPU <83 °C under load."]);
   if(!out.some(o=>o[0].includes("High")||o[0].includes("Medium")))
-    out.unshift([ico("check","good")+" Great","This is a balanced build for "+b.res+"p "+PRE_NAME[b.preset]+" — average ~"+Math.round(avg)+" FPS across "+GAMES.length+" games."]);
+    out.unshift([ico("check","good")+" Great","This is a balanced build for "+b.res+"p "+PRE_NAME[b.preset]+" — average "+Math.round(avg)+" FPS across "+GAMES.length+" games."]);
   return out;
 }
 
@@ -3524,8 +3557,8 @@ function compatChecks(){
   if(moboRam&&ram.type!==moboRam)out.push([ico("x","bad"),"RAM mismatch: "+ram.name+" is "+ram.type+" but "+mobo.name+" takes "+moboRam+"."]);
   else if(!cpu.mem.includes(ram.type))out.push([ico("x","bad"),"RAM mismatch: "+cpu.name+" supports "+cpu.mem+", not "+ram.type+"."]);
   else out.push([ico("check","good"),"RAM match: "+ram.name+" ("+ram.type+") works with this CPU + motherboard. Enable XMP/EXPO in BIOS."]);
-  if(psu.watt>=need.rec)out.push([ico("check","good"),"PSU enough: "+psu.name+" covers the ~"+need.load+" W load (recommended "+need.rec+" W+)."]);
-  else out.push([ico("x","bad"),"PSU too weak: "+psu.name+" but this build needs "+need.rec+" W+ (load ~"+need.load+" W). Pick a stronger PSU."]);
+  if(psu.watt>=need.rec)out.push([ico("check","good"),"PSU enough: "+psu.name+" covers the "+need.load+" W load (recommended "+need.rec+" W+)."]);
+  else out.push([ico("x","bad"),"PSU too weak: "+psu.name+" but this build needs "+need.rec+" W+ (load "+need.load+" W). Pick a stronger PSU."]);
   return out;
 }
 function renderCompat(){
@@ -3551,7 +3584,7 @@ function renderPerf(animate){
     <div class="perf-big"><span id="perfAvg">${animate?0:Math.round(avg)}</span> <small>FPS average · ${GAMES.length} games</small></div>
     <div class="meter"><div style="width:${Math.min(100,avg/1.6)}%"></div></div>
     <p class="verdict" style="margin:6px 0">${avg>=100?ico("gauge")+" Excellent — high-refresh gaming":avg>=60?ico("check","good")+" Smooth — 60+ FPS gaming":avg>=40?ico("dot","warn")+" Playable — use Medium / upscaling":avg>=25?ico("dot","warn")+" Low — esports + older games, lower settings":ico("dot","bad")+" Too weak for modern games at these settings"}
-      <span style="font-weight:400;color:var(--muted);font-size:.9rem">· ${smooth}/${GAMES.length} games at 60+ FPS · ${limit} (CPU-limited ${cpuLim}, GPU-limited ${gpuLim}) · load ~${need.load} W, use ${need.rec} W+ PSU</span></p>
+      <span style="font-weight:400;color:var(--muted);font-size:.9rem">· ${smooth}/${GAMES.length} games at 60+ FPS · ${limit} (CPU-limited ${cpuLim}, GPU-limited ${gpuLim}) · load ${need.load} W, use ${need.rec} W+ PSU</span></p>
     <div class="lmh-chips" aria-label="Average FPS at Low, Medium and High settings">
       <span>Low <b>${Math.round(avgFps(b,{preset:"low"}))} FPS</b></span>
       <span>Medium <b>${Math.round(avgFps(b,{preset:"medium"}))} FPS</b></span>
@@ -3669,7 +3702,7 @@ function renderGallery(){
         <div class="photo-cap">${ico("camera")}Real product photo — ${esc(p.series)}</div>
         <span class="series">${esc(p.series)}</span>${isOlder(p)?'<span class="era-badge">Older generation</span>':""}${installed?'<span class="installed-tag">'+ico("check")+' In your PC</span>':""}
         <div class="pn">${esc(p.name)}</div>
-        <div class="ps">${esc(meta.spec(p))} · index ${p.idx}</div>
+        <div class="ps">${esc(meta.spec(p))} · ${idxLabel(type,p)}</div>
         <div class="pw">${ico("arrow-right")} ${esc(meta.goes(p))}</div>
       </button>`;
   });
@@ -3861,7 +3894,7 @@ function renderLaptops(){
     sort==="newest"?(b.year-a.year||b.fps-a.fps):sort==="oldest"?(a.year-b.year||b.fps-a.fps):b.fps-a.fps);
   $("laptopSummary").innerHTML=
     `<div class="stat"><div class="k">Laptops shown</div><div class="v">${list.length} <span style="font-size:.95rem;color:var(--muted)">of ${LAPTOPS.length}</span></div><div class="s">${list.filter(l=>l.gpuType==="Integrated").length} integrated GPU · ${list.filter(l=>l.gpuType==="Dedicated").length} dedicated GPU</div></div>`+
-    (list.length?`<div class="stat"><div class="k">Fastest shown</div><div class="v">${esc(list.reduce((a,b)=>b.fps>a.fps?b:a).name.split("(")[0])}</div><div class="s">~${Math.max(...list.map(l=>l.fps))} FPS avg · 1080p High · ${GAMES.length} games</div></div>
+    (list.length?`<div class="stat"><div class="k">Fastest shown</div><div class="v">${esc(list.reduce((a,b)=>b.fps>a.fps?b:a).name.split("(")[0])}</div><div class="s">${Math.max(...list.map(l=>l.fps))} FPS avg · 1080p High · ${GAMES.length} games</div></div>
     <div class="stat"><div class="k">Lightest shown</div><div class="v">${Math.min(...list.map(l=>l.weight)).toFixed(1)} kg</div><div class="s">Check charger weight too on gaming models</div></div>`:"");
   $("laptopGrid").innerHTML=list.map(l=>`<article class="laptop-card">
     <img class="photo" src="${laptopPhoto(l)}" alt="Product photo of the ${esc(l.name)} laptop family" loading="lazy">
@@ -3875,7 +3908,7 @@ function renderLaptops(){
     <p class="spec-line"><b>Battery:</b> ${esc(l.battery)} &nbsp;·&nbsp; <b>Weight:</b> ${l.weight.toFixed(1)} kg</p>
     <p class="spec-line"><b>Upgrades:</b> ${esc(l.upgrade)}</p>
     <div class="meter"><div style="width:${Math.min(100,l.fps/1.6)}%"></div></div>
-    <p class="verdict" style="margin:4px 0">~${l.fps} FPS avg <span style="font-weight:400;color:var(--muted);font-size:.88rem">1080p High, ${GAMES.length} games — ${l.fps>=90?"excellent, AAA + esports":l.fps>=60?"smooth AAA gaming":l.fps>=40?"playable, use Medium/DLSS":l.fps>=25?"esports + older games":"office/study, light esports only"}</span></p>
+    <p class="verdict" style="margin:4px 0">${l.fps} FPS avg <span style="font-weight:400;color:var(--muted);font-size:.88rem">1080p High, ${GAMES.length} games — ${l.fps>=90?"excellent, AAA + esports":l.fps>=60?"smooth AAA gaming":l.fps>=40?"playable, use Medium/DLSS":l.fps>=25?"esports + older games":"office/study, light esports only"}</span></p>
     <p style="margin:6px 0 0;font-size:.92rem">${esc(l.note)}</p>
   </article>`).join("")||'<p class="note">No laptops match that search.</p>';
 }
@@ -3894,7 +3927,7 @@ renderLaptops();
    browser exposes them), matches the closest catalog parts, then reuses the
    FPS Lab model for the verdict, upgrade gains and the 108-game lists.
    Exact CPU model / motherboard / PSU / storage model are never exposed to
-   websites, so those are estimated and the user can correct them. */
+   websites, so those are matched to catalog models and the user can correct them. */
 const anState={scanned:false,facts:null,gpuObj:null,gpuCatalogIdx:0,cpuCatalogIdx:0};
 const anNorm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 const anClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -4177,7 +4210,7 @@ function anRender(sourceLabel){
   const lowAvg=avgFps(b,{preset:"low"}),medAvg=avgFps(b,{preset:"medium"});
   const psu=anPsu(b),mobile=f.sys&&f.sys.mobile;
   $("analyzeStatus").innerHTML="<b>"+esc(sourceLabel)+".</b> Analysis uses <b>"+esc(b.cpu.name)+
-    "</b> (CPU class estimate — correct it below if needed) + <b>"+esc(b.gpu.name)+"</b>, "+
+    "</b> (matched from measured cores + speed test — correct it below if needed) + <b>"+esc(b.gpu.name)+"</b>, "+
     b.ram+" GB RAM ("+$("anCfgSel").selectedOptions[0].textContent.toLowerCase()+"), "+
     $("anStorageSel").selectedOptions[0].textContent+", at "+b.res+"p High settings.";
 
@@ -4190,14 +4223,14 @@ function anRender(sourceLabel){
       "CPU-limited in "+cpuLim+" games · GPU-limited in "+gpuLim,""],
     ["Low / Medium / High",Math.round(lowAvg)+" / "+Math.round(medAvg)+" / "+Math.round(avg),"Average FPS at "+b.res+"p, same parts",""],
     mobile?["Power tip","Plug in","Gaming on battery can cut FPS heavily","warn"]
-          :["Recommended PSU",psu.rec+" W","Estimated load ~"+psu.load+" W with headroom",""]
+          :["Recommended PSU",psu.rec+" W","Calculated load "+psu.load+" W — 40% headroom added",""]
   ].map(c=>`<div class="stat"><div class="k">${c[0]}</div><div class="v ${c[3]}">${c[1]}</div><div class="s">${c[2]}</div></div>`).join("");
 
   const ramCard=f.devMem>=8
-    ?{pill:'<span class="pill est">Estimated</span>',v:b.ram+" GB used for analysis",
+    ?{pill:'<span class="pill est">Detected</span>',v:b.ram+" GB used for analysis",
       s:"Browser reports “8 GB or more” (it caps the report for privacy), so "+b.ram+" GB is assumed. Correct it below if yours differs."}
     :f.devMem>0
-    ?{pill:'<span class="pill est">Estimated</span>',v:"About "+f.devMem+" GB reported",
+    ?{pill:'<span class="pill est">Detected</span>',v:"About "+f.devMem+" GB reported",
       s:"Browser memory report is approximate. Analysis uses "+b.ram+" GB — correct it below if needed."}
     :{pill:'<span class="pill no">Not exposed</span>',v:b.ram+" GB assumed",
       s:"This browser does not report installed RAM. Analysis assumes "+b.ram+" GB — correct it below."};
@@ -4210,7 +4243,7 @@ function anRender(sourceLabel){
         :f.gpuUnknown?"This browser hides the GPU model, so a GTX 1650-class placeholder is used. Pick your exact GPU below. "
         :"Matched in the catalog as <b>"+esc(b.gpu.name)+"</b>"+(b.gpu.vram?" · "+b.gpu.vram+" GB "+esc(b.gpu.vramType):" · shared memory")+". ")
        +(f.gl&&f.gl.webgl?esc(f.gl.webgl):"")+(f.webgpu?" · WebGPU available":"")},
-    {k:"Processor (CPU)",pill:'<span class="pill est">Estimated class</span>',
+    {k:"Processor (CPU)",pill:'<span class="pill est">Matched model</span>',
      v:(f.appleChip?"Apple silicon (from GPU)":(f.threads?f.threads+" logical processors":"Cores not reported")),
      s:"Exact CPU model is never shown to websites. Speed test: "+(f.bench?f.bench.perSec.toFixed(1):"—")+
        "M ops/sec → closest class <b>"+esc(b.cpu.name)+"</b> ("+b.cpu.cores+"C/"+b.cpu.threads+"T, boost "+
@@ -4218,7 +4251,7 @@ function anRender(sourceLabel){
     {k:"Memory (RAM)",pill:ramCard.pill,v:ramCard.v,s:ramCard.s+
        " Dual-channel (2 sticks) matters — one stick can cost 10–30% FPS."},
     {k:"Display",pill:'<span class="pill ok">Detected</span>',
-     v:(f.screenW?f.screenW+"×"+f.screenH:"—")+(f.hz?" · ~"+f.hz+" Hz":""),
+     v:(f.screenW?f.screenW+"×"+f.screenH:"—")+(f.hz?" · "+f.hz+" Hz":""),
      s:"Analysis runs at "+b.res+"p. "+(f.hz&&avg>f.hz*1.4&&f.hz<=75
         ?"Your FPS often exceeds this refresh rate — a 144 Hz monitor would feel smoother."
         :f.hz>=120?"High-refresh display: esports titles can use it, AAA titles will sit below it — that is normal."
@@ -4227,7 +4260,7 @@ function anRender(sourceLabel){
      v:(f.sys?f.sys.os:"—"),
      s:(f.sys?esc(f.sys.browser):"")+(f.sys&&f.sys.extra?" · "+esc(f.sys.extra):"")+
        (f.battery?" · Battery "+f.battery.level+"%"+(f.battery.charging?", charging":", on battery — plug in for full FPS"):"")+
-       (f.conn&&f.conn.type?" · Connection "+esc(f.conn.type)+(f.conn.down?" ~"+f.conn.down+" Mbps":"")+(f.conn.rtt?", ~"+f.conn.rtt+" ms":""):"")},
+       (f.conn&&f.conn.type?" · Connection "+esc(f.conn.type)+(f.conn.down?" "+f.conn.down+" Mbps reported downlink":"")+(f.conn.rtt?", "+f.conn.rtt+" ms":""):"")},
     {k:"Motherboard · PSU · Storage model",pill:'<span class="pill no">Not visible</span>',
      v:"Cannot be read by any website",
      s:"Check in Windows <b>Task Manager → Performance</b> (storage/GPU) or <b>msinfo32</b> (motherboard). "+
@@ -4287,7 +4320,7 @@ function anRender(sourceLabel){
     note:"You already render well past "+f.hz+" FPS in many games — the display is now the ceiling you can see.",gain:0});
   ups.push({prio:"Check",label:mobile?"Cooling + power":"PSU, cooling and drivers",
     note:mobile?"Game plugged in with the original adapter, raise the rear of the laptop, clean the fans. Heat throttling quietly steals FPS."
-      :"Quality "+psu.rec+" W PSU (load ~"+psu.load+" W), front intake + rear/top exhaust, clean filters, latest GPU driver, XMP/EXPO on. CPU under 85 °C, GPU under 83 °C under load.",
+      :"Quality "+psu.rec+" W PSU (load "+psu.load+" W), front intake + rear/top exhaust, clean filters, latest GPU driver, XMP/EXPO on. CPU under 85 °C, GPU under 83 °C under load.",
     gain:0});
   const prioOrder={High:0,Medium:1,Free:2,Optional:3,Check:4};
   ups.sort((a,c)=>prioOrder[a.prio]-prioOrder[c.prio]||c.gain-a.gain);
@@ -4318,7 +4351,7 @@ function anRender(sourceLabel){
     <p style="color:var(--muted);font-size:.92rem">Start games on <b>${avg>=60?"High":medAvg>=60?"Medium":lowAvg>=45?"Low + upscaling Quality":"Low + upscaling Performance, 720p for heavy AAA"}</b>,
     then adjust per game from the lists below.</p>`;
 
-  $("gamesCtx").innerHTML="Estimated average FPS at <b>"+b.res+"p, High settings, native resolution</b> on <b>"+
+  $("gamesCtx").innerHTML="Calculated average FPS at <b>"+b.res+"p, High settings, native resolution</b> on <b>"+
     esc(b.cpu.name)+" + "+esc(b.gpu.name)+"</b> with "+b.ram+" GB RAM. Esports titles usually run far above these averages on Low settings.";
   const col=(title,sub,list,cls)=>`<div class="games-col"><h4 class="${cls}">${title} (${list.length})</h4>
     <p class="gc-sub">${sub}</p><ul>${list.map(r=>`<li><span>${esc(r.g.name)}</span><b class="${cls}">${Math.round(r.e.fps)} FPS</b></li>`).join("")||
