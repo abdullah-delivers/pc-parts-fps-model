@@ -913,7 +913,7 @@ textarea.spec-paste::placeholder{color:var(--field-ph)}
       <div>
         <h1>Frame<span class="bw">Forge</span></h1>
         <div class="hero-tag">PC Builder &amp; Game FPS Lab</div>
-        <p>Design your next PC with confidence. Assemble a complete build component by component in the interactive 2D builder — starting with your choice of <b>AMD build or Intel build</b> so processors and motherboards always match — then estimate FPS across 108 widely-played games (Steam, Epic, PlayStation, Xbox and more) at Low, Medium and High settings, diagnose CPU/GPU bottlenecks, size your power supply and airflow, compare parts side by side, and explore full laptop configurations. The catalog spans Intel 2nd–14th Gen, Core Ultra and Xeon, every Ryzen series, legacy-to-current graphics cards and DDR2–DDR5 memory, with real product photography throughout.</p>
+        <p>Design your next PC with confidence. Assemble a complete build component by component in the interactive 2D builder — starting with your choice of <b>AMD build or Intel build</b> so processors and motherboards always match — then estimate FPS across 180 games — 108 modern widely-played titles (Steam, Epic, PlayStation, Xbox and more) plus 72 old-gen classics from the PS1/PS2/PS3, Xbox/Xbox 360 and early-PC era — at Low, Medium and High settings, diagnose CPU/GPU bottlenecks, size your power supply and airflow, compare parts side by side, and explore full laptop configurations. The catalog spans Intel 2nd–14th Gen, Core Ultra and Xeon, every Ryzen series, legacy-to-current graphics cards and DDR2–DDR5 memory, with real product photography throughout.</p>
         <div class="hero-cta">
           <button type="button" class="btn" id="heroAnalyzeBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v3l2 2"/></svg> Analyze My System</button>
           <span class="hero-cta-note">One click scans this device — your components, what to improve, and which games you can run.</span>
@@ -1017,7 +1017,7 @@ textarea.spec-paste::placeholder{color:var(--field-ph)}
 <!-- ============ ANALYZE MY SYSTEM ============ -->
 <section class="panel" id="panel-analyze">
   <h2>Analyze My System — what is inside this device?</h2>
-  <p class="lede">Press the button and FrameForge scans <b>this device</b>: graphics card model, processor cores and speed class, memory, display, operating system and connection — then tells you <b>which components you have, what to improve first, and which of the 108 games you can run</b> and at what FPS. The scan runs entirely in your browser; nothing is uploaded or saved.</p>
+  <p class="lede">Press the button and FrameForge scans <b>this device</b>: graphics card model, processor cores and speed class, memory, display, operating system and connection — then tells you <b>which components you have, what to improve first, and which of the 180 games you can run</b> and at what FPS. The scan runs entirely in your browser; nothing is uploaded or saved.</p>
 
   <div class="card">
     <div class="analyze-hero">
@@ -1031,7 +1031,7 @@ textarea.spec-paste::placeholder{color:var(--field-ph)}
       <li data-step="gpu"><span class="dot"></span>Graphics card (GPU)</li>
       <li data-step="cpu"><span class="dot"></span>Processor cores + speed test</li>
       <li data-step="mem"><span class="dot"></span>Memory, display &amp; system</li>
-      <li data-step="games"><span class="dot"></span>Matching parts &amp; testing 108 games</li>
+      <li data-step="games"><span class="dot"></span>Matching parts &amp; testing 180 games</li>
     </ul>
     <p class="note" id="analyzeStatus" aria-live="polite" style="margin:14px 0 0">Not scanned yet — press <b>Analyze My System</b>. Tip: for the truest result, run it on the PC or laptop you actually game on, plugged in, with the display cable in the graphics card.</p>
   </div>
@@ -1213,14 +1213,15 @@ textarea.spec-paste::placeholder{color:var(--field-ph)}
 <!-- ============ GAMES ============ -->
 <section class="panel" id="panel-games">
   <h2>Games &amp; their original requirements</h2>
-  <p class="lede"><b>108 widely-played games</b> from <b>Steam, Epic, PlayStation, Xbox, Riot, Battle.net, EA app and Ubisoft</b> — every genre, checked 23 Dec 2026 against Steam's most-played chart and PlayStation/Xbox top-played lists. Every title here is still actively played by <b>more than 40,000 people</b> (24-hour peak concurrent players on Steam, or monthly players across platforms for console/Riot/Battle.net titles). Adult-only / nudity-focused games are excluded. Only PC-playable games are listed so the FPS estimate is real. Official-style minimum/recommended specs, install size, RAM and VRAM wanted at 1080p High — search, or filter by genre and platform.</p>
+  <p class="lede"><b>180 games in two eras.</b> <b>108 modern widely-played games</b> from <b>Steam, Epic, PlayStation, Xbox, Riot, Battle.net, EA app and Ubisoft</b> — every genre, checked 23 Dec 2026 against Steam's most-played chart and PlayStation/Xbox top-played lists, each still actively played by <b>more than 40,000 people</b> (24-hour peak concurrent players on Steam, or monthly players across platforms for console/Riot/Battle.net titles). <b>Plus 72 old-gen classics (1997–2016)</b> from the <b>PlayStation 1/2/3, Xbox/Xbox 360, GameCube/Wii and early-PC era</b> — GTA: San Andreas, Counter-Strike 1.6, Half-Life 2, Fallout: New Vegas, Need for Speed: Most Wanted, Warcraft III and more — every one still PC-playable today (Steam, GOG, EA app, Battle.net or its original PC release) so the FPS estimate is real, with its original console generation shown on the card. Adult-only / nudity-focused games are excluded. Official-style minimum/recommended specs (original requirements for classics), install size, RAM and VRAM wanted at 1080p High — search, or filter by <b>era</b>, genre and platform.</p>
   <div class="toolbar">
-    <label class="f">Search game<input id="gameSearch" type="search" placeholder="e.g. Cyberpunk, Valorant…"></label>
+    <label class="f">Search game<input id="gameSearch" type="search" placeholder="e.g. San Andreas, Cyberpunk, Valorant…"></label>
     <label class="f">Genre<select id="genreSel"><option value="">All genres</option></select></label>
     <label class="f">Platform / store<select id="platSel"><option value="">All platforms</option></select></label>
+    <label class="f">Era<select id="eraSel"><option value="">All eras — modern + old-gen</option><option value="Modern">Modern — 40k+ players today</option><option value="Old-gen">Old-gen classics (1997–2016)</option></select></label>
     <label class="f">Sort by
       <select id="gameSort">
-        <option value="pop">Most played (40k+ players)</option><option value="name">Name A–Z</option><option value="storage">Storage size (biggest)</option>
+        <option value="pop">Most played (modern 40k+ first)</option><option value="oldest">Old-gen classics — oldest first</option><option value="name">Name A–Z</option><option value="storage">Storage size (biggest)</option>
         <option value="demand">GPU demand (heaviest)</option><option value="ram">RAM needed</option>
       </select></label>
   </div>
@@ -1355,7 +1356,7 @@ textarea.spec-paste::placeholder{color:var(--field-ph)}
 <!-- ============ LAPTOPS ============ -->
 <section class="panel" id="panel-laptops">
   <h2>Laptops — every class, older to latest</h2>
-  <p class="lede">The full laptop catalog — <b>144 models from 2010 netbooks to 2025 RTX 5090 flagships</b>: integrated-graphics office/study machines (Intel HD/UHD/Iris Xe/Arc, Radeon Vega/780M/8060S, Apple M1–M4, Snapdragon, Chromebooks), entry dedicated GPUs (MX330/MX450, GTX 9/10/16-series), RTX 20/30/40/50 gaming laptops, thin-and-light power, creator and workstation models. Each card shows a representative factory configuration (exact SKU varies by region), upgrade room, and estimated average FPS across the 108 modelled games at 1080p High. Always check a laptop GPU's TGP wattage — the same GPU name at 45 W is far slower than at 140 W.</p>
+  <p class="lede">The full laptop catalog — <b>144 models from 2010 netbooks to 2025 RTX 5090 flagships</b>: integrated-graphics office/study machines (Intel HD/UHD/Iris Xe/Arc, Radeon Vega/780M/8060S, Apple M1–M4, Snapdragon, Chromebooks), entry dedicated GPUs (MX330/MX450, GTX 9/10/16-series), RTX 20/30/40/50 gaming laptops, thin-and-light power, creator and workstation models. Each card shows a representative factory configuration (exact SKU varies by region), upgrade room, and estimated average FPS across the 180 modelled games (108 modern + 72 old-gen classics) at 1080p High. Always check a laptop GPU's TGP wattage — the same GPU name at 45 W is far slower than at 140 W.</p>
   <div class="toolbar">
     <label class="f">Search laptop<input id="laptopSearch" type="search" placeholder="e.g. Legion, MacBook, Iris Xe, RTX 4070…"></label>
     <label class="f">Brand<select id="laptopBrand"><option value="">All brands</option></select></label>
@@ -1503,7 +1504,7 @@ textarea.spec-paste::placeholder{color:var(--field-ph)}
       <h3>Catalog coverage</h3>
       <ul class="footer-list">
         <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><span><b>AMD or Intel</b> — 49 AMD and 71 Intel processors, matched with their motherboards</span></li>
-        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><span><b>108 games</b> estimated at Low, Medium and High settings</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><span><b>180 games</b> — 108 modern + 72 old-gen classics — estimated at Low, Medium and High settings</span></li>
         <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><span>Legacy-to-current GPUs, <b>DDR2–DDR5</b> memory and real product photography throughout</span></li>
       </ul>
     </div>
@@ -1525,7 +1526,7 @@ textarea.spec-paste::placeholder{color:var(--field-ph)}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* Professional SVG icon set — used instead of emoji icons throughout */
-const ICONS={"lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 0 1 8 0v4\"/><circle cx=\"12\" cy=\"15.5\" r=\"1.2\"/>", "moon": "<path d=\"M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/>", "fan": "<circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M12 10c0-4 2-6 5-6 0 4-2 6-5 6zM14 12c4 0 6 2 6 5-4 0-6-2-6-5zM12 14c0 4-2 6-5 6 0-4 2-6 5-6zM10 12c-4 0-6-2-6-5 4 0 6 2 6 5z\"/>", "chart": "<path d=\"M4 20h16\"/><path d=\"M7 20v-6M12 20V6M17 20v-9\"/>", "board": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><rect x=\"7\" y=\"7\" width=\"6\" height=\"6\"/><path d=\"M16 7v6M16 16h2M7 17h6\"/>", "bulb": "<path d=\"M9 18h6M10 21h4\"/><path d=\"M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1.1 2.1h4.8c.1-.9.5-1.6 1.1-2.1A6 6 0 0 0 12 3z\"/>", "wrench": "<path d=\"M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.1-.7-.7-2.1z\"/>", "camera": "<path d=\"M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z\"/><circle cx=\"12\" cy=\"14\" r=\"3.5\"/>", "zap": "<path d=\"M13 2 4 14h6l-1 8 9-12h-6z\"/>", "sliders": "<path d=\"M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1\"/><circle cx=\"16\" cy=\"7\" r=\"2\"/><circle cx=\"10\" cy=\"12\" r=\"2\"/><circle cx=\"18\" cy=\"17\" r=\"2\"/>", "scale": "<path d=\"M12 3v18M5 7l7-4 7 4M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0zM17 13l2-6 2 6a3.5 3.5 0 0 1-4 0zM8 21h8\"/>", "memory": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"9\" rx=\"2\"/><path d=\"M7 16v3M12 16v3M17 16v3M7 10.5h2M12 10.5h2M17 10.5h.01\"/>", "check": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8.5 12.5 2.5 2.5 4.5-5\"/>", "x": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m9 9 6 6M15 9l-6 6\"/>", "warn": "<path d=\"M12 4 2.5 20h19z\"/><path d=\"M12 10v4M12 17.5h.01\"/>", "thermo": "<path d=\"M14 5a2 2 0 1 0-4 0v9.3a4.5 4.5 0 1 0 4 0z\"/><circle cx=\"12\" cy=\"18\" r=\"1.6\"/>", "laptop": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"11\" rx=\"2\"/><path d=\"M2 19h20l-1.5-4h-17z\"/>", "cart": "<circle cx=\"9\" cy=\"20\" r=\"1.6\"/><circle cx=\"17\" cy=\"20\" r=\"1.6\"/><path d=\"M2 3h3l2.6 12.5a1 1 0 0 0 1 .5h8.9a1 1 0 0 0 1-.8L20.5 7H6\"/>", "briefcase": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18\"/>", "wifi": "<path d=\"M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10.5 10.5 0 0 1 13 0M8.6 16a6 6 0 0 1 6.8 0\"/><circle cx=\"12\" cy=\"19.5\" r=\"1.3\"/>", "clipboard": "<rect x=\"6\" y=\"4\" width=\"12\" height=\"17\" rx=\"2\"/><path d=\"M9 4a3 3 0 0 1 6 0M9 11h6M9 15h4\"/>", "monitor": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M9 20h6M12 16v4\"/>", "wind": "<path d=\"M3 8h9a3 3 0 1 0-3-3M2 12h14a3 3 0 1 1-3 3M3 16h6a2.5 2.5 0 1 1-2.5 2.5\"/>", "gauge": "<path d=\"M4 15a8 8 0 1 1 16 0\"/><path d=\"M12 15l4-5\"/><circle cx=\"12\" cy=\"15\" r=\"1.4\"/><path d=\"M3 19h18\"/>", "dot": "<circle cx=\"12\" cy=\"12\" r=\"6\" fill=\"currentColor\" stroke=\"none\"/>", "arrow-down": "<path d=\"M12 4v14M6 12l6 6 6-6\"/>", "arrow-right": "<path d=\"M4 12h15M13 6l6 6-6 6\"/>", "drive": "<rect x=\"3\" y=\"8\" width=\"18\" height=\"9\" rx=\"2\"/><path d=\"M7 12.5h6M17 12.5h.01\"/>", "play": "<path d=\"M7 4.5v15l13-7.5z\"/>", "gamepad": "<path d=\"M6 8h12a4 4 0 0 1 4 4v3a3 3 0 0 1-5.4 1.8L15 15H9l-1.6 1.8A3 3 0 0 1 2 15v-3a4 4 0 0 1 4-4z\"/><path d=\"M7.5 11v3M6 12.5h3\"/><circle cx=\"16\" cy=\"11.5\" r=\".8\"/><circle cx=\"18\" cy=\"14\" r=\".8\"/>", "volume": "<path d=\"M4 10v4h3l5 4V6l-5 4z\"/><path d=\"M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10\"/>", "volume-x": "<path d=\"M4 10v4h3l5 4V6l-5 4z\"/><path d=\"m16 10 5 5M21 10l-5 5\"/>"};
+const ICONS={"lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 0 1 8 0v4\"/><circle cx=\"12\" cy=\"15.5\" r=\"1.2\"/>", "moon": "<path d=\"M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/>", "fan": "<circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M12 10c0-4 2-6 5-6 0 4-2 6-5 6zM14 12c4 0 6 2 6 5-4 0-6-2-6-5zM12 14c0 4-2 6-5 6 0-4 2-6 5-6zM10 12c-4 0-6-2-6-5 4 0 6 2 6 5z\"/>", "chart": "<path d=\"M4 20h16\"/><path d=\"M7 20v-6M12 20V6M17 20v-9\"/>", "board": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><rect x=\"7\" y=\"7\" width=\"6\" height=\"6\"/><path d=\"M16 7v6M16 16h2M7 17h6\"/>", "bulb": "<path d=\"M9 18h6M10 21h4\"/><path d=\"M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1.1 2.1h4.8c.1-.9.5-1.6 1.1-2.1A6 6 0 0 0 12 3z\"/>", "wrench": "<path d=\"M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.1-.7-.7-2.1z\"/>", "camera": "<path d=\"M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z\"/><circle cx=\"12\" cy=\"14\" r=\"3.5\"/>", "zap": "<path d=\"M13 2 4 14h6l-1 8 9-12h-6z\"/>", "sliders": "<path d=\"M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1\"/><circle cx=\"16\" cy=\"7\" r=\"2\"/><circle cx=\"10\" cy=\"12\" r=\"2\"/><circle cx=\"18\" cy=\"17\" r=\"2\"/>", "scale": "<path d=\"M12 3v18M5 7l7-4 7 4M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0zM17 13l2-6 2 6a3.5 3.5 0 0 1-4 0zM8 21h8\"/>", "memory": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"9\" rx=\"2\"/><path d=\"M7 16v3M12 16v3M17 16v3M7 10.5h2M12 10.5h2M17 10.5h.01\"/>", "check": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8.5 12.5 2.5 2.5 4.5-5\"/>", "x": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m9 9 6 6M15 9l-6 6\"/>", "warn": "<path d=\"M12 4 2.5 20h19z\"/><path d=\"M12 10v4M12 17.5h.01\"/>", "thermo": "<path d=\"M14 5a2 2 0 1 0-4 0v9.3a4.5 4.5 0 1 0 4 0z\"/><circle cx=\"12\" cy=\"18\" r=\"1.6\"/>", "laptop": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"11\" rx=\"2\"/><path d=\"M2 19h20l-1.5-4h-17z\"/>", "cart": "<circle cx=\"9\" cy=\"20\" r=\"1.6\"/><circle cx=\"17\" cy=\"20\" r=\"1.6\"/><path d=\"M2 3h3l2.6 12.5a1 1 0 0 0 1 .5h8.9a1 1 0 0 0 1-.8L20.5 7H6\"/>", "briefcase": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18\"/>", "wifi": "<path d=\"M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10.5 10.5 0 0 1 13 0M8.6 16a6 6 0 0 1 6.8 0\"/><circle cx=\"12\" cy=\"19.5\" r=\"1.3\"/>", "clipboard": "<rect x=\"6\" y=\"4\" width=\"12\" height=\"17\" rx=\"2\"/><path d=\"M9 4a3 3 0 0 1 6 0M9 11h6M9 15h4\"/>", "monitor": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M9 20h6M12 16v4\"/>", "wind": "<path d=\"M3 8h9a3 3 0 1 0-3-3M2 12h14a3 3 0 1 1-3 3M3 16h6a2.5 2.5 0 1 1-2.5 2.5\"/>", "gauge": "<path d=\"M4 15a8 8 0 1 1 16 0\"/><path d=\"M12 15l4-5\"/><circle cx=\"12\" cy=\"15\" r=\"1.4\"/><path d=\"M3 19h18\"/>", "dot": "<circle cx=\"12\" cy=\"12\" r=\"6\" fill=\"currentColor\" stroke=\"none\"/>", "arrow-down": "<path d=\"M12 4v14M6 12l6 6 6-6\"/>", "arrow-right": "<path d=\"M4 12h15M13 6l6 6-6 6\"/>", "drive": "<rect x=\"3\" y=\"8\" width=\"18\" height=\"9\" rx=\"2\"/><path d=\"M7 12.5h6M17 12.5h.01\"/>", "play": "<path d=\"M7 4.5v15l13-7.5z\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 3\"/>", "gamepad": "<path d=\"M6 8h12a4 4 0 0 1 4 4v3a3 3 0 0 1-5.4 1.8L15 15H9l-1.6 1.8A3 3 0 0 1 2 15v-3a4 4 0 0 1 4-4z\"/><path d=\"M7.5 11v3M6 12.5h3\"/><circle cx=\"16\" cy=\"11.5\" r=\".8\"/><circle cx=\"18\" cy=\"14\" r=\".8\"/>", "volume": "<path d=\"M4 10v4h3l5 4V6l-5 4z\"/><path d=\"M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10\"/>", "volume-x": "<path d=\"M4 10v4h3l5 4V6l-5 4z\"/><path d=\"m16 10 5 5M21 10l-5 5\"/>"};
 function ico(n,cls){return '<svg class="ico'+(cls?" "+cls:"")+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||"")+"</svg>";}
 
 
@@ -2158,6 +2159,97 @@ gm("Ghost of Tsushima","Action Adventure",70,130,16,8,75,"Steam · Epic · PlayS
 gm("Spider-Man 2 (PC)","Action Adventure",55,110,16,10,140,"Steam · Epic · PlayStation","40k+ monthly, cross-platform",50,"i3-8100 / Ryzen 3 3100 · GTX 1650 · 16 GB RAM · SSD","i5-11400 / Ryzen 5 5600 · RTX 3060 · 16 GB RAM · SSD")
 );
 
+
+/* Old-gen classics (1997-2016): PS1/PS2/PS3, Xbox/Xbox 360, GameCube/Wii and
+   early-PC era. All PC-playable today; original console gen shown in plat.
+   players = honest legacy label (no invented counts); pop = legacy rank only,
+   kept below the modern 40k+ titles so "Most played" stays modern-first.
+   cap = hard engine FPS cap where the classic has one (60 in fighters/Souls). */
+function og(name,year,genre,base,cpuCap,ram,vram,storage,plat,players,pop,min,rec,esports,cap){
+  const g=gm(name,genre,base,cpuCap,ram,vram,storage,plat,players,pop,min,rec,esports);
+  g.year=year;g.era="Old-gen";if(cap)g.cap=cap;return g;}
+GAMES.push(
+/* Shooters */
+og("Counter-Strike 1.6",2000,"Esports FPS",500,520,4,1,2,"Steam · PC classic","Old-gen classic · community servers still active",35,"Pentium III 500 MHz · 16 MB VRAM · 96 MB RAM","Pentium 4 · GeForce FX · 512 MB RAM",1),
+og("Half-Life 2",2004,"FPS",420,460,4,1,7,"Steam · Xbox · PlayStation 3","All-time classic · still played",30,"Pentium 4 1.7 GHz · GeForce 4 · 512 MB RAM","Pentium 4 3 GHz · Radeon X800 · 1 GB RAM"),
+og("Portal 2",2011,"Puzzle",320,380,4,1,12,"Steam · PlayStation 3 · Xbox 360","All-time classic · co-op still played",28,"Pentium 4 3 GHz · GeForce 7600 · 2 GB RAM","Core 2 Duo · GTX 460 · 4 GB RAM"),
+og("Call of Duty 4: Modern Warfare",2007,"FPS",340,400,4,1,8,"Steam · PlayStation 3 · Xbox 360","Old-gen classic · servers still active",32,"Pentium 4 2.4 GHz · GeForce 6600 · 512 MB RAM","Core 2 Duo · GeForce 7800 · 1 GB RAM",1),
+og("Call of Duty: Modern Warfare 2 (2009)",2009,"FPS",320,380,4,1,12,"Steam · PlayStation 3 · Xbox 360","Old-gen classic · still played",34,"Pentium 4 3.2 GHz · GeForce 6600 GT · 1 GB RAM","Core 2 Duo · GeForce 8800 GT · 2 GB RAM",1),
+og("Call of Duty: Black Ops II",2012,"FPS",260,340,8,2,16,"Steam · PlayStation 3 · Xbox 360 · Wii U","Old-gen classic · zombies still played",33,"Core 2 Duo E8200 · GeForce 8800 GT · 2 GB RAM","i5-2500K · GTX 560 · 4 GB RAM",1),
+og("Battlefield 3",2011,"FPS",200,280,8,2,20,"EA app · PlayStation 3 · Xbox 360","Old-gen classic · still played",30,"Core 2 Duo 2.4 GHz · GeForce 8800 GT · 2 GB RAM","i5-2500K · GTX 560 Ti · 4 GB RAM"),
+og("Battlefield 4",2013,"FPS",170,260,8,3,30,"Steam · EA app · PlayStation 3 · PlayStation 4 · Xbox 360 · Xbox One","Old-gen classic · servers still active",32,"Core 2 Duo · GeForce 8800 GT · 4 GB RAM","i5-3570K · GTX 660 · 8 GB RAM"),
+og("Halo: The Master Chief Collection (Halo 1–4)",2014,"FPS",240,320,8,4,120,"Steam · Xbox One · Xbox Series","Old-gen Halo classics · still played online",36,"i5-4440 · GTX 560 Ti · 8 GB RAM","i5-8400 · GTX 1060 · 16 GB RAM",1),
+og("BioShock",2007,"FPS",300,360,4,1,8,"Steam · GOG · PlayStation 3 · Xbox 360","All-time classic",26,"Pentium 4 2.4 GHz · GeForce 6600 · 1 GB RAM","Core 2 Duo · GeForce 7900 GT · 2 GB RAM"),
+og("BioShock Infinite",2013,"FPS",190,280,8,2,20,"Steam · GOG · PlayStation 3 · Xbox 360","Old-gen classic",27,"Core 2 Duo · Radeon HD 3870 · 2 GB RAM","i5-750 · GTX 560 · 4 GB RAM"),
+og("Crysis",2007,"FPS",150,220,8,2,12,"Steam · GOG · PlayStation 3 · Xbox 360","The original PC-melter · still demanding single-thread",25,"Pentium 4 2.8 GHz · GeForce 6800 GT · 1 GB RAM","Core 2 Duo · GeForce 8800 GTS · 2 GB RAM"),
+og("Far Cry 3",2012,"FPS",170,250,8,2,15,"Steam · Ubisoft · PlayStation 3 · Xbox 360","Old-gen classic",29,"Core 2 Duo · GeForce 8800 GT · 4 GB RAM","i5-750 · GTX 480 · 8 GB RAM"),
+og("Metro 2033",2010,"FPS",160,240,8,2,10,"Steam · GOG · Xbox 360","Old-gen classic",24,"Core 2 Duo · GeForce 8800 GT · 2 GB RAM","i7-920 · GTX 470 · 4 GB RAM"),
+og("S.T.A.L.K.E.R.: Shadow of Chernobyl",2007,"FPS RPG",260,320,4,1,6,"Steam · GOG · PC classic","Old-gen classic · huge mod scene",23,"Pentium 4 2 GHz · GeForce 5700 · 512 MB RAM","Core 2 Duo · GeForce 7900 · 1 GB RAM"),
+og("PAYDAY 2",2013,"Co-op Shooter",220,300,8,2,60,"Steam · PlayStation 3 · PlayStation 4 · Xbox 360 · Xbox One","Old-gen classic · co-op still active",31,"Core 2 Duo · GeForce 8800 GT · 3 GB RAM","i5-2500K · GTX 460 · 8 GB RAM"),
+/* RPG */
+og("Fallout 3",2008,"RPG",240,300,4,1,9,"Steam · GOG · PlayStation 3 · Xbox 360","Old-gen classic",28,"Pentium 4 2.4 GHz · GeForce 6800 · 1 GB RAM","Core 2 Duo · GeForce 8800 GS · 2 GB RAM"),
+og("Fallout: New Vegas",2010,"RPG",230,290,4,1,10,"Steam · GOG · PlayStation 3 · Xbox 360","All-time classic · mod scene still active",34,"Core 2 Duo · GeForce 6600 · 2 GB RAM","Core 2 Quad · GTX 260 · 4 GB RAM"),
+og("Fallout 4",2015,"RPG",110,170,16,6,30,"Steam · PlayStation 4 · Xbox One","Previous-gen classic · mod scene still active",38,"i5-2300 · GTX 550 Ti · 8 GB RAM","i7-4790 · GTX 780 · 8 GB RAM"),
+og("Mass Effect 2",2010,"RPG",280,340,4,1,15,"Steam · EA app · PlayStation 3 · Xbox 360","All-time classic",27,"Pentium 4 1.8 GHz · GeForce 6800 · 1 GB RAM","Core 2 Duo · GeForce 8800 GT · 2 GB RAM"),
+og("Dragon Age: Origins",2009,"RPG",260,320,4,1,20,"Steam · GOG · EA app · PlayStation 3 · Xbox 360","Old-gen classic",25,"Core 2 Duo · GeForce 6600 GT · 1 GB RAM","Core 2 Quad · GeForce 8800 GTS · 4 GB RAM"),
+og("The Witcher 2: Assassins of Kings",2011,"RPG",170,250,8,2,25,"Steam · GOG · Xbox 360","Old-gen classic",26,"Core 2 Duo · GeForce 8800 GT · 1 GB RAM","i5-2500K · GTX 560 · 4 GB RAM"),
+og("Dark Souls: Remastered (2011 original)",2011,"Action RPG",180,120,8,2,8,"Steam · PlayStation 3 · Xbox 360 (original)","All-time classic · online still active",35,"i5-2300 · GTX 460 · 6 GB RAM","i5-4570 · GTX 660 · 8 GB RAM",0,60),
+og("Dark Souls III",2016,"Action RPG",120,160,8,3,25,"Steam · PlayStation 4 · Xbox One","Previous-gen classic · online still active",36,"i3-2100 · GTX 750 Ti · 4 GB RAM","i7-3770 · GTX 970 · 8 GB RAM",0,60),
+og("Diablo II: Resurrected (2000 original)",2000,"Action RPG",220,300,8,3,30,"Battle.net · PlayStation 4 · Xbox One · Nintendo","All-time classic · ladder still active",30,"i3-3250 · GTX 660 · 8 GB RAM","i5-4670 · GTX 1060 · 16 GB RAM"),
+og("Borderlands 2",2012,"Looter Shooter",200,280,8,2,13,"Steam · PlayStation 3 · PlayStation 4 · Xbox 360 · Xbox One","Old-gen classic · co-op still played",33,"Core 2 Duo · GeForce 8500 GT · 2 GB RAM","i5-2400 · GTX 560 · 4 GB RAM"),
+og("Deus Ex: Human Revolution",2011,"FPS RPG",220,300,8,2,18,"Steam · GOG · PlayStation 3 · Xbox 360 · Wii U","Old-gen classic",24,"Core 2 Duo · GeForce 8800 GT · 2 GB RAM","i5-750 · GTX 460 · 4 GB RAM"),
+og("Star Wars: Knights of the Old Republic",2003,"RPG",340,400,4,1,5,"Steam · GOG · Xbox (original)","All-time classic",22,"Pentium III 1 GHz · GeForce 4 Ti · 256 MB RAM","Pentium 4 · GeForce FX · 512 MB RAM"),
+og("Final Fantasy VII (1997)",1997,"JRPG",400,460,4,1,4,"Steam · PlayStation (original) · Nintendo","All-time classic",29,"Pentium II 200 MHz · 4 MB VRAM · 32 MB RAM","Pentium III · GeForce · 128 MB RAM"),
+og("Torchlight II",2012,"Action RPG",300,380,4,1,2,"Steam · GOG · PlayStation 4 · Xbox One · Nintendo","Old-gen classic · co-op still played",21,"1.4 GHz CPU · GeForce 6600 · 1 GB RAM","Core 2 Duo · GTX 460 · 2 GB RAM"),
+/* Open world / action */
+og("GTA III",2001,"Open World",360,420,4,1,2,"PC · PlayStation 2 · Xbox","Old-gen classic",28,"Pentium III 450 MHz · 16 MB VRAM · 96 MB RAM","Pentium III 700 MHz · GeForce 2 · 128 MB RAM"),
+og("GTA: Vice City",2002,"Open World",360,420,4,1,3,"PC · PlayStation 2 · Xbox","All-time classic",32,"Pentium III 800 MHz · GeForce 3 · 128 MB RAM","Pentium 4 · GeForce 4 · 256 MB RAM"),
+og("GTA: San Andreas",2004,"Open World",340,400,4,1,5,"PC · PlayStation 2 · Xbox","All-time classic · SA-MP/MTA servers still active",40,"Pentium III 1 GHz · GeForce 3 · 256 MB RAM","Pentium 4 · GeForce 6 · 384 MB RAM"),
+og("GTA IV",2008,"Open World",140,200,8,2,22,"Steam · PlayStation 3 · Xbox 360","Old-gen classic · famously CPU-heavy port",34,"Core 2 Duo · GeForce 7900 · 1.5 GB RAM","Core 2 Quad · GeForce 8600 GT · 2.5 GB RAM"),
+og("Mafia II",2010,"Open World",240,320,8,2,10,"Steam · GOG · PlayStation 3 · Xbox 360","Old-gen classic",26,"Pentium 4 3 GHz · GeForce 8600 GT · 1.5 GB RAM","Core 2 Quad · GTX 260 · 4 GB RAM"),
+og("Assassin's Creed II",2009,"Action Adventure",260,330,4,1,8,"Steam · Ubisoft · PlayStation 3 · Xbox 360","Old-gen classic",29,"Core 2 Duo · GeForce 7800 GTX · 1.5 GB RAM","Core 2 Quad · GTX 260 · 3 GB RAM"),
+og("Assassin's Creed IV: Black Flag",2013,"Action Adventure",150,220,8,2,30,"Steam · Ubisoft · PlayStation 3 · PlayStation 4 · Xbox 360 · Xbox One · Wii U","Old-gen classic",31,"Core 2 Quad · GeForce 8800 GT · 2 GB RAM","i5-2400 · GTX 470 · 4 GB RAM"),
+og("Batman: Arkham City",2011,"Action Adventure",220,300,8,2,17,"Steam · GOG · PlayStation 3 · Xbox 360 · Wii U","All-time classic",28,"Core 2 Duo · GeForce 8800 GT · 2 GB RAM","i5-750 · GTX 460 · 4 GB RAM"),
+og("Batman: Arkham Knight",2015,"Action Adventure",85,140,16,6,45,"Steam · PlayStation 4 · Xbox One","Previous-gen classic",27,"i5-750 · GTX 660 · 6 GB RAM","i7-3770 · GTX 760 · 8 GB RAM (12 GB on Windows 10)",0,90),
+og("Tomb Raider (2013)",2013,"Action Adventure",190,270,8,2,12,"Steam · GOG · PlayStation 3 · PlayStation 4 · Xbox 360 · Xbox One","Old-gen classic",28,"Core 2 Duo · GeForce 8800 GT · 1 GB RAM","i5-750 · GTX 480 · 4 GB RAM"),
+og("Just Cause 2",2010,"Open World",260,340,8,1,10,"Steam · GOG · PlayStation 3 · Xbox 360","Old-gen classic · multiplayer mod still played",24,"Core 2 Duo · GeForce 8800 GT · 2 GB RAM","i5-750 · GTX 260 · 3 GB RAM"),
+og("Sleeping Dogs",2012,"Open World",200,280,8,2,15,"Steam · GOG · PlayStation 3 · PlayStation 4 · Xbox 360 · Xbox One","Old-gen classic",25,"Core 2 Quad · GeForce 8800 GT · 2 GB RAM","i5-2500K · GTX 560 · 4 GB RAM"),
+og("Metal Gear Solid V: The Phantom Pain",2015,"Action Adventure",130,200,8,4,28,"Steam · PlayStation 3 · PlayStation 4 · Xbox 360 · Xbox One","Previous-gen classic",30,"i5-4460 · GTX 650 · 4 GB RAM","i7-4790 · GTX 760 · 8 GB RAM",0,60),
+og("Saints Row: The Third",2011,"Open World",210,290,8,2,10,"Steam · GOG · PlayStation 3 · PlayStation 4 · Xbox 360 · Xbox One","Old-gen classic · co-op still played",26,"Core 2 Duo · GeForce 8800 GT · 3 GB RAM","i5-750 · GTX 460 · 4 GB RAM"),
+/* Horror */
+og("Resident Evil 4 (2005)",2005,"Horror",260,340,4,1,15,"Steam · GameCube · PlayStation 2 (original)","All-time classic",33,"Core 2 Duo · GeForce 8800 GTS · 2 GB RAM (HD edition)","i5-750 · GTX 560 · 4 GB RAM",0,60),
+og("Resident Evil 5",2009,"Horror Co-op",240,320,8,1,8,"Steam · GOG · PlayStation 3 · Xbox 360","Old-gen classic · co-op still played",27,"Pentium 4 · GeForce 6800 GT · 1 GB RAM","Core 2 Quad · GeForce 9800 GTX · 2 GB RAM"),
+og("Dead Space (2008)",2008,"Horror",280,350,4,1,7,"Steam · EA app · GOG · PlayStation 3 · Xbox 360","All-time classic",28,"Pentium 4 2.8 GHz · GeForce 6800 GT · 1 GB RAM","Core 2 Duo · GeForce 8800 GT · 2 GB RAM",0,60),
+og("Dead Space 2",2011,"Horror",260,340,4,1,10,"Steam · EA app · GOG · PlayStation 3 · Xbox 360","Old-gen classic",26,"Pentium 4 2.8 GHz · GeForce 6800 GT · 1 GB RAM","Core 2 Duo · GeForce 8800 GT · 2 GB RAM"),
+og("Amnesia: The Dark Descent",2010,"Horror",300,380,4,1,3,"Steam · GOG · PlayStation 4 · Xbox One","Old-gen classic",23,"2 GHz CPU · Radeon HD 2600 · 2 GB RAM","i5 · GTX 460 · 4 GB RAM"),
+og("Alien: Isolation",2014,"Horror",160,240,8,2,35,"Steam · GOG · Epic · PlayStation 3 · PlayStation 4 · Xbox 360 · Xbox One · Nintendo","Old-gen classic",27,"Core 2 Duo · GeForce 8800 GT · 4 GB RAM","i5-4670 · GTX 660 · 8 GB RAM"),
+/* Racing / sports */
+og("Need for Speed: Most Wanted (2005)",2005,"Racing",340,400,4,1,3,"PC · PlayStation 2 · Xbox · GameCube","All-time classic",34,"Pentium 4 1.4 GHz · GeForce 2 MX · 256 MB RAM","Pentium 4 3 GHz · GeForce 6800 · 512 MB RAM",0,60),
+og("Need for Speed: Underground 2",2004,"Racing",360,420,4,1,2,"PC · PlayStation 2 · Xbox · GameCube","Old-gen classic",30,"Pentium III 933 MHz · GeForce 2 MX · 256 MB RAM","Pentium 4 · GeForce FX · 512 MB RAM",0,60),
+og("Need for Speed: Hot Pursuit (2010)",2010,"Racing",240,320,4,1,8,"Steam · EA app · PlayStation 3 · Xbox 360 · Wii","Old-gen classic",27,"Core 2 Duo · GeForce 7600 GT · 1.5 GB RAM","Core 2 Quad · GTX 260 · 3 GB RAM",0,60),
+og("Burnout Paradise Remastered (2008 original)",2008,"Racing",220,300,8,3,8,"Steam · EA app · PlayStation 3 · PlayStation 4 · Xbox 360 · Xbox One","Old-gen classic · online still played",25,"i3-2125 · GTX 750 Ti · 4 GB RAM (Remastered)","i5-3570 · GTX 1050 Ti · 8 GB RAM",0,60),
+og("DiRT Rally",2015,"Racing Sim",150,230,8,3,45,"Steam · GOG · PlayStation 4 · Xbox One","Previous-gen classic · clubs still active",24,"i3-4130 · GTX 650 Ti · 4 GB RAM","i5-4690 · GTX 970 · 8 GB RAM"),
+og("FIFA 14",2013,"Sports",280,360,4,1,8,"EA app · PlayStation 3 · PlayStation 4 · Xbox 360 · Xbox One","Old-gen classic",26,"Core 2 Duo · GeForce 6600 GT · 1 GB RAM","Core 2 Quad · GTX 460 · 4 GB RAM"),
+/* Strategy / sim */
+og("Warcraft III: Reign of Chaos",2002,"RTS",380,440,4,1,2,"Battle.net · PC classic","All-time classic · custom games still played",29,"Pentium II 400 MHz · 8 MB VRAM · 128 MB RAM","Pentium III · GeForce 2 · 256 MB RAM"),
+og("StarCraft II",2010,"RTS",200,320,8,2,30,"Battle.net","Old-gen classic · ladder still active",35,"Pentium 4 2.6 GHz · GeForce 6600 GT · 1 GB RAM","Core 2 Duo · GeForce 8800 GTX · 2 GB RAM",1),
+og("Command & Conquer: Red Alert 2",2000,"RTS",420,480,4,1,2,"EA app · PC classic","All-time classic · online still played",27,"Pentium II 266 MHz · 2 MB VRAM · 64 MB RAM","Pentium III · 128 MB RAM",0,60),
+og("Age of Empires III",2005,"RTS",300,380,4,1,12,"Steam · PC classic","Old-gen classic",25,"Pentium 4 1.4 GHz · GeForce 3 · 256 MB RAM","Pentium 4 2.8 GHz · GeForce 6800 · 512 MB RAM"),
+og("Company of Heroes",2006,"RTS",260,340,4,1,9,"Steam · GOG · PC classic","Old-gen classic",23,"Pentium 4 2 GHz · GeForce 6800 GT · 512 MB RAM","Core 2 Duo · GeForce 7900 GT · 1 GB RAM"),
+og("Civilization V",2010,"Strategy",180,280,8,2,8,"Steam · PC classic","Old-gen classic · still played",30,"Core 2 Duo · GeForce 7800 GTX · 2 GB RAM","i5-750 · GTX 460 · 4 GB RAM"),
+og("XCOM: Enemy Unknown",2012,"Strategy",220,300,8,1,20,"Steam · GOG · PlayStation 3 · Xbox 360","Old-gen classic",24,"Core 2 Duo · GeForce 8600 GT · 2 GB RAM","i5-750 · GTX 470 · 4 GB RAM"),
+og("Medieval II: Total War",2006,"Strategy",280,360,4,1,12,"Steam · PC classic","Old-gen classic · mod scene still active",26,"Pentium 4 1.5 GHz · GeForce 4 Ti · 512 MB RAM","Pentium 4 2.4 GHz · GeForce 7300 · 1 GB RAM"),
+og("The Sims 3",2009,"Life Sim",200,280,8,1,15,"Steam · EA app · PlayStation 3 · Xbox 360 · Wii","Old-gen classic",28,"Pentium 4 2 GHz · GeForce FX 5900 · 1.5 GB RAM","Core 2 Duo · GTX 260 · 4 GB RAM"),
+og("Cities: Skylines",2015,"City Builder",90,150,16,4,4,"Steam · Epic · GOG · PlayStation 4 · Xbox One · Nintendo","Previous-gen classic · mod scene still active",32,"Core 2 Duo · GeForce 8800 GT · 4 GB RAM","i5-3470 · GTX 660 · 6 GB RAM (16 GB+ with mods/assets)"),
+/* Fighting / indie */
+og("Ultra Street Fighter IV",2009,"Fighting",260,340,4,1,12,"Steam · PlayStation 3 · Xbox 360","Old-gen classic · online still played",24,"Core 2 Duo · GeForce 6600 GT · 1 GB RAM","i5-750 · GTX 460 · 4 GB RAM",0,60),
+og("Tekken 7",2015,"Fighting",140,200,8,3,60,"Steam · PlayStation 4 · Xbox One","Previous-gen classic · online still active",28,"i3-4160 · GTX 660 · 6 GB RAM","i5-4690 · GTX 1060 · 8 GB RAM",0,60),
+og("Mortal Kombat X",2015,"Fighting",130,190,8,3,35,"Steam · PlayStation 4 · Xbox One","Previous-gen classic",22,"i5-750 · GTX 460 · 3 GB RAM","i7-3770 · GTX 660 · 8 GB RAM",0,60),
+og("Undertale",2015,"RPG",400,460,4,1,1,"Steam · GOG · PlayStation 4 · Xbox One · Nintendo","Indie classic",30,"2 GHz CPU · 512 MB RAM","Modern quad-core · Integrated GPU · 4 GB RAM"),
+og("Hotline Miami",2012,"Action",380,440,4,1,1,"Steam · GOG · PlayStation 3 · PlayStation 4 · Xbox One · Nintendo","Indie classic",21,"Core 2 Duo · GeForce 8600 GT · 512 MB RAM","i5 · GTX 460 · 2 GB RAM",0,60),
+og("Five Nights at Freddy's",2014,"Horror",360,420,4,1,1,"Steam · PlayStation 4 · Xbox One · Nintendo","Indie classic",26,"2 GHz CPU · 1 GB RAM","Modern quad-core · Integrated GPU · 4 GB RAM",0,60)
+);
+
 const LAPTOPS=[
 {name:"Dell Latitude E6430",era:"Older",use:"Office / study",cpu:"Core i5-3320M (2C/4T)",gpu:"Intel HD 4000 (integrated)",ram:8,storage:"256 GB SATA SSD (upgrade)",display:"14″ 1366×768 TN",battery:"65 Wh (replaceable)",weight:2.0,cpuIdx:34,gpuIdx:10,vram:0,upgrade:"RAM 2 slots (16 GB max) · 2.5″ SATA · DVD bay caddy",note:"Used-market workhorse. With SSD + 8/16 GB RAM it is a fine study/office machine; gaming is esports-low only."},
 {name:"Lenovo ThinkPad T430",era:"Older",use:"Office / study",cpu:"Core i5-3320M (2C/4T)",gpu:"Intel HD 4000 (integrated)",ram:8,storage:"256 GB SATA SSD (upgrade)",display:"14″ 1600×900 TN",battery:"70 Wh (replaceable)",weight:2.2,cpuIdx:34,gpuIdx:10,vram:0,upgrade:"RAM 2 slots · mSATA + 2.5″ · classic keyboard",note:"Legendary keyboard and durability; a favourite cheap Linux/office laptop."},
@@ -2380,6 +2472,7 @@ function estimate(game,b,over){
   }else if(o.cfg==="single")gpuFps*=0.95; /* single-channel stutter tax, discrete GPU */
   if(o.storage==="hdd")gpuFps*=0.97;
   let fps=Math.min(gpuFps,cpuCap)*0.97;
+  if(game.cap)fps=Math.min(fps,game.cap); /* old-gen engine cap (fighters, Souls, MGS V...) */
   if(game.name==="Elden Ring")fps=Math.min(fps,60);
   fps=Math.min(fps,520);
   return{fps,gpuFps,cpuCap,vNeed,vF,rf,limit:cpuCap<gpuFps*0.92?"CPU":(gpuFps<cpuCap*0.92?"GPU":"Balanced")};
@@ -2500,27 +2593,29 @@ function renderFps(){
 
 /* ---------- GAMES ---------- */
 function renderGames(){
-  const q=$("gameSearch").value.toLowerCase(),genre=$("genreSel").value,plat=$("platSel").value,sort=$("gameSort").value;
-  let list=GAMES.filter(g=>(!genre||g.genre===genre)&&(!plat||(g.plat||"").includes(plat))&&(g.name+" "+g.genre+" "+(g.plat||"")).toLowerCase().includes(q));
+  const q=$("gameSearch").value.toLowerCase(),genre=$("genreSel").value,plat=$("platSel").value,era=$("eraSel").value,sort=$("gameSort").value;
+  let list=GAMES.filter(g=>(!genre||g.genre===genre)&&(!plat||(g.plat||"").includes(plat))&&(!era||(g.era||"Modern")===era)&&(g.name+" "+g.genre+" "+(g.plat||"")+" "+(g.year||"")+" "+(g.era||"Modern")).toLowerCase().includes(q));
   if(sort==="storage")list.sort((a,c)=>c.storage-a.storage);
   else if(sort==="demand")list.sort((a,c)=>a.base-c.base);
   else if(sort==="ram")list.sort((a,c)=>c.ram-a.ram);
   else if(sort==="pop")list.sort((a,c)=>(c.pop||0)-(a.pop||0));
+  else if(sort==="oldest")list.sort((a,c)=>(a.year||9999)-(c.year||9999)||(c.pop||0)-(a.pop||0));
   else list.sort((a,c)=>a.name.localeCompare(c.name));
   const tot=list.reduce((s,g)=>s+g.storage,0);
   $("storageSummary").innerHTML=[
     ["Games shown",list.length+" / "+GAMES.length,"",""],
     ["Install size (shown)",tot.toLocaleString()+" GB","Add ~120 GB for Windows + apps",""],
     ["Drive to buy",(tot+120>3600?"8 TB":tot+120>1800?"4 TB":tot+120>900?"2 TB":tot+120>420?"1 TB":"512 GB")+" NVMe SSD","Keep 15% free for SSD speed/life","good"],
-    ["Genres covered",new Set(GAMES.map(g=>g.genre)).size,"Steam · Epic · PlayStation · Xbox · Riot · Battle.net + more","good"]
+    ["Genres covered",new Set(GAMES.map(g=>g.genre)).size,"Steam · Epic · PlayStation · Xbox · Riot · Battle.net + more","good"],
+    ["Old-gen classics",GAMES.filter(g=>g.era==="Old-gen").length+" / "+GAMES.length,"1997–2016 · PS1/2/3 · Xbox/360 · GameCube · early PC","good"]
   ].map(c=>`<div class="stat"><div class="k">${c[0]}</div><div class="v ${c[3]}">${c[1]}</div><div class="s">${c[2]}</div></div>`).join("");
   $("gameGrid").innerHTML=list.map(g=>`<div class="card game-card">
     <h3>${esc(g.name)}<span class="genre">${esc(g.genre)}</span></h3>
-    <div><span class="chip">${ico("gamepad")}${esc(g.plat||"PC")}</span><span class="chip">${ico("chart")}${esc(g.players||"40k+ players")}</span></div>
+    <div><span class="chip">${ico("clock")}${g.era==="Old-gen"?g.year+" · Old-gen classic":"Modern era"}</span><span class="chip">${ico("gamepad")}${esc(g.plat||"PC")}</span><span class="chip">${ico("chart")}${esc(g.players||"40k+ players")}</span></div>
     <div><span class="chip">${ico("drive")}${g.storage} GB install</span><span class="chip">${ico("memory")}${g.ram} GB RAM wanted</span><span class="chip">${ico("monitor")}${g.vram} GB VRAM @1080p High</span></div>
     <p class="spec-line"><b>Minimum:</b> ${esc(g.min)}</p>
     <p class="spec-line"><b>Recommended:</b> ${esc(g.rec)}</p>
-    <p class="spec-line"><b>Reference build:</b> ~${g.base} FPS at 1080p High (Ryzen 5 5600 + RTX 3060)</p>
+    <p class="spec-line"><b>Reference build:</b> ~${g.cap?Math.min(g.base,g.cap):g.base} FPS at 1080p High (Ryzen 5 5600 + RTX 3060)${g.cap?" · engine cap "+g.cap+" FPS":""}</p>
     <p class="spec-line"><b>Your build:</b> <span class="${fpsClass(estimate(g,build()).fps)}"><b>~${Math.round(estimate(g,build()).fps)} FPS</b></span> at ${build().res}p ${PRE_NAME[build().preset]} (${fpsWord(estimate(g,build()).fps).toLowerCase()})</p>
   </div>`).join("")||'<p class="note">No games match that search.</p>';
 }
@@ -2761,7 +2856,7 @@ $("themeBtn").addEventListener("click",()=>{
  "extraDrives","fanCount","ocSel","caseSel","intakeN","exhaustN","fanSize"].forEach(id=>{
   $(id).addEventListener("input",()=>{renderFps();renderSettings();});
 });
-["gameSearch","genreSel","platSel","gameSort"].forEach(id=>$(id).addEventListener("input",renderGames));
+["gameSearch","genreSel","platSel","eraSel","gameSort"].forEach(id=>$(id).addEventListener("input",renderGames));
 $("cmpCat").addEventListener("change",fillCompareSelects);
 ["cmpA","cmpB"].forEach(id=>$(id).addEventListener("change",renderCompare));
 $("problemSel").addEventListener("change",renderProblem);
