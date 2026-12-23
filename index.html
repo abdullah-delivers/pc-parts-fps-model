@@ -844,6 +844,23 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;bord
   .footer-bottom{margin:26px -20px 0;padding:16px 20px}
 }
 
+/* ===== Clean & concise pass: short text, clear sequence, folded long lists ===== */
+section.panel{padding-top:18px}
+.lede{margin:0 0 14px;max-width:72ch}
+.card{padding:16px}
+#panel-analyze .card{margin-top:14px}
+#panel-analyze .card:first-of-type{margin-top:0}
+.flow-h{margin:20px 0 10px}
+details.fold{margin-top:14px}
+details.fold>summary{cursor:pointer;font-weight:800;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);list-style:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:" ▾";color:var(--muted)}
+details.fold[open]>summary::after{content:" ▴"}
+.my-games-list{max-height:520px;overflow:auto}
+.exact-found{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.exact-found li{padding:7px 10px;font-size:.92rem}
+.permission-box{margin-top:12px}
+.hero p{font-size:1.02rem}
 /* ===== Analyze My System ===== */
 #panel-analyze::before{ /* soft corner glows only — no vertical scan beams/lines */
   background-image:radial-gradient(640px 340px at 50% 0%,rgba(232,147,12,.10),transparent 65%),
@@ -1025,11 +1042,11 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
       <div>
         <h1>Frame<span class="bw">Forge</span></h1>
         <div class="hero-tag">PC Builder &amp; Game FPS Lab</div>
-        <p>Design your next PC with confidence. Assemble a complete build component by component in the interactive 2D builder — starting with your choice of <b>AMD build or Intel build</b> so processors and motherboards always match — then calculate FPS across 180 games from measured benchmark data — one exact number per game, with the data and formula shown — 108 modern widely-played titles (Steam, Epic, PlayStation, Xbox and more) plus 72 old-gen classics from the PS1/PS2/PS3, Xbox/Xbox 360 and early-PC era — at Low, Medium and High settings, diagnose CPU/GPU bottlenecks, size your power supply and airflow, compare parts side by side, and explore full laptop configurations. The catalog spans Intel 2nd–14th Gen, Core Ultra and Xeon, every Ryzen series, legacy-to-current graphics cards and DDR2–DDR5 memory, with real product photography throughout.</p>
+        <p>Build a PC. Check compatibility. See FPS in 180 games.</p>
         <div class="hero-cta">
           <button type="button" class="btn" id="heroAnalyzeBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v3l2 2"/></svg> Analyze My System</button>
           <button type="button" class="btn secondary" id="heroMyGamesBtn">All 180 games on my Lenovo — FPS list</button>
-          <span class="hero-cta-note">Permission first — nothing is scanned until you press Allow. Then: your components, what to improve, and which games you can run.</span>
+          <span class="hero-cta-note">Nothing is scanned until you press Allow.</span>
         </div>
       </div>
       <button class="theme-btn" id="themeBtn" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg> Dark</button>
@@ -1056,7 +1073,7 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
 <!-- ============ 2D PC BUILDER ============ -->
 <section class="panel active" id="panel-builder">
   <h2>2D PC Builder — pick parts below, see them in the PC, check performance</h2>
-  <p class="lede">Simple and clear: <b>1)</b> in the <b>lower picker</b> choose your build — <b>AMD or Intel</b> — then each component — CPU, GPU, motherboard, RAM, storage, PSU, case, cooler, fans — <b>2)</b> every part you pick is <b>displayed in its real place inside the 2D PC</b> below with its <b>real product photo</b>, <b>3)</b> press <b>Check Performance</b> to see how much FPS your selected components give, the bottleneck, wattage and what to improve. Click any part inside the PC to change it.</p>
+  <p class="lede"><b>1)</b> Choose AMD or Intel below. <b>2)</b> Pick each part — it appears in the PC. <b>3)</b> Press <b>Check Performance</b>.</p>
 
   <div class="builder-layout">
     <div>
@@ -1068,7 +1085,7 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
         <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6M12 20V6M17 20v-9"/></svg> Performance of your selected components</h3>
         <div id="perfBox"></div>
         <button type="button" class="btn" id="checkPerfBtn" style="width:100%;margin-top:12px;font-size:1.05rem"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg> Check Performance</button>
-        <p style="margin:8px 0 0;font-size:.85rem;color:var(--muted)">Shows Low / Medium / High average FPS for these exact components. Full per-game Low–Medium–High table is in the FPS Lab tab; change resolution there and check again.</p>
+        <p style="margin:8px 0 0;font-size:.85rem;color:var(--muted)">Low / Medium / High FPS. Full per-game table: FPS Lab tab.</p>
       </div>
       <div class="card" style="margin-top:16px">
         <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="6" height="6"/><path d="M16 7v6M16 16h2M7 17h6"/></svg> Compatibility</h3>
@@ -1080,7 +1097,7 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
       </div>
       <div class="card" style="margin-top:16px">
         <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.1-.7-.7-2.1z"/></svg> Assembly order — build it step by step</h3>
-        <p style="margin:0;color:var(--muted);font-size:.9rem">Build sequence for your selected components — clean, static-free surface, screws sorted by step.</p>
+        
         <ol class="assembly-steps" id="assemblySteps"></ol>
       </div>
     </div>
@@ -1088,11 +1105,11 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
 
   <div class="picker-box">
   <h2 id="pickerTitle"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v14M6 12l6 6 6-6"/></svg> Pick each component</h2>
-  <p class="lede">First choose AMD or Intel, then pick a type and tap a model — it installs into the PC above and performance updates instantly. Cards run smallest → biggest.</p>
+  <p class="lede">Tap a model — it installs into the PC above. Smallest → biggest.</p>
   <div class="card platform-lock" id="platformLockBar">
     <div>
       <h3>Step 1 — Choose your build: <span id="lockTitle">AMD</span></h3>
-      <p id="lockNote">You chose an AMD build, so only AMD processors and AMD motherboards are shown below. Choose Intel instead and the whole page switches to Intel Core + Xeon processors and Intel boards.</p>
+      <p id="lockNote">Only AMD processors and boards are shown.</p>
     </div>
     <div class="lock-btns" role="group" aria-label="Choose your build: AMD or Intel">
       <button type="button" id="lockAmd" class="active" aria-pressed="true">AMD build<small>Ryzen processors + AMD boards</small></button>
@@ -1124,60 +1141,27 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
   </div>
   <div class="gallery" id="gallery"></div>
   <p style="text-align:center;margin-top:18px"><button type="button" class="btn" id="galleryMore">Show more models</button></p>
-  <p class="note" style="margin-top:14px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="14" r="3.5"/></svg> Photos are real product photos, not drawings. Each card shows the real photo of that series/generation (for example a real Core i7-2600K for 2nd Gen, i7-4790K for 4th Gen, i7-7700K, i9-9900K, i9-12900K, Ryzen 7 7800X3D, GTX 1080 Ti, RTX 4070, RX 7800 XT, H61 board, DDR2/DDR3/DDR5 sticks, RM750 PSU, 990 Pro SSD) — the exact brand design can differ by model, but the component is the real thing.</p>
+  <p class="note" style="margin-top:14px">Real product photos, matched by series/generation. Exact brand design may vary.</p>
 </section>
 
 <!-- ============ ANALYZE MY SYSTEM ============ -->
 <section class="panel" id="panel-analyze">
-  <h2>Analyze My System — what is inside this device?</h2>
-  <p class="lede">Press the button and FrameForge scans <b>this device</b>: every graphics card it can reach (integrated <b>and</b> dedicated), processor cores and speed class, memory report, display, operating system and connection — then tells you <b>which components you have, what to improve first, and which of the 180 games you can run</b> and at what FPS. For the <b>exact CPU model, RAM size/speed/sticks, motherboard and storage model</b> — which browsers block every website from reading directly — the same one click also downloads a small checker for your system. Open it, come back, and your exact specs fill in <b>automatically</b> (your browser may ask permission to read the copied specs — press Allow). No commands to copy or type. A client specs report is created in this tab, and any exact model missing from the catalog is queued for update; nothing is uploaded unless you download or copy that report yourself.</p>
-
-  <div class="card my-games-card" id="myGamesCard">
-    <h3>Your Lenovo — all 180 games and the FPS your system gets</h3>
-    <p style="color:var(--muted);margin-top:0">Every game in the catalog — <b>108 modern + 72 old-gen classics</b> — with calculated average FPS for your exact detected specs below. These are benchmark-model calculations for your parts, not a measurement taken on your laptop; games in the same measured performance tier can show the same number. No scan needed for this list. Change resolution, search a game, or filter by how well it runs.</p>
-    <div class="my-spec-line" aria-label="Your exact specs">
-      <span>CPU: Intel Core i5-13420H (8C/12T)</span>
-      <span>GPU: Intel UHD Graphics 48EU (integrated, shared RAM)</span>
-      <span>RAM: 24 GB DDR4-3200 (16 + 8 GB, dual channel)</span>
-      <span>Motherboard: LENOVO LNVNB161216</span>
-    </div>
-    <div class="summary" id="mySummary"></div>
-    <div class="grid controls" style="margin-top:14px">
-      <label class="f">Resolution
-        <select id="myRes"><option value="1080" selected>1920×1080 (1080p)</option><option value="720">1280×720 (720p)</option></select></label>
-      <label class="f">Show
-        <select id="myFilter"><option value="all">All 180 games</option><option value="smooth">Smooth — 60+ FPS on High</option><option value="playable">Playable — 30–59 FPS on High</option><option value="struggle">Struggles — under 30 FPS on High</option><option value="modern">Modern games only</option><option value="oldgen">Old-gen classics only</option></select></label>
-      <label class="f">Sort by
-        <select id="mySort"><option value="fps-desc">FPS: highest → lowest (High)</option><option value="fps-asc">FPS: lowest → highest (High)</option><option value="name">Name: A → Z</option></select></label>
-      <label class="f">Search game<input id="mySearch" type="search" placeholder="e.g. GTA, Valorant, Witcher…"></label>
-    </div>
-    <p class="note" id="myCount" aria-live="polite" style="margin:12px 0 0"></p>
-    <div class="my-games-list" id="myGamesList"></div>
-    <div class="analyze-actions">
-      <button type="button" class="btn secondary" id="myCopyBtn">Copy the full 180-game FPS list</button>
-    </div>
-    <p class="note" id="myCopyStatus" aria-live="polite" style="margin-top:10px">How to read it: <b>Low / Medium / High</b> are the calculated average FPS at the selected resolution, native (no upscaling), plugged in. Your CPU and 24 GB RAM are strong — the integrated UHD graphics is the limit in almost every game, which is why older and esports titles run best and new AAA titles need Low settings, 720p, or a dedicated-GPU machine. Esports and old-gen titles scale gently for integrated graphics (they are not GPU-bound), heavy AAA titles scale with the full GPU gap — the same formula as the FPS Lab. Real FPS moves with drivers, thermals and game patches, so check in-game for your exact result.</p>
-  </div>
+  <h2>Analyze My System</h2>
+  <p class="lede"><b>Allow → open the checker → your exact specs and game FPS appear.</b> That's it.</p>
 
   <div class="card">
     <div class="analyze-hero">
       <div>
-        <h3 style="margin:0 0 4px">One Allow click starts everything — no commands</h3>
-        <p>Press <b>Allow</b> once. FrameForge scans this device (both the dedicated <b>and</b> integrated GPU, so laptops report the real gaming card) and downloads the small exact-specs checker for your system. <b>Open that checker and approve it, then come back to this tab — your exact CPU, RAM sticks/speed, motherboard and storage fill in automatically.</b> That one open-and-approve is required by your operating system (no website is allowed to run a file for you); everything else is automatic, with no commands to copy or type.</p>
+        <h3 style="margin:0 0 4px">Step 1 — Allow the scan</h3>
+        <p>We only check <b>system specs</b> — no files, no personal data, no upload. Results stay in this tab.</p>
       </div>
       <button type="button" class="btn" id="analyzeBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v3l2 2"/></svg> <span id="analyzeBtnTxt">Allow &amp; scan my PC</span></button>
     </div>
     <div class="permission-box" id="permissionBox">
-      <h4 id="permissionTitle">Your permission first — we only check your system specs, nothing else</h4>
-      <p style="margin:0 0 4px;color:var(--muted)" id="permissionText">Nothing has been scanned yet, and nothing will be until you press <b>Allow</b>. We only check system specs (the parts listed below) — no files, no browsing, no personal data, and <b>no upload</b>: results stay in this tab. The checker file also asks your permission before it reads anything, and it only lists hardware.</p>
-      <div class="permission-grid">
-        <div><b>With your Allow, the scan reads:</b> integrated + dedicated GPU names, CPU thread count + a 1-second speed test, browser memory report, display size/refresh, OS/browser, battery and connection type.</div>
-        <div><b>The browser alone cannot read</b> exact CPU model, RAM sticks/speed, motherboard or storage model — it blocks every website. That is why the same click downloads the checker: double-click it and those exact parts fill in automatically.</div>
-        <div><b>Privacy:</b> the scan and client report stay in this tab — nothing is uploaded or sent anywhere automatically. Download or copy the report only if you choose to share it; close the tab or press Clear and it is gone.</div>
-      </div>
+      <h4 id="permissionTitle">Your permission first</h4>
+      <p style="margin:0 0 4px;color:var(--muted)" id="permissionText">Nothing scans until you press <b>Allow</b>. The checker also asks before reading anything.</p>
       <label class="auto-check"><input type="checkbox" id="anAutoExact" checked>
-        <span><b>Also get my exact CPU, RAM, motherboard &amp; storage (recommended).</b>
-        The same Allow click downloads the small checker for your system — open it, approve it, come back here and everything fills in automatically. It only checks system specs, changes nothing, sends nothing. Untick for browser scan only.</span></label>
+        <span><b>Also get exact CPU, RAM, motherboard &amp; storage</b> — downloads a small checker to open. Untick for browser scan only.</span></label>
       <div class="analyze-actions" style="margin-top:10px">
         <button type="button" class="btn secondary" id="anClearBtn">Clear gathered specs</button>
       </div>
@@ -1188,28 +1172,27 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
       <li data-step="mem"><span class="dot"></span>Memory, display &amp; system</li>
       <li data-step="games"><span class="dot"></span>Matching parts &amp; testing 180 games</li>
     </ul>
-    <p class="note" id="analyzeStatus" aria-live="polite" style="margin:14px 0 0">Waiting for your permission — no scan has run. Press <b>Allow &amp; scan my PC</b> when ready. Tip: for the truest result, run it on the PC or laptop you actually game on, plugged in, with the display cable in the graphics card.</p>
+    <p class="note" id="analyzeStatus" aria-live="polite" style="margin:14px 0 0">Waiting for your permission.</p>
   </div>
 
 
   <div class="card exact-card" id="exactSpecsCard">
-    <h3>Exact specs — automatic, no commands</h3>
-    <p style="color:var(--muted);margin-top:0">Your exact <b>CPU model, RAM size / speed / stick count, integrated + dedicated GPU, motherboard and storage drives</b> cannot be read by any website — the browser blocks them. So FrameForge does it the automatic way: a small checker reads them from your own operating system, <b>only checks system specs</b>, changes nothing and sends nothing anywhere. You never see or type a command.</p>
-    <ol class="auto-steps" id="autoSteps">
-      <li data-auto-step="1"><span class="n">1</span><span><b>Press Allow</b> above — scan + checker download happen together.</span></li>
-      <li data-auto-step="2"><span class="n">2</span><span><b>Open the checker</b> that downloaded and approve it (Windows: double-click · Mac/Linux: unzip, then double-click).</span></li>
-      <li data-auto-step="3"><span class="n">3</span><span><b>Come back to this tab</b> — your exact specs fill in automatically (allow clipboard access if the browser asks).</span></li>
+    <h3>Step 2 — Open the checker</h3>
+        <ol class="auto-steps" id="autoSteps">
+      <li data-auto-step="1"><span class="n">1</span><span><b>Press Allow</b> above.</span></li>
+      <li data-auto-step="2"><span class="n">2</span><span><b>Open the downloaded checker</b> and approve it.</span></li>
+      <li data-auto-step="3"><span class="n">3</span><span><b>Come back here</b> — specs fill in automatically.</span></li>
     </ol>
     <div class="analyze-actions" style="margin:12px 0 4px">
       <button type="button" class="btn" id="anAutoCheckerBtn">⬇ Download the checker for my system</button>
       <button type="button" class="btn secondary" id="anFinishBtn" hidden>✓ Checker ran — fill my specs now</button>
     </div>
-    <p class="note" id="anAutoStatus" aria-live="polite" style="margin:10px 0 0">The checker is a small plain-text file you can open and read first if you like — it only lists hardware. After it runs, your specs are copied for you: just return to this tab and they fill in.</p>
+    <p class="note" id="anAutoStatus" aria-live="polite" style="margin:10px 0 0">After the checker runs, return here — specs fill in on their own.</p>
     <p class="note" id="anPasteStatus" aria-live="polite" style="margin:12px 0 0" hidden></p>
     <ul class="exact-found" id="exactFound" hidden></ul>
     <details class="advanced-specs">
-      <summary>Advanced / manual options (not needed for most people)</summary>
-      <p class="note" style="margin:10px 0 0">Checker for a different system, or bring a report you already have (dxdiag, msinfo32, CPU-Z, HWiNFO, About This Mac). It is read only inside this tab. Tip: after the checker runs, pasting anywhere on this page (Ctrl+V) also fills your specs in.</p>
+      <summary>Manual options</summary>
+      <p class="note" style="margin:10px 0 0">Checker for another system, or a report you already have (dxdiag, CPU-Z, HWiNFO…). Read only in this tab.</p>
       <div class="analyze-actions">
         <button type="button" class="btn secondary" data-checker="win">Windows checker (.bat)</button>
         <button type="button" class="btn secondary" data-checker="mac">Mac checker (.command)</button>
@@ -1228,9 +1211,54 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
     </details>
   </div>
 
+  <div id="analyzeResults" hidden>
+    <h3 class="flow-h">Step 3 — Your specs &amp; games</h3>
+    <div class="summary" id="analyzeSummary"></div>
+    <h3 style="margin-top:22px">Your components — what the scan found</h3>
+    <div class="detect-grid" id="detectGrid"></div>
+
+    <div class="card">
+      <h3>Confirm your exact models</h3>
+      <p style="color:var(--muted);margin-top:0">Wrong model? Pick the exact part — FPS updates.</p>
+      <div class="grid controls">
+        <label class="f">Processor (CPU) — exact model<select id="anCpuSel"></select></label>
+        <label class="f">Graphics card (GPU) — exact model<select id="anGpuSel"></select></label>
+        <label class="f">RAM capacity
+          <select id="anRamSel"><option value="4">4 GB</option><option value="8">8 GB</option><option value="12">12 GB</option><option value="16" selected>16 GB</option><option value="24">24 GB</option><option value="32">32 GB</option><option value="48">48 GB</option><option value="64">64 GB</option></select></label>
+        <label class="f">RAM sticks / channels
+          <select id="anCfgSel"><option value="single">1 stick (single channel)</option><option value="dual" selected>2 sticks (dual channel)</option><option value="quad">4 sticks</option></select></label>
+        <label class="f">Storage type
+          <select id="anStorageSel"><option value="hdd">HDD (spinning disk)</option><option value="sata">SATA SSD</option><option value="nvme3" selected>NVMe SSD Gen3</option><option value="nvme4">NVMe SSD Gen4</option><option value="nvme5">NVMe SSD Gen5</option></select></label>
+        <label class="f">Gaming resolution
+          <select id="anResSel"><option value="720">1280×720 (720p)</option><option value="1080" selected>1920×1080 (1080p)</option><option value="1440">2560×1440 (1440p)</option><option value="2160">3840×2160 (4K)</option></select></label>
+      </div>
+      <div class="analyze-actions">
+        <button type="button" class="btn" id="anUpdateBtn">Update analysis with these parts</button>
+        <button type="button" class="btn secondary" id="anLoadBtn">Load into Builder &amp; FPS Lab</button>
+      </div>
+      </div>
+
+    <div class="grid two" style="margin-top:16px">
+      <div class="card">
+        <h3>What to improve first</h3>
+        <ul class="upgrade-list" id="upgradeList"></ul>
+      </div>
+      <div class="card">
+        <h3>Verdict for this system</h3>
+        <div id="verdictBox"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>Which games can you run?</h3>
+      <p style="color:var(--muted);margin-top:0" id="gamesCtx"></p>
+      <div class="games-cols" id="gamesCols"></div>
+      <p class="note" style="margin-top:14px">Full per-game table: press <b>Load into Builder &amp; FPS Lab</b> above.</p>
+    </div>
+  </div>
   <div class="card client-report-card" id="clientReportCard" hidden>
     <h3>Client specs report &amp; catalog update queue</h3>
-    <p class="report-lede">Every completed scan or imported checker report creates a client specs report here. FrameForge checks each exact model against the catalog: models already listed are marked covered, and exact models that are missing are added to the update queue with the closest class currently used for FPS.</p>
+    <p class="report-lede">Kept in this tab only. Missing models queue for the next catalog update.</p>
     <div class="report-summary" id="clientReportSummary"></div>
     <div class="report-columns">
       <div>
@@ -1248,65 +1276,49 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
       <button type="button" class="btn secondary" id="copyClientReportBtn">Copy report summary</button>
       <button type="button" class="btn secondary" id="nextClientReportBtn">Start next client report</button>
     </div>
-    <p class="note" id="clientReportStatus" aria-live="polite" style="margin-top:14px">Reports stay in this tab until you download or copy them — nothing is sent automatically. Send the catalog update packet to the FrameForge maintainer so the missing exact models can be verified, added and pushed in the next catalog update. <b>Clear gathered specs</b> also wipes this queue.</p>
+    <p class="note" id="clientReportStatus" aria-live="polite" style="margin-top:14px">Nothing is sent automatically — download or copy only if you choose.</p>
   </div>
 
-  <div id="analyzeResults" hidden>
-    <div class="summary" id="analyzeSummary"></div>
-    <h3 style="margin-top:22px">Your components — what the scan found</h3>
-    <div class="detect-grid" id="detectGrid"></div>
-
-    <div class="card">
-      <h3>Confirm your exact models</h3>
-      <p style="color:var(--muted);margin-top:0">The scan pre-filled its best match. If you know your exact parts (Windows: <b>Settings → System → About</b> for CPU/RAM, <b>Task Manager → Performance</b> for GPU and storage), pick them here and update — every FPS number and upgrade tip recalculates.</p>
-      <div class="grid controls">
-        <label class="f">Processor (CPU) — exact model<select id="anCpuSel"></select></label>
-        <label class="f">Graphics card (GPU) — exact model<select id="anGpuSel"></select></label>
-        <label class="f">RAM capacity
-          <select id="anRamSel"><option value="4">4 GB</option><option value="8">8 GB</option><option value="12">12 GB</option><option value="16" selected>16 GB</option><option value="24">24 GB</option><option value="32">32 GB</option><option value="48">48 GB</option><option value="64">64 GB</option></select></label>
-        <label class="f">RAM sticks / channels
-          <select id="anCfgSel"><option value="single">1 stick (single channel)</option><option value="dual" selected>2 sticks (dual channel)</option><option value="quad">4 sticks</option></select></label>
-        <label class="f">Storage type
-          <select id="anStorageSel"><option value="hdd">HDD (spinning disk)</option><option value="sata">SATA SSD</option><option value="nvme3" selected>NVMe SSD Gen3</option><option value="nvme4">NVMe SSD Gen4</option><option value="nvme5">NVMe SSD Gen5</option></select></label>
-        <label class="f">Gaming resolution
-          <select id="anResSel"><option value="720">1280×720 (720p)</option><option value="1080" selected>1920×1080 (1080p)</option><option value="1440">2560×1440 (1440p)</option><option value="2160">3840×2160 (4K)</option></select></label>
-      </div>
-      <div class="analyze-actions">
-        <button type="button" class="btn" id="anUpdateBtn">Update analysis with these parts</button>
-        <button type="button" class="btn secondary" id="anLoadBtn">Load into Builder &amp; FPS Lab</button>
-      </div>
-      <p class="note" style="margin-top:14px">Exact CPU / RAM / motherboard / storage not shown above? Use the automatic checker above the results — it fills these dropdowns for you.</p>
+  <div class="card my-games-card" id="myGamesCard">
+    <h3>Your Lenovo — all 180 games and the FPS your system gets</h3>
+    <p style="color:var(--muted);margin-top:0">Calculated FPS for your Lenovo — Low / Medium / High, native, plugged in.</p>
+    <div class="my-spec-line" aria-label="Your exact specs">
+      <span>CPU: Intel Core i5-13420H (8C/12T)</span>
+      <span>GPU: Intel UHD Graphics 48EU (integrated, shared RAM)</span>
+      <span>RAM: 24 GB DDR4-3200 (16 + 8 GB, dual channel)</span>
+      <span>Motherboard: LENOVO LNVNB161216</span>
     </div>
-
-    <div class="grid two" style="margin-top:16px">
-      <div class="card">
-        <h3>What to improve first</h3>
-        <ul class="upgrade-list" id="upgradeList"></ul>
-      </div>
-      <div class="card">
-        <h3>Verdict for this system</h3>
-        <div id="verdictBox"></div>
-      </div>
+    <div class="summary" id="mySummary"></div>
+    <details class="fold" id="myGamesDetails"><summary>Show all 180 games</summary>
+    <div class="grid controls" style="margin-top:14px">
+      <label class="f">Resolution
+        <select id="myRes"><option value="1080" selected>1920×1080 (1080p)</option><option value="720">1280×720 (720p)</option></select></label>
+      <label class="f">Show
+        <select id="myFilter"><option value="all">All 180 games</option><option value="smooth">Smooth — 60+ FPS on High</option><option value="playable">Playable — 30–59 FPS on High</option><option value="struggle">Struggles — under 30 FPS on High</option><option value="modern">Modern games only</option><option value="oldgen">Old-gen classics only</option></select></label>
+      <label class="f">Sort by
+        <select id="mySort"><option value="fps-desc">FPS: highest → lowest (High)</option><option value="fps-asc">FPS: lowest → highest (High)</option><option value="name">Name: A → Z</option></select></label>
+      <label class="f">Search game<input id="mySearch" type="search" placeholder="e.g. GTA, Valorant, Witcher…"></label>
     </div>
-
-    <div class="card" style="margin-top:16px">
-      <h3>Which games can you run?</h3>
-      <p style="color:var(--muted);margin-top:0" id="gamesCtx"></p>
-      <div class="games-cols" id="gamesCols"></div>
-      <p class="note" style="margin-top:14px">FPS numbers use the same exact benchmark calculation as the FPS Lab (measured game base FPS × GPU relative performance %, capped by the CPU ceiling, with VRAM, RAM and resolution factors). Press <b>Load into Builder &amp; FPS Lab</b> above for the full per-game Low / Medium / High table, best settings per game and bottleneck graphs for this exact system.</p>
+    <p class="note" id="myCount" aria-live="polite" style="margin:12px 0 0"></p>
+    <div class="my-games-list" id="myGamesList"></div>
+    <div class="analyze-actions">
+      <button type="button" class="btn secondary" id="myCopyBtn">Copy the full 180-game FPS list</button>
     </div>
+    <p class="note" id="myCopyStatus" aria-live="polite" style="margin-top:10px">Calculated from benchmarks for your parts — not measured on your laptop.</p>
+    </details>
   </div>
+
 </section>
 
 <!-- ============ FPS LAB ============ -->
 <section class="panel" id="panel-fps">
   <h2>FPS Lab — will it run, and at what FPS?</h2>
-  <p class="lede">Choose your parts and settings. Every number is calculated from measured data: each game's benchmarked base FPS on the reference build (Ryzen 5 5600 + RTX 3060, 1080p High), your GPU's TechPowerUp relative-performance %, your CPU's gaming index and frame-rate ceiling, VRAM, RAM capacity/speed/channels, resolution and upscaling. The exact-data card below shows the full worked calculation for your parts. Change the RAM slider to see exactly what increasing or decreasing memory does.</p>
+  <p class="lede">Pick parts and settings — FPS for all 180 games, from measured benchmarks. Formula below.</p>
 
   <div class="card platform-lock" id="fpsPlatformBar">
     <div>
       <h3>Choose your build: <span id="fpsLockTitle">AMD</span></h3>
-      <p id="fpsLockNote">You chose an AMD build, so only AMD processors are shown in the Processor list below. Choose Intel instead and the FPS Lab switches to Intel Core + Xeon processors — the same choice as in the 2D PC Builder.</p>
+      <p id="fpsLockNote">Only AMD processors are shown.</p>
     </div>
     <div class="lock-btns" role="group" aria-label="Choose your build in the FPS Lab: AMD or Intel">
       <button type="button" id="fpsLockAmd" class="active" aria-pressed="true">AMD build<small>Ryzen processors</small></button>
@@ -1376,13 +1388,13 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
 
   <div class="card" style="margin-top:16px">
     <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg> Settings comparison — Low vs Medium vs High on your components</h3>
-    <p style="color:var(--muted);margin-top:0">Same CPU, GPU, RAM and resolution — only the graphics setting changes, so you can check exactly what each setting gives on <b>your selected components</b>. <b>Low</b> lowers textures, shadows, reflections and view distance for maximum FPS (best for esports / weak GPUs). <b>Medium</b> is the balanced sweet spot most builds should start at. <b>High</b> raises texture, shadow and effect quality for the best look while staying smooth on a capable GPU. Change any component above and this whole comparison updates instantly.</p>
+    <p style="color:var(--muted);margin-top:0">Only the setting changes. <b>Low</b> = max FPS · <b>Medium</b> = balanced · <b>High</b> = best look.</p>
     <div class="preset-grid" id="presetCards"></div>
     <div style="max-height:540px;overflow:auto"><table class="preset-table" aria-label="FPS per game at Low, Medium and High settings">
       <thead><tr><th>Game</th><th>Low</th><th>Medium</th><th>High</th></tr></thead>
       <tbody id="presetRows"></tbody>
     </table></div>
-    <p class="note" style="margin-top:12px">Reading it: if <b>High</b> is already 60+ FPS, stay on High. If High is under 60 but <b>Medium</b> crosses 60, Medium is your setting. If only <b>Low</b> is playable, use Low plus DLSS/FSR upscaling — or that game is telling you the GPU (or CPU, see bottleneck below) needs an upgrade. Ultra and Ultra + Ray Tracing are still in the preset dropdown above for stronger builds.</p>
+    <p class="note" style="margin-top:12px">High 60+? Stay on High. Under 60? Try Medium, then Low + upscaling.</p>
   </div>
 
   <div class="summary" id="summaryCards"></div>
@@ -1390,11 +1402,12 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
   <div class="card" id="exactDataCard">
     <h3>Exact data behind every number</h3>
     <div id="exactCalc"></div>
+    <details class="fold"><summary>Sources &amp; formula notes</summary>
     <p class="note" style="margin-top:12px"><b>Sources (checked 24 Dec 2026):</b>
     GPU relative performance % — <a href="https://www.techpowerup.com/gpu-specs/geforce-rtx-3060-12-gb.c3682" target="_blank" rel="noopener">TechPowerUp GPU database</a> (review data at 1920×1080; RTX 3060 12 GB = 100%).
     CPU gaming index — <a href="https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html" target="_blank" rel="noopener">Tom's Hardware hierarchy</a> gaming ratios, Ryzen 5 5600 = 100; PassMark single-thread scores from <a href="https://www.cpubenchmark.net/cpu.php?id=4811" target="_blank" rel="noopener">cpubenchmark.net</a> where shown.
     Game base FPS — measured average FPS of each game on the reference build (Ryzen 5 5600 + RTX 3060, 1080p High, native) from published reviews, stated as the exact integer average; engine FPS caps (Elden Ring 60, fighters/Souls titles) applied exactly.
-    What is exact here is the input data and the arithmetic: every FPS is the precise result of the formula above for your selected parts, not a vague range. No website can guarantee the exact FPS on your own machine — drivers, game patches, thermals and background apps move real results — so verify on your PC with CapFrameX or the in-game benchmark.</p>
+    What is exact here is the input data and the arithmetic: every FPS is the precise result of the formula above for your selected parts, not a vague range. No website can guarantee the exact FPS on your own machine — drivers, game patches, thermals and background apps move real results — so verify on your PC with CapFrameX or the in-game benchmark.</p></details>
   </div>
 
   <div class="card">
@@ -1422,7 +1435,7 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
 
   <div class="card" style="margin-top:16px">
     <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg> Best settings per game for this build</h3>
-    <p style="color:var(--muted);margin-top:0">The highest preset (with upscaling only when needed) that should hold your target. Esports titles target high refresh; story games target 60 FPS.</p>
+    <p style="color:var(--muted);margin-top:0">Best preset per game for this build.</p>
     <div class="table-scroll" style="max-height:540px;overflow:auto"><table id="bestTable">
       <thead><tr><th>Game</th><th>Recommended preset</th><th>Upscaling</th><th class="num">Est. FPS</th><th>Verdict</th></tr></thead>
       <tbody></tbody>
@@ -1433,7 +1446,7 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
 <!-- ============ GAMES ============ -->
 <section class="panel" id="panel-games">
   <h2>Games &amp; their original requirements</h2>
-  <p class="lede"><b>180 games in two eras.</b> <b>108 modern widely-played games</b> from <b>Steam, Epic, PlayStation, Xbox, Riot, Battle.net, EA app and Ubisoft</b> — every genre, checked 23 Dec 2026 against Steam's most-played chart and PlayStation/Xbox top-played lists, each still actively played by <b>more than 40,000 people</b> (24-hour peak concurrent players on Steam, or monthly players across platforms for console/Riot/Battle.net titles). <b>Plus 72 old-gen classics (1997–2016)</b> from the <b>PlayStation 1/2/3, Xbox/Xbox 360, GameCube/Wii and early-PC era</b> — GTA: San Andreas, Counter-Strike 1.6, Half-Life 2, Fallout: New Vegas, Need for Speed: Most Wanted, Warcraft III and more — every one still PC-playable today (Steam, GOG, EA app, Battle.net or its original PC release) so the FPS number is calculated from real benchmark data, with its original console generation shown on the card. Adult-only / nudity-focused games are excluded. Official-style minimum/recommended specs (original requirements for classics), install size, RAM and VRAM wanted at 1080p High — search, or filter by <b>era</b>, genre and platform.</p>
+  <p class="lede"><b>180 games:</b> 108 modern + 72 old-gen classics (1997–2016). Search, or filter by era, genre, platform.</p>
   <div class="toolbar">
     <label class="f">Search game<input id="gameSearch" type="search" placeholder="e.g. San Andreas, Cyberpunk, Valorant…"></label>
     <label class="f">Genre<select id="genreSel"><option value="">All genres</option></select></label>
@@ -1452,7 +1465,7 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
 <!-- ============ COMPARE ============ -->
 <section class="panel" id="panel-compare">
   <h2>Compare parts side by side</h2>
-  <p class="lede">Processors (cores, threads, clocks, cache), GPUs (VRAM, cores, bus), RAM kits (speed, latency, bandwidth), SSDs (read/write speed), PSUs, case fans, motherboards, cases and CPU coolers. The stronger row is highlighted and the exact performance data is graphed.</p>
+  <p class="lede">Pick two parts — the stronger row is highlighted.</p>
   <div class="card">
     <div class="grid controls">
       <label class="f">Part type
@@ -1475,7 +1488,7 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
 <!-- ============ BUILD HELPER ============ -->
 <section class="panel" id="panel-build">
   <h2>Build helper — PSU, fans, compatibility &amp; laptops</h2>
-  <p class="lede">Uses the CPU and GPU you picked in the FPS Lab. Get a safe PSU wattage with headroom, motherboard/RAM compatibility, a balanced fan plan with a fan curve, and sensible laptop configurations by use case.</p>
+  <p class="lede">PSU wattage, compatibility and airflow for your FPS Lab parts.</p>
 
   <div class="grid two">
     <div class="card">
@@ -1518,13 +1531,14 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
           <tr><td>75 °C</td><td class="num">80%</td><td>Hold boost clocks</td></tr>
           <tr><td>85 °C+</td><td class="num">100%</td><td>Safety — prevent throttling</td></tr>
         </tbody></table></div>
-      <p class="note" style="margin-top:12px">Set curves in BIOS or the free <b>Fan Control</b> app (Windows). Use PWM 4-pin fans, add 3–5 s ramp-up/down delay so fans don't surge, and base case fans on GPU temperature for gaming builds. Healthy targets: CPU under 85 °C, GPU under 83 °C under load.</p>
+      <p class="note" style="margin-top:12px">Set in BIOS or Fan Control. Targets: CPU &lt;85 °C, GPU &lt;83 °C.</p>
     </div>
   </div>
 
   <div class="grid two" style="margin-top:16px">
     <div class="card">
       <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M12 10c0-4 2-6 5-6 0 4-2 6-5 6zM14 12c4 0 6 2 6 5-4 0-6-2-6-5zM12 14c0 4-2 6-5 6 0-4 2-6 5-6zM10 12c-4 0-6-2-6-5 4 0 6 2 6 5z"/></svg> Fan direction, speed &amp; cleaning</h3>
+      <details class="fold"><summary>Open</summary>
       <p><b>Which way does air go?</b> Every fan frame has two small arrows moulded on its side: one shows blade rotation, the other shows <b>airflow direction</b>. No arrows? Air blows out of the side with the plastic struts/label (the "ugly" side), and is sucked in through the open "pretty" side. Quick test: hold a tissue near the fan — intake pulls it in, exhaust pushes it away.</p>
       <ul class="tight">
         <li><b>Front &amp; bottom fans = intake</b> (bring cool air in, always behind a dust filter).</li>
@@ -1541,9 +1555,11 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
         <li>Wipe blades with a slightly damp microfibre cloth; clean heatsink fins and the GPU fans the same way.</li>
         <li>Never vacuum inside (static), never spray liquid. If temps are still high after cleaning, repaste CPU/GPU.</li>
       </ol>
+</details>
     </div>
     <div class="card">
       <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.1-.7-.7-2.1z"/></svg> Set up the whole system, step by step</h3>
+      <details class="fold"><summary>Open</summary>
       <ol class="tight">
         <li><b>Bench-test first:</b> motherboard on its box, CPU + cooler + 1 RAM stick + GPU + PSU. Confirm it POSTs before building in the case.</li>
         <li><b>Case prep:</b> install standoffs matching the board, IO shield (if not pre-attached), PSU, and route front-panel cables.</li>
@@ -1555,12 +1571,13 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
         <li><b>Finish:</b> cable-manage for airflow, fit dust filters, set monitor to max Hz in Windows, enable G-Sync/FreeSync, create a restore point.</li>
       </ol>
       <p class="note">Newbie rule: if something needs force, stop — connectors are keyed and only fit one way. The only part that needs firm pressure is RAM (both clips click) and the 24-pin power plug.</p>
+</details>
     </div>
   </div>
 
   <div class="card" style="margin-top:16px">
     <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="11" rx="2"/><path d="M2 19h20l-1.5-4h-17z"/></svg> Laptop configurations by use case</h3>
-    <p style="color:var(--muted);margin-top:0">Laptop GPUs run at different wattages (TGP) — an 80 W RTX 4060 laptop is much slower than a 140 W one with the same name. Always check TGP, screen refresh, and whether RAM/storage can be upgraded.</p>
+    <p style="color:var(--muted);margin-top:0">Always check GPU wattage (TGP), screen Hz, upgrade room.</p>
     <div class="table-scroll"><table>
       <thead><tr><th>Use case</th><th>CPU</th><th>GPU</th><th>RAM</th><th>Storage</th><th>Display</th><th>Watch out for</th></tr></thead>
       <tbody>
@@ -1576,7 +1593,7 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
 <!-- ============ LAPTOPS ============ -->
 <section class="panel" id="panel-laptops">
   <h2>Laptops — every class, older to latest</h2>
-  <p class="lede">The full laptop catalog — <b>144 models from 2010 netbooks to 2025 RTX 5090 flagships</b>: integrated-graphics office/study machines (Intel HD/UHD/Iris Xe/Arc, Radeon Vega/780M/8060S, Apple M1–M4, Snapdragon, Chromebooks), entry dedicated GPUs (MX330/MX450, GTX 9/10/16-series), RTX 20/30/40/50 gaming laptops, thin-and-light power, creator and workstation models. Each card shows a representative factory configuration (exact SKU varies by region), upgrade room, and calculated average FPS across the 180 games (108 modern + 72 old-gen classics) at 1080p High. Always check a laptop GPU's TGP wattage — the same GPU name at 45 W is far slower than at 140 W.</p>
+  <p class="lede"><b>144 laptops</b>, 2010 → 2025, with calculated FPS. Check GPU wattage (TGP) — same name, very different speed.</p>
   <div class="toolbar">
     <label class="f">Search laptop<input id="laptopSearch" type="search" placeholder="e.g. Legion, MacBook, Iris Xe, RTX 4070…"></label>
     <label class="f">Brand<select id="laptopBrand"><option value="">All brands</option></select></label>
@@ -1589,28 +1606,32 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
   <div class="laptop-grid" id="laptopGrid"></div>
   <div class="grid two" style="margin-top:16px">
     <div class="card"><h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.1-.7-.7-2.1z"/></svg> Laptop upgrade guide</h3>
+      <details class="fold"><summary>Open</summary>
       <ul class="tight">
         <li><b>RAM:</b> two SO-DIMM slots = easy dual-channel upgrade to 16/32 GB. Soldered LPDDR (thin laptops) can never be upgraded — buy enough upfront.</li>
         <li><b>Storage:</b> most gaming laptops have a second M.2 slot; older ones take a 2.5″ SATA SSD. Moving Windows from HDD to SSD is the biggest old-laptop upgrade.</li>
         <li><b>CPU/GPU:</b> soldered in almost all modern laptops — you are buying the performance for the laptop's whole life.</li>
         <li><b>Cooling:</b> clean fans + repaste every 2–3 years; raise the rear or use a stand; always game plugged in.</li>
         <li><b>Battery:</b> check health with <span class="chip">powercfg /batteryreport</span>; cap charge at 80% if mostly desk-bound.</li>
-      </ul></div>
+      </ul></details>
+</div>
     <div class="card"><h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.5a1 1 0 0 0 1 .5h8.9a1 1 0 0 0 1-.8L20.5 7H6"/></svg> Buying checklist (new or used)</h3>
+      <details class="fold"><summary>Open</summary>
       <ul class="tight">
         <li>GPU model <b>and TGP wattage</b>, MUX switch / Advanced Optimus for gaming models.</li>
         <li>Screen: refresh rate (144 Hz+ gaming), brightness, colour coverage for creators.</li>
         <li>RAM slots + storage slots free, Wi-Fi card replaceable, ports you actually need.</li>
         <li>Used: battery health, hinge/screen condition, keyboard, charger wattage (original high-watt brick), temperatures under load.</li>
         <li>Older office laptops (Latitude/ThinkPad/EliteBook) + SSD + 16 GB RAM still make excellent study/work machines.</li>
-      </ul></div>
+      </ul></details>
+</div>
   </div>
 </section>
 
 <!-- ============ SOFTWARE ============ -->
 <section class="panel" id="panel-software">
   <h2>Software fixes &amp; best settings</h2>
-  <p class="lede">Tell the model the problem the client mentions — get the likely causes, the exact software that diagnoses/fixes it, and the steps. Below that, generate FPS-first or quality-first settings for your build.</p>
+  <p class="lede">Pick the problem — get causes, the fix, and the steps.</p>
   <div class="card">
     <label class="f">What problem is the client facing?
       <select id="problemSel"></select></label>
@@ -1654,7 +1675,7 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
 <!-- ============ NETWORK ============ -->
 <section class="panel" id="panel-network">
   <h2>Network speed test &amp; gaming readiness</h2>
-  <p class="lede">Run a test on <b>Speedtest by Ookla</b>, <b>Cloudflare Speed Test</b> or <b>Fast.com</b> (search those names), then enter your numbers here. For gaming, ping and jitter matter far more than download speed — a stable 25 Mbps line beats an unstable 300 Mbps one.</p>
+  <p class="lede">Run Speedtest / Cloudflare / Fast.com, enter your numbers. For gaming, ping beats download speed.</p>
   <div class="grid two">
     <div class="card">
       <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10.5 10.5 0 0 1 13 0M8.6 16a6 6 0 0 1 6.8 0"/><circle cx="12" cy="19.5" r="1.3"/></svg> Enter your results</h3>
@@ -1704,7 +1725,7 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
           <div class="footer-tag">PC Builder &amp; Game FPS Lab</div>
         </div>
       </div>
-      <p>Design your next PC with confidence — assemble a complete build component by component, check compatibility and wattage, then calculate FPS at Low, Medium and High settings from measured benchmark data before you buy — one exact number per game, formula shown.</p>
+      <p>Build it, check compatibility, see the FPS — before you buy.</p>
     </div>
     <nav aria-label="Footer tools">
       <h3>Tools</h3>
@@ -1723,15 +1744,15 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
     <div>
       <h3>Catalog coverage</h3>
       <ul class="footer-list">
-        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><span><b>AMD or Intel</b> — 49 AMD and 72 Intel processors, matched with their motherboards</span></li>
-        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><span><b>180 games</b> — 108 modern + 72 old-gen classics — calculated at Low, Medium and High settings from measured benchmark data</span></li>
-        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><span>Legacy-to-current GPUs, <b>DDR2–DDR5</b> memory and real product photography throughout</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><span><b>AMD or Intel</b> — matched processors + boards</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><span><b>180 games</b> — 108 modern + 72 classics</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><span>Legacy → current parts, <b>DDR2–DDR5</b>, real photos</span></li>
       </ul>
     </div>
     <div>
       <h3>How to read the numbers</h3>
-      <p class="footer-note">FPS numbers are calculated from measured data: TechPowerUp GPU relative performance (RTX 3060 = 100%), Tom's Hardware CPU gaming ratios (Ryzen 5 5600 = 100), PassMark single-thread scores, and each game's benchmarked base FPS on the reference build at 1080p High. Sources and the worked formula are in the FPS Lab exact-data card (checked 24 Dec 2026).</p>
-      <p class="footer-note">Real FPS varies with drivers, game patches, thermals, exact settings and background software — confirm on the actual machine with CapFrameX or an in-game benchmark. Minimum/recommended specs are the publishers' figures; install sizes grow with updates and DLC.</p>
+      <p class="footer-note">FPS from measured benchmarks (TechPowerUp, Tom's Hardware, PassMark). Formula: FPS Lab.</p>
+      <p class="footer-note">Real FPS varies with drivers and thermals — confirm in-game.</p>
     </div>
   </div>
   <div class="footer-bottom">
@@ -4025,16 +4046,16 @@ function updateLockUI(){
   const nCpu=CPUS.filter(p=>platformAllows("cpu",p)).length;
   const nMobo=MOTHERBOARDS.filter(p=>platformAllows("mobo",p)).length;
   $("lockNote").innerHTML=amd
-    ?"You chose an <b>AMD build</b> — showing <b>"+nCpu+" AMD processors</b> and <b>"+nMobo+" AMD motherboards</b> in the picker, FPS Lab and Compare. Everything else (GPU, RAM, storage, PSU, case, cooler, fans) works with either build."
-    :"You chose an <b>Intel build</b> — showing <b>"+nCpu+" Intel processors (Core + Xeon)</b> and <b>"+nMobo+" Intel motherboards</b> in the picker, FPS Lab and Compare. Everything else (GPU, RAM, storage, PSU, case, cooler, fans) works with either build.";
+    ?"Showing <b>"+nCpu+" AMD processors</b> and <b>"+nMobo+" AMD boards</b>."
+    :"Showing <b>"+nCpu+" Intel processors</b> and <b>"+nMobo+" Intel boards</b>.";
   $("cpuLockTag").textContent=platformLabel();
   $("fpsLockAmd").classList.toggle("active",amd);$("fpsLockAmd").setAttribute("aria-pressed",amd?"true":"false");
   $("fpsLockIntel").classList.toggle("active",!amd);$("fpsLockIntel").setAttribute("aria-pressed",!amd?"true":"false");
   $("fpsLockTitle").textContent=amd?"AMD":"Intel";
   $("fpsLockNote").innerHTML=amd
-    ?"You chose an <b>AMD build</b> — showing <b>"+nCpu+" AMD processors</b> in the Processor list below. Choose Intel instead and the FPS Lab switches to Intel Core + Xeon processors — the same choice as in the 2D PC Builder."
-    :"You chose an <b>Intel build</b> — showing <b>"+nCpu+" Intel processors (Core + Xeon)</b> in the Processor list below. Choose AMD instead and the FPS Lab switches back to Ryzen processors — the same choice as in the 2D PC Builder.";
-  $("cmpLockNote").textContent="Your build: "+platformLabel()+". Processors and motherboards here follow the build you chose in the 2D PC Builder or FPS Lab — switch AMD / Intel there to compare the other build.";
+    ?"Showing <b>"+nCpu+" AMD processors</b>."
+    :"Showing <b>"+nCpu+" Intel processors</b>.";
+  $("cmpLockNote").textContent="Your build: "+platformLabel()+" (switch AMD / Intel in Builder or FPS Lab).";
 }
 function setPlatformLock(next){
   if(next===platformLock){updateLockUI();return;}
@@ -4439,7 +4460,7 @@ function anDownloadChecker(osKey){
   const openHow=osKey==="win"?"<b>double-click it</b> in your Downloads"
     :osKey==="mac"?"<b>double-click the zip</b> in your Downloads to unzip it, then <b>double-click the checker</b> inside (if macOS asks, right-click it → Open → Open)"
     :"<b>unzip it</b> from your Downloads, then <b>double-click the checker</b> inside (if it opens as text, right-click it → Run as a program / Allow launching)";
-  $("anAutoStatus").innerHTML="<b>Checker downloaded.</b> Now "+openHow+", approve its prompt — it only checks system specs — then come back to this tab. Your exact CPU, RAM, motherboard and storage will fill in automatically (allow clipboard access if the browser asks; if nothing appears, press <b>fill my specs now</b> above).";
+  $("anAutoStatus").innerHTML="<b>Checker downloaded.</b> Now "+openHow+", approve it, then come back here — specs fill in automatically.";
   return f;
 }
 function anLooksLikeSpecs(t){
@@ -4448,7 +4469,7 @@ function anLooksLikeSpecs(t){
 async function anTryClipboardImport(manual){
   if(anState.exactImported)return true;
   if(!navigator.clipboard||!navigator.clipboard.readText){
-    if(manual)$("anAutoStatus").innerHTML="This browser will not let the page read the clipboard. After the checker runs, just <b>paste anywhere on this page (Ctrl+V)</b> — your specs fill in automatically. Or open <b>Advanced / manual options</b> below and drop in <b>FrameForge-specs.txt</b> from your Desktop.";
+    if(manual)$("anAutoStatus").innerHTML="After the checker runs, <b>paste anywhere on this page (Ctrl+V)</b> — specs fill in.";
     return false;
   }
   try{
@@ -4461,9 +4482,9 @@ async function anTryClipboardImport(manual){
         return true;
       }
     }
-    if(manual)$("anAutoStatus").innerHTML="<b>Not copied yet.</b> Open the downloaded checker and approve it first — it copies your specs for you — then press fill-my-specs again.";
+    if(manual)$("anAutoStatus").innerHTML="<b>Not copied yet.</b> Open the checker first, then press fill-my-specs again.";
   }catch(e){
-    if(manual)$("anAutoStatus").innerHTML="The browser blocked clipboard reading. No problem: after the checker runs, <b>paste anywhere on this page (Ctrl+V)</b> and your specs fill in automatically — or drop <b>FrameForge-specs.txt</b> from your Desktop into Advanced / manual options below.";
+    if(manual)$("anAutoStatus").innerHTML="After the checker runs, <b>paste anywhere on this page (Ctrl+V)</b> — specs fill in.";
   }
   return false;
 }
@@ -4476,14 +4497,14 @@ async function anScan(){
   const wantExact=$("anAutoExact")&&$("anAutoExact").checked;
   if(wantExact&&os.key&&!anState.exactImported)anDownloadChecker(os.key);
   else if(wantExact&&!os.key)
-    $("anAutoStatus").innerHTML="On phones/tablets the browser scan above is the automatic check — exact CPU / RAM / motherboard need the checker on a Windows, Mac or Linux computer.";
+    $("anAutoStatus").innerHTML="Exact specs need the checker on a Windows, Mac or Linux computer.";
   anAutoStep(wantExact&&os.key?1:0);
   btn.disabled=true;$("analyzeBtnTxt").textContent="Scanning — as you allowed…";
   $("scanSteps").hidden=false;
   document.querySelectorAll("#scanSteps li").forEach(li=>li.className="");
-  $("permissionTitle").textContent="Permission given — checking only your system specs, nothing else";
-  $("permissionText").innerHTML="You allowed the scan. We only check system specs — no files, no browsing, no personal data, and <b>no upload</b>: results stay in this tab. Press <b>Clear gathered specs</b> any time to wipe them.";
-  $("analyzeStatus").innerHTML="Scanning… keep this tab in front for a second so the speed and display tests read correctly.";
+  $("permissionTitle").textContent="Permission given";
+  $("permissionText").innerHTML="Checking system specs only. <b>Clear gathered specs</b> wipes them any time.";
+  $("analyzeStatus").innerHTML="Scanning…";
   try{
     anSetStep("gpu","doing");await anDelay(90);
     const allGpus=anAllGpus();
@@ -4945,16 +4966,16 @@ async function anCopyClientReports(){
 }
 $("downloadClientReportsBtn").addEventListener("click",()=>{
   anDownloadJson("FrameForge-client-specs-reports.json",anClientReportsExport());
-  $("clientReportStatus").innerHTML="<b>Client reports downloaded.</b> The file contains every report currently in this tab plus the deduplicated catalog update queue.";
+  $("clientReportStatus").innerHTML="<b>Client reports downloaded.</b>";
 });
 $("downloadCatalogUpdatesBtn").addEventListener("click",()=>{
   anDownloadJson("FrameForge-catalog-update-packet.json",anCatalogUpdatesExport());
-  $("clientReportStatus").innerHTML="<b>Catalog update packet downloaded.</b> Send it to the FrameForge maintainer to verify and push the missing exact models in the next catalog update.";
+  $("clientReportStatus").innerHTML="<b>Catalog update packet downloaded.</b> Send it to the maintainer to add the missing models.";
 });
 $("copyClientReportBtn").addEventListener("click",anCopyClientReports);
 $("nextClientReportBtn").addEventListener("click",()=>{
   anState.currentReportId="";anState.awaitingNextClient=true;
-  $("clientReportStatus").innerHTML="<b>Ready for the next client.</b> Press <b>Allow &amp; scan</b> on that client's device or import their checker report — a separate report will be added without wiping the existing queue.";
+  $("clientReportStatus").innerHTML="<b>Ready for the next client.</b> Press <b>Allow &amp; scan</b> on their device.";
   $("permissionBox").scrollIntoView({behavior:"smooth",block:"center"});
 });
 function anRender(sourceLabel){
@@ -4971,10 +4992,8 @@ function anRender(sourceLabel){
   const lowAvg=avgFps(b,{preset:"low"}),medAvg=avgFps(b,{preset:"medium"});
   const psu=anPsu(b),mobile=f.sys&&f.sys.mobile;
   const ex=f.exact||anState.exact;
-  $("analyzeStatus").innerHTML="<b>"+esc(sourceLabel)+".</b> Analysis uses <b>"+esc(ex&&ex.cpuName?ex.cpuName:b.cpu.name)+
-    "</b> ("+(ex&&ex.cpuName?"exact model from the checker":"matched from measured cores + speed test — open the checker for the exact model")+") + <b>"+esc(b.gpu.name)+"</b>, "+
-    b.ram+" GB RAM ("+$("anCfgSel").selectedOptions[0].textContent.toLowerCase()+"), "+
-    $("anStorageSel").selectedOptions[0].textContent+", at "+b.res+"p High settings.";
+  $("analyzeStatus").innerHTML="<b>"+esc(sourceLabel)+":</b> "+esc(ex&&ex.cpuName?ex.cpuName:b.cpu.name)+
+    " + "+esc(b.gpu.name)+", "+b.ram+" GB RAM, "+b.res+"p High.";
 
   $("analyzeSummary").innerHTML=[
     ["System score",score+" / 100",grade,score>=68?"good":score>=50?"warn":"bad"],
@@ -4999,53 +5018,48 @@ function anRender(sourceLabel){
       :'<span class="pill est">Closest match</span>',
     v:exactGpuList?exactGpuList.join("  +  "):(f.detectedGpu||"Could not be read"),
     s:(exactGpuList
-        ?"Every graphics adapter in your report, integrated included. FPS uses the strongest, <b>"+esc(b.gpu.name)+"</b>"+(b.gpu.vram?" · "+b.gpu.vram+" GB "+esc(b.gpu.vramType):" · shared memory")+". "
-        :f.software?"The browser is rendering in software — enable hardware acceleration, and check the display cable is in the GPU, not the motherboard. "
-        :f.gpuUnknown?"This browser hides the GPU model, so a GTX 1650-class placeholder is used. Run the checker above, or pick your exact GPU below. "
+        ?"FPS uses the strongest, <b>"+esc(b.gpu.name)+"</b>"+(b.gpu.vram?" · "+b.gpu.vram+" GB "+esc(b.gpu.vramType):" · shared memory")+". "
+        :f.software?"Enable hardware acceleration; display cable in the GPU, not the motherboard. "
+        :f.gpuUnknown?"GPU hidden by browser — placeholder used. Run the checker, or pick your GPU below. "
         :"Matched in the catalog as <b>"+esc(b.gpu.name)+"</b>"+(b.gpu.vram?" · "+b.gpu.vram+" GB "+esc(b.gpu.vramType):" · shared memory")+". ")
-      +(otherGpus.length?"Also detected on this device: <b>"+otherGpus.map(g=>esc(g.name)+" ("+esc(g.roles[0].toLowerCase())+")").join(", ")+
+      +(otherGpus.length?"Also detected: <b>"+otherGpus.map(g=>esc(g.name)+" ("+esc(g.roles[0].toLowerCase())+")").join(", ")+
         "</b> — the stronger card above is used for FPS. ":"")
       +(f.gl&&f.gl.webgl?esc(f.gl.webgl):"")+(f.gl&&f.gl.maxTex?" · max texture "+f.gl.maxTex+"px":"")
       +(f.webgpu?" · WebGPU available":"")};
   const cpuCard=ex2&&ex2.cpuName
     ?{k:"Processor (CPU)",pill:'<span class="pill ok">Exact — your report</span>',v:ex2.cpuName,
       s:(ex2.cpuCores?"<b>"+esc(ex2.cpuCores)+"</b> · ":"")+
-        (ex2.cpuCatalog?"Matched exactly in the catalog as <b>"+esc(b.cpu.name)+"</b> ("+b.cpu.cores+"C/"+b.cpu.threads+"T, boost "+b.cpu.boost+" GHz, "+esc(b.cpu.socket)+", "+esc(b.cpu.mem)+")."
-          :"This exact model is not in the catalog yet, so FPS uses the closest class, <b>"+esc(b.cpu.name)+"</b>.")}
+        (ex2.cpuCatalog?"Catalog: <b>"+esc(b.cpu.name)+"</b> ("+b.cpu.cores+"C/"+b.cpu.threads+"T, "+b.cpu.boost+" GHz, "+esc(b.cpu.socket)+")."
+          :"Not in catalog yet — closest class used: <b>"+esc(b.cpu.name)+"</b>.")}
     :{k:"Processor (CPU)",pill:f.appleChip?'<span class="pill ok">Detected exact</span>':'<span class="pill est">Matched model</span>',
       v:f.appleChip?esc(f.detectedGpu.replace(/\s*\(.*$/,""))+" (Apple silicon)":(f.threads?f.threads+" logical processors (exact thread count)":"Cores not reported"),
-      s:"Exact CPU model is blocked from websites by the browser. Speed test (median of 3): "+(f.bench?f.bench.perSec.toFixed(1):"—")+
-        "M ops/sec → closest class <b>"+esc(b.cpu.name)+"</b> ("+b.cpu.cores+"C/"+b.cpu.threads+"T, boost "+
-        b.cpu.boost+" GHz, "+esc(b.cpu.socket)+"). Open the downloaded checker above and your real CPU replaces this guess automatically."};
+      s:"Speed test: "+(f.bench?f.bench.perSec.toFixed(1):"—")+"M ops/sec → closest class <b>"+esc(b.cpu.name)+"</b>. Checker gives the exact model."};
   const ramCard=ex2&&ex2.ramGB
     ?{pill:'<span class="pill ok">Exact — your report</span>',v:ex2.ramText||(ex2.ramGB+" GB"),
-      s:"Read from your report: <b>"+ex2.ramGB+" GB total</b>"+
+      s:"<b>"+ex2.ramGB+" GB total</b>"+
         (ex2.ramSticks?", <b>"+ex2.ramSticks+" stick"+(ex2.ramSticks>1?"s":"")+"</b>":"")+
         (ex2.ramType?", <b>"+esc(ex2.ramType)+"</b>":"")+
         (ex2.ramSpeed?", running at <b>"+ex2.ramSpeed+" MT/s</b>":"")+
-        (ex2.ramSticks===1?". One stick = single channel: adding a matching second stick is usually a free 10–30% FPS.":".")}
+        (ex2.ramSticks===1?". One stick = single channel — a second stick is usually +10–30% FPS.":".")}
     :f.devMem>=8
     ?{pill:'<span class="pill est">Partial</span>',v:b.ram+" GB used for analysis",
-      s:"Browser reports only “8 GB or more” (capped for privacy) — exact size, speed and stick count are blocked. "+b.ram+" GB is assumed; the checker above reads the real modules automatically."}
+      s:"Browser caps this at “8 GB or more”. "+b.ram+" GB assumed — checker reads the real modules."}
     :f.devMem>0
     ?{pill:'<span class="pill est">Partial</span>',v:"About "+f.devMem+" GB reported",
-      s:"Browser memory report is approximate and says nothing about speed or sticks. Analysis uses "+b.ram+" GB — run the checker above for the real modules."}
+      s:"Approximate. Analysis uses "+b.ram+" GB — checker reads the real modules."}
     :{pill:'<span class="pill no">Not exposed</span>',v:b.ram+" GB assumed",
-      s:"This browser does not report installed RAM at all. Analysis assumes "+b.ram+" GB — run the checker above for size, speed and sticks."};
+      s:"Not reported. "+b.ram+" GB assumed — checker reads size, speed, sticks."};
   const moboCard=ex2&&ex2.mobo
     ?{k:"Motherboard",pill:'<span class="pill ok">Exact — your report</span>',v:ex2.mobo,
-      s:"Read from your OS report (BaseBoard). No website can detect this by scanning — the browser blocks it — which is why the automatic checker above exists."+
+      s:"From your OS report."+
         (ex2.systemModel?" System: <b>"+esc(ex2.systemModel)+"</b>.":"")}
-    :{k:"Motherboard",pill:'<span class="pill no">Cannot be scanned</span>',v:"Not detectable by any website",
-      s:"Browsers give sites <b>no way</b> to read the motherboard — any site claiming to scan it is guessing. Open the downloaded checker above and come back: the board model is then read exactly from your own operating system, automatically."};
+    :{k:"Motherboard",pill:'<span class="pill no">Cannot be scanned</span>',v:"Run the checker to read it",
+      s:"Browsers block this — the checker reads it exactly."};
   const storageCard=ex2&&ex2.storage&&ex2.storage.length
     ?{k:"Storage",pill:'<span class="pill ok">Exact — your report</span>',v:ex2.storage.join("  ·  "),
-      s:"Every drive in your report. Analysis uses "+$("anStorageSel").selectedOptions[0].textContent+
-        ". "+(mobile?"":"This build wants a quality <b>"+psu.rec+" W</b> PSU (PSU model itself is printed on the unit — no software can read it).")}
-    :{k:"Storage · PSU",pill:'<span class="pill no">Cannot be scanned</span>',v:"Drive model not visible to websites",
-      s:"The checker above lists every drive model + size exactly, automatically. Analysis uses "+
-        $("anStorageSel").selectedOptions[0].textContent+" — change it below if you are on an HDD. "+
-        (mobile?"":"This build wants a quality <b>"+psu.rec+" W</b> PSU; the PSU model is only printed on the unit itself.")};
+      s:"Analysis uses "+$("anStorageSel").selectedOptions[0].textContent+"."+(mobile?"":" PSU wanted: <b>"+psu.rec+" W</b>.")}
+    :{k:"Storage · PSU",pill:'<span class="pill no">Cannot be scanned</span>',v:"Run the checker to read it",
+      s:"Analysis uses "+$("anStorageSel").selectedOptions[0].textContent+"."+(mobile?"":" PSU wanted: <b>"+psu.rec+" W</b>.")};
   const cards=[
     gpuCard,cpuCard,
     {k:"Memory (RAM)",pill:ramCard.pill,v:ramCard.v,s:ramCard.s},
@@ -5401,15 +5415,13 @@ function anParseExactText(text,sourceName){
        import is treated as the next client's report, so reports accumulate. */
     anBeginClientReport(startsNextClient);
     anState.exactImported=true;anAutoStep(3);$("anFinishBtn").hidden=true;
-    $("anAutoStatus").innerHTML="<b>Done — exact specs filled in automatically.</b> No commands, nothing uploaded. The full analysis below now uses your real parts.";
+    $("anAutoStatus").innerHTML="<b>Done — exact specs filled in.</b> Results below.";
     list.hidden=false;
     list.innerHTML=found.map(f=>'<li><span class="tick">✓</span><span>'+f+'</span></li>').join("");
-    status.innerHTML="<b>Exact specs gathered from "+esc(ex.source)+"</b> — "+found.length+
-      " item"+(found.length>1?"s":"")+" read exactly. Anything not in the report stays as scanned; the full analysis is below.";
+    status.innerHTML="<b>"+found.length+" exact item"+(found.length>1?"s":"")+" read</b> from "+esc(ex.source)+".";
   }else{
     list.hidden=true;
-    status.innerHTML="No CPU / GPU / RAM / motherboard / storage models found in that text. "+
-        "Run the automatic checker above (it gathers every field), or paste the complete dxdiag / msinfo32 text.";
+    status.innerHTML="No specs found in that text — run the checker above, or paste the full dxdiag text.";
   }
   anRender(found.length?"Exact specs imported":"Updated from pasted specs");
   if(found.length)$("analyzeSummary").scrollIntoView({behavior:"smooth",block:"start"});
@@ -5513,6 +5525,7 @@ renderMyGames();
 $("heroMyGamesBtn").addEventListener("click",()=>{
   const tab=document.querySelector('#tabBar button[data-tab="analyze"]');
   if(tab)tab.click();
+  $("myGamesDetails").open=true;
   $("myGamesCard").scrollIntoView({behavior:"smooth",block:"start"});
 });
 $("heroAnalyzeBtn").addEventListener("click",()=>{
@@ -5650,16 +5663,16 @@ $("anClearBtn").addEventListener("click",()=>{
   anState.awaitingNextClient=false;
   $("clientReportCard").hidden=true;$("clientReportSummary").innerHTML="";
   $("clientReportList").innerHTML="";$("catalogQueueBox").innerHTML="";
-  $("clientReportStatus").innerHTML="Reports stay in this tab until you download or copy them — nothing is sent automatically. Send the catalog update packet to the FrameForge maintainer so the missing exact models can be verified, added and pushed in the next catalog update. <b>Clear gathered specs</b> also wipes this queue.";
+  $("clientReportStatus").innerHTML="Nothing is sent automatically — download or copy only if you choose.";
   anAutoStep(0);$("anFinishBtn").hidden=true;
-  $("anAutoStatus").innerHTML="The checker is a small plain-text file you can open and read first if you like — it only lists hardware. After it runs, your specs are copied for you: just return to this tab and they fill in.";
+  $("anAutoStatus").innerHTML="After the checker runs, return here — specs fill in on their own.";
   $("analyzeResults").hidden=true;$("scanSteps").hidden=true;
   $("exactFound").hidden=true;$("exactFound").innerHTML="";
   $("anPaste").value="";$("anPasteStatus").hidden=true;
   $("analyzeBtnTxt").textContent="Allow & scan my PC";
-  $("permissionTitle").textContent="Your permission first — we only check your system specs, nothing else";
-  $("permissionText").innerHTML="Nothing has been scanned yet, and nothing will be until you press <b>Allow</b>. We only check system specs (the parts listed below) — no files, no browsing, no personal data, and <b>no upload</b>: results stay in this tab. The checker file also asks your permission before it reads anything, and it only lists hardware.";
-  $("analyzeStatus").innerHTML="Cleared — gathered specs, client reports and the catalog update queue are gone from this tab. Nothing was uploaded. Press <b>Allow &amp; scan my PC</b> to start again.";
+  $("permissionTitle").textContent="Your permission first";
+  $("permissionText").innerHTML="Nothing scans until you press <b>Allow</b>. The checker also asks before reading anything.";
+  $("analyzeStatus").innerHTML="Cleared. Press <b>Allow &amp; scan my PC</b> to start again.";
 });
 $("anLoadBtn").addEventListener("click",anLoadIntoBuilder);
 </script>
