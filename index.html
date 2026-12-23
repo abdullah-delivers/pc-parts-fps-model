@@ -433,6 +433,23 @@ nav.tabs button{padding:7px 10px;font-size:.93rem}
 .part-card.installed{border-color:var(--good);box-shadow:0 0 0 3px color-mix(in srgb,var(--good) 35%,transparent),var(--shadow)}
 .part-card .installed-tag{display:inline-block;margin:7px 0 0 6px;font-size:.7rem;font-weight:800;
   text-transform:uppercase;letter-spacing:.04em;padding:3px 9px;border-radius:99px;background:var(--good);color:#fff}
+/* Compatibility lock: checked part + lightly faded incompatible parts */
+.part-card{transition:opacity .25s,filter .25s,transform .22s cubic-bezier(.2,.8,.25,1),box-shadow .22s,border-color .22s}
+.part-card.faded{opacity:.36;filter:grayscale(.75)}
+.part-card.faded:hover{transform:none;border-color:var(--line);box-shadow:var(--shadow)}
+.part-card.faded:hover img.photo{transform:none}
+.part-card.checked{border-color:#e8930c;box-shadow:0 0 0 3px rgba(232,147,12,.5),var(--shadow)}
+.part-card .checked-tag{display:inline-block;margin:7px 0 0 6px;font-size:.7rem;font-weight:800;
+  text-transform:uppercase;letter-spacing:.04em;padding:3px 9px;border-radius:99px;background:#e8930c;color:#1a1200}
+.part-card .compat-reason{font-size:.8rem;color:var(--bad);font-weight:700;margin-top:6px;line-height:1.4}
+.picker-box .compat-bar{background:var(--pb-soft);border:1px solid var(--pb-soft-line);color:var(--pb-ink);
+  border-radius:14px;padding:12px 14px;margin:12px 0 4px;font-size:.93rem}
+.compat-chip{border:1px solid #e8930c;background:rgba(232,147,12,.18);color:inherit;border-radius:999px;
+  padding:5px 12px;font-weight:700;cursor:pointer;margin:6px 2px 0;min-height:36px}
+.compat-chip.clear{border-color:var(--pb-soft-line,var(--line));background:transparent}
+.tab-badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;
+  background:#e8930c;color:#1a1200;font-size:.75rem;font-weight:800;line-height:1}
+.tab-badge:empty{display:none}
 @keyframes perfFlash{0%{box-shadow:0 0 0 0 rgba(11,122,102,.55)}100%{box-shadow:0 0 0 22px rgba(11,122,102,0)}}
 #perfPanel.flash{animation:perfFlash .9s ease-out 2}
 
@@ -1112,7 +1129,7 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
 
   <div class="picker-box">
   <h2 id="pickerTitle"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v14M6 12l6 6 6-6"/></svg> Pick each component</h2>
-  <p class="lede">Tap a model — it installs into the PC above. Smallest → biggest.</p>
+  <p class="lede">Tap a model to <b>check + install</b> it — incompatible parts fade in every section. Tap it again to <b>uncheck</b>. Smallest → biggest.</p>
   <div class="card platform-lock" id="platformLockBar">
     <div>
       <h3>Step 1 — Choose your build: <span id="lockTitle">AMD</span></h3>
@@ -1131,6 +1148,7 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
     <div class="gen-strip" id="genStrip"></div>
   </details>
   <p class="note" id="pickStatus" aria-live="polite" style="display:none"></p>
+  <div class="compat-bar" id="compatBar" aria-live="polite" style="display:none"></div>
   <div class="toolbar">
     <label class="f">Era<select id="galleryEra"><option value="">All eras — older + modern</option><option value="older">Older / legacy only</option><option value="modern">Modern only</option></select></label>
     <label class="f">Series / generation<select id="gallerySeries"><option value="">All series</option></select></label>
@@ -2227,6 +2245,13 @@ MOTHERBOARDS.push(
 {name:"X99 Xeon Board",series:"Older Motherboard — Intel LGA2011-3",spec:"LGA2011-3 · DDR4 ECC · many cores, cheap used",goes:"Xeon E5-2680 v4 + DDR4 ECC",idx:52}
 );
 
+
+/* Mini-ITX boards (so Mini-ITX cases have compatible boards to show) */
+MOTHERBOARDS.push(
+{name:"B550I Mini-ITX class",series:"AM4 Motherboard",spec:"AM4 · Mini-ITX · DDR4 · PCIe 4.0 · M.2 NVMe · Wi-Fi",goes:"Ryzen 5 5600 / 7 5800X3D in a Mini-ITX case + DDR4",idx:82},
+{name:"B650I Mini-ITX class",series:"AM5 Motherboard",spec:"AM5 · Mini-ITX · DDR5 · PCIe 5.0 NVMe · Wi-Fi 6E",goes:"Ryzen 5 7600 / 7 7800X3D in a Mini-ITX case + DDR5",idx:88},
+{name:"B760I Mini-ITX class",series:"Intel LGA1700",spec:"LGA1700 · Mini-ITX · DDR5 · PCIe 4.0 · M.2 NVMe · Wi-Fi",goes:"i5-12400F / 13400F in a Mini-ITX case + DDR5",idx:82}
+);
 
 /* Intel generations completed: every generation 2nd-12th now has i3/i5/i7 (+i9 from 9th) */
 CPUS.push(
@@ -3711,6 +3736,320 @@ const picked={
 };
 if(picked.ram<0)picked.ram=0; if(picked.fan<0)picked.fan=0;
 let pickerType="cpu", selectedComp="cpu", galleryLimit=60;
+/* ---------- COMPATIBILITY LOCK ----------
+   Click a part to CHECK it: in its own section only its family stays full
+   (e.g. Intel 3rd Gen processors), everything else is lightly faded; in
+   every other section only compatible parts stay full (motherboard socket,
+   RAM type, storage interface, case size, cooler mount/wattage, PSU
+   wattage/form, GPU fit...). Click the checked part again to UNCHECK it
+   and everything is shown again. Faded cards cannot be installed — tapping
+   one explains why it does not fit the checked parts. */
+const checked={};
+const COMPAT_ORDER=["cpu","mobo","cooler","ram","gpu","ssd","psu","case","fan"];
+const COMPAT_LABEL={cpu:"Processor",mobo:"Motherboard",cooler:"Cooler",ram:"RAM",gpu:"GPU",ssd:"Storage",psu:"PSU",case:"Case",fan:"Fans"};
+const FF_NAME=["Laptop","Mini-ITX","Micro-ATX","ATX","E-ATX"];
+function chkPart(type){return checked[type]!=null?GALLERY_META[type].data[checked[type]]:null;}
+function anyChecked(){return Object.keys(checked).length>0;}
+function clearChecks(){Object.keys(checked).forEach(k=>delete checked[k]);}
+function moboSocket(p){const m=/(AM4|AM5|AM3\+|FM2\+|LGA\d+(?:-3| v2)?|BGA)/.exec(p.spec+" "+p.series);return m?m[1]:"";}
+function ddrTypes(str){return [...new Set(String(str).match(/DDR[2345]/g)||[])];}
+function moboRamTypes(p){return ddrTypes(p.spec);}
+function cpuMemTypes(p){return ddrTypes(String(p.mem).replace(/LPDDR/g,""));}
+function isLaptopCpu(p){return /soldered|laptop/i.test(p.socket+" "+p.series+" "+p.name);}
+function isLaptopBoard(p){return /laptop/i.test(p.series);}
+function moboFF(p){return isLaptopBoard(p)?0:(/Mini-ITX|\bITX\b/.test(p.name+" "+p.spec)?1:(/M Board|M DS3H/.test(p.name)?2:3));}
+function moboSlots(p){return moboFF(p)===1||/^(H61M|B75M|H81M|H110M|A320M)/.test(p.name)?2:4;}
+function ramSticks(kit){const m=/\((\d)×/.exec(kit.name);return m?+m[1]:2;}
+function moboNvme(p){return /M\.2|NVMe/.test(p.spec)||["AM4","AM5","LGA1700","LGA1851","LGA1151 v2"].includes(moboSocket(p))||isLaptopBoard(p);}
+function boardsForSocket(socket){return MOTHERBOARDS.filter(b=>moboSocket(b)===socket);}
+function ramCapFor(socket){return {"LGA775":8,"LGA1155":32,"LGA1150":32,"AM3+":32,"FM2+":64,"LGA1151":64,"LGA1151 v2":64,"LGA1200":128,"AM4":128,"AM5":192,"LGA1700":192,"LGA1851":192,"LGA2011-3":256}[socket]||128;}
+function psuForm(p){return /SFX/.test(p.name+" "+p.series)?"SFX":(/OEM|Proprietary/.test(p.name+" "+p.series+" "+p.modular)?"OEM":"ATX");}
+function psuAtx3(p){const t=p.name+" "+p.series+" "+p.modular;return /ATX 3/.test(t)&&!/pre-ATX/.test(t);}
+function caseAttrs(p){
+  const str=(p.name+" "+p.spec).toLowerCase();
+  let maxFF=3;
+  if(/e-atx/.test(str))maxFF=4; else if(/matx|micro-atx/.test(str))maxFF=2;
+  else if(/atx board/.test(str))maxFF=3; else if(/itx/.test(str))maxFF=1;
+  const gl=/gpu up to (\d+) mm/.exec(str), aio=/(\d+) mm aio/.exec(str);
+  const slim=/slim desktop|htpc|sandwich/.test(str);
+  return {maxFF,slim,
+    gpuLen:gl?+gl[1]:(slim?170:maxFF===1?300:maxFF===2?330:400),
+    lowProfileOnly:/low-profile gpu only/.test(str),
+    aio:aio?+aio[1]:(slim?0:maxFF===2?240:360),
+    psuForms:slim?["SFX","OEM"]:((/sfx/.test(str)&&!/atx psu/.test(str))?["SFX"]:["ATX","SFX"]),
+    hddBay:!(maxFF===1||slim),
+    fanSizes:/legacy/.test(str)?[80,92,120]:slim?[80,92]:maxFF===1?[120]:maxFF===2?[120,140]
+      :[120,140].concat(/full tower|showcase|dual-chamber/.test(str)?[200]:[])};
+}
+function gpuLen(p){
+  if(p.igpu||/laptop/i.test(p.name))return 0;
+  if(/GT 710|GT 1030|GTX 1650(?! Super)|RX 6400/.test(p.name))return 170;
+  return p.tdp>=400?335:p.tdp>=320?325:p.tdp>=250?305:p.tdp>=200?285:p.tdp>=150?265:240;
+}
+function coolerAttrs(p){
+  const watts=[...p.spec.matchAll(/(\d+)\s*W/g)].map(m=>+m[1]);
+  const aio=/(\d+) mm AIO/.exec(p.name);
+  let sockets;
+  if(/Legacy Stock/.test(p.name))sockets=["LGA775","LGA1155","LGA1150","LGA1151","LGA1200"];
+  else if(/Legacy Tower/.test(p.name))sockets=["LGA775","LGA1155","LGA1150","LGA1151","LGA1151 v2","LGA1200","AM3+","AM4","LGA2011-3"];
+  else if(/Server/.test(p.name))sockets=["LGA2011-3","LGA1700","LGA1851"];
+  else if(/Custom Water/.test(p.name))sockets=null;
+  else sockets=["AM4","AM5","LGA1155","LGA1150","LGA1151","LGA1151 v2","LGA1200","LGA1700","LGA1851"];
+  return {watt:watts.length?Math.max(...watts):150,
+    aio:aio?+aio[1]:(/Custom Water/.test(p.name)?240:0),
+    height:/Low-Profile|Passive|Stock|Server/.test(p.name)?"low":(/Dual-Tower|Flagship/.test(p.name)?"tall":"tower"),
+    sockets};
+}
+function familyOf(type,p){
+  if(type==="cpu"){
+    if(/laptop/i.test(p.name))return "Laptop CPU";
+    const g=intelGen(p); if(g)return "Intel "+g+(g===2?"nd":g===3?"rd":"th")+" Gen";
+    if(/Core Ultra/.test(p.series))return "Core Ultra";
+    if(/Xeon/.test(p.name))return "Xeon";
+    const r=/Ryzen [3579] (\d)/.exec(p.name); if(r)return "Ryzen "+r[1]+"000 series";
+    return p.series.replace(/^Older CPU — /,"");
+  }
+  if(type==="mobo")return (moboSocket(p)||"Laptop")+" board";
+  if(type==="ram")return p.type+" RAM";
+  if(type==="gpu"||type==="ssd")return p.series;
+  if(type==="psu")return psuForm(p)+" PSU";
+  if(type==="case")return FF_NAME[caseAttrs(p).maxFF]+" case";
+  if(type==="cooler")return /AIO|Water/.test(p.name)?"Liquid cooler"
+    :(/Low-Profile|Passive|Server|Stock/.test(p.name)?"Low-profile / stock cooler":"Air tower cooler");
+  if(type==="fan")return p.size+" mm fan";
+  return p.series;
+}
+function igpuMatches(cpu,gpu){return !!cpu.igpu&&cpu.igpu!=="None"&&gpu.name.toLowerCase().includes(cpu.igpu.toLowerCase());}
+function legacySocket(s){return ["LGA775","LGA1155","AM3+","FM2+"].includes(s);}
+function modernGpu(p){return /RTX 40|RTX 50|Radeon RX 7000|Radeon RX 9000|Intel Arc/.test(p.series);}
+function psuNeedW(cpuTdp,gpuTdp){return Math.ceil((cpuTdp+gpuTdp+60)*1.25/50)*50;}
+function cpuModelToken(p){const m=/[A-Za-z]+\d+-\w+/.exec(p.name);return m?m[0]:"";}
+function coolerFitsCpu(cooler,cpu){
+  const a=coolerAttrs(cooler);
+  if(isLaptopCpu(cpu))return "laptop CPU is soldered — no desktop cooler";
+  if(a.sockets&&!a.sockets.includes(cpu.socket))return "no "+cpu.socket+" mounting kit for the checked CPU";
+  if(a.watt<cpu.tdp)return a.watt+" W class cooler — too weak for the checked "+cpu.tdp+" W CPU";
+  return "";
+}
+function coolerCaseReason(cooler,kase){
+  const c=coolerAttrs(cooler),a=caseAttrs(kase);
+  if(/Server/.test(cooler.name)&&!/rackmount/i.test(kase.name))return "server cooler only fits a rackmount case";
+  if(c.aio&&c.aio>a.aio)return c.aio+" mm radiator does not fit this case"+(a.aio?" (max "+a.aio+" mm AIO)":" (no AIO mount)");
+  if(c.height==="tall"&&a.maxFF<2)return "tall dual-tower cooler does not fit this small case";
+  if(c.height==="tower"&&a.slim)return "tower cooler is too tall for this slim case";
+  return "";
+}
+function gpuCpuReason(g,cpu){
+  if(g.igpu)return igpuMatches(cpu,g)?""
+    :"integrated graphics — only a CPU with "+g.name.replace(/ \(integrated\)/,"")+" built in can use it";
+  if(/laptop/i.test(g.name))return isLaptopCpu(cpu)?"":"laptop GPU — soldered inside a laptop, not a desktop card";
+  if(isLaptopCpu(cpu))return "checked CPU is a laptop chip — no slot for a desktop graphics card";
+  if(legacySocket(cpu.socket)&&modernGpu(g))return "needs a UEFI motherboard — legacy "+cpu.socket+" boards may not display with this card";
+  return "";
+}
+function compatReason(type,p){
+  const own=chkPart(type);
+  if(own===p)return "";
+  if(own&&familyOf(type,own)!==familyOf(type,p))
+    return "Different family ("+familyOf(type,p)+") — click the checked "+own.name+" again to uncheck it, then choose freely";
+  const cpu=chkPart("cpu"),mobo=chkPart("mobo"),ram=chkPart("ram"),gpu=chkPart("gpu"),
+        ssd=chkPart("ssd"),psu=chkPart("psu"),kase=chkPart("case"),cooler=chkPart("cooler"),fan=chkPart("fan");
+  const laptopPlatform=!!((cpu&&isLaptopCpu(cpu))||(mobo&&isLaptopBoard(mobo)));
+  if(type==="cpu"){
+    if(mobo){
+      if(isLaptopBoard(mobo)){if(!mobo.spec.includes(cpuModelToken(p)))return "checked board is a soldered laptop board — only its own CPU fits";}
+      else if(isLaptopCpu(p))return "soldered laptop CPU — cannot go in the checked desktop board";
+      else if(p.socket!==moboSocket(mobo))return "needs a "+p.socket+" board — checked board is "+moboSocket(mobo);
+    }
+    if(ram){
+      if(!cpuMemTypes(p).includes(ram.type))return "supports "+p.mem+" — checked RAM is "+ram.type;
+      if(ram.cap>ramCapFor(p.socket))return "this platform supports max "+ramCapFor(p.socket)+" GB RAM";
+    }
+    if(gpu){const r=gpuCpuReason(gpu,p);if(r)return r;}
+    if(cooler){const r=coolerFitsCpu(cooler,p);if(r)return r;}
+    if(psu){const need=psuNeedW(p.tdp,gpu?gpu.tdp:75);
+      if(psu.watt<need)return "checked PSU ("+psu.watt+" W) is too weak for this CPU + graphics card (needs "+need+" W+)";}
+    if(kase){
+      if(isLaptopCpu(p))return "laptop CPU — no desktop case";
+      const ffs=boardsForSocket(p.socket).map(moboFF);
+      if(ffs.length&&Math.min(...ffs)>caseAttrs(kase).maxFF)return "no "+p.socket+" board in the catalog fits the checked case";
+    }
+    if(ssd&&ssd.iface.startsWith("PCIe")&&!isLaptopCpu(p)){
+      const bs=boardsForSocket(p.socket);
+      if(bs.length&&!bs.some(moboNvme))return p.socket+" boards have no M.2 slot for the checked NVMe drive";
+    }
+    return "";
+  }
+  if(type==="mobo"){
+    if(cpu){
+      if(isLaptopCpu(cpu)){if(!(isLaptopBoard(p)&&p.spec.includes(cpuModelToken(cpu))))return "checked CPU is soldered — only its own laptop board fits";}
+      else if(isLaptopBoard(p))return "laptop board — checked CPU is a desktop "+cpu.socket+" chip";
+      else if(moboSocket(p)!==cpu.socket)return "checked CPU needs "+cpu.socket+" — this board is "+moboSocket(p);
+    }
+    if(ram){
+      if(!moboRamTypes(p).includes(ram.type))return "takes "+moboRamTypes(p).join("/")+" RAM — checked kit is "+ram.type;
+      if(ram.cap>ramCapFor(moboSocket(p)))return "this board supports max "+ramCapFor(moboSocket(p))+" GB RAM";
+      if(ramSticks(ram)>moboSlots(p))return "checked kit is "+ramSticks(ram)+" sticks — this board has "+moboSlots(p)+" RAM slots";
+    }
+    if(kase){
+      if(isLaptopBoard(p))return "laptop board — no desktop case";
+      if(moboFF(p)>caseAttrs(kase).maxFF)return FF_NAME[moboFF(p)]+" board does not fit the checked case";
+    }
+    if(ssd){
+      if(ssd.iface.startsWith("PCIe")&&!moboNvme(p))return "no M.2 slot — checked drive is NVMe";
+      if(!ssd.iface.startsWith("PCIe")&&isLaptopBoard(p))return "laptop board — no SATA drive bay";
+    }
+    if(gpu&&!gpu.igpu){
+      if(/laptop/i.test(gpu.name)&&!isLaptopBoard(p))return "checked GPU is a laptop GPU — no desktop board";
+      if(isLaptopBoard(p)&&!/laptop/i.test(gpu.name))return "laptop board — no slot for a desktop graphics card";
+      if(legacySocket(moboSocket(p))&&modernGpu(gpu))return "legacy board may not display with the checked modern graphics card (UEFI needed)";
+    }
+    if(cooler){
+      if(isLaptopBoard(p))return "laptop board — no desktop cooler";
+      const a=coolerAttrs(cooler);
+      if(a.sockets&&!a.sockets.includes(moboSocket(p)))return "checked cooler has no "+moboSocket(p)+" mounting kit";
+    }
+    if(psu&&isLaptopBoard(p))return "laptop board — uses a laptop power adapter, not a desktop PSU";
+    if(fan&&isLaptopBoard(p))return "laptop board — no desktop case-fan headers";
+    return "";
+  }
+  if(type==="ram"){
+    if(cpu){
+      if(!cpuMemTypes(cpu).includes(p.type))return "checked CPU supports "+cpu.mem+" — this kit is "+p.type;
+      if(p.cap>ramCapFor(cpu.socket))return "checked CPU platform supports max "+ramCapFor(cpu.socket)+" GB";
+    }
+    if(mobo){
+      if(!moboRamTypes(mobo).includes(p.type))return "checked board takes "+moboRamTypes(mobo).join("/")+" — this kit is "+p.type;
+      if(p.cap>ramCapFor(moboSocket(mobo)))return "checked board supports max "+ramCapFor(moboSocket(mobo))+" GB";
+      if(ramSticks(p)>moboSlots(mobo))return "this kit is "+ramSticks(p)+" sticks — checked board has "+moboSlots(mobo)+" RAM slots";
+    }
+    return "";
+  }
+  if(type==="gpu"){
+    if(cpu){const r=gpuCpuReason(p,cpu);if(r)return r;}
+    else if(mobo&&!p.igpu){
+      if(/laptop/i.test(p.name)&&!isLaptopBoard(mobo))return "laptop GPU — soldered inside a laptop, not a desktop card";
+      if(isLaptopBoard(mobo)&&!/laptop/i.test(p.name))return "checked laptop board has no slot for a desktop graphics card";
+      if(legacySocket(moboSocket(mobo))&&modernGpu(p))return "needs a UEFI motherboard — the checked legacy board may not display with this card";
+    }
+    if(psu&&!p.igpu){
+      const need=psuNeedW(cpu?cpu.tdp:95,p.tdp);
+      if(psu.watt<need)return "checked PSU is "+psu.watt+" W — this card needs "+need+" W+";
+      if(p.tdp>=400&&!psuAtx3(psu))return "needs an ATX 3.x PSU with 12V-2x6 connector";
+    }
+    if(kase&&!p.igpu){
+      if(/laptop/i.test(p.name))return "laptop GPU — no desktop case";
+      const a=caseAttrs(kase);
+      if(a.lowProfileOnly&&gpuLen(p)>170)return "checked case takes low-profile cards only";
+      if(gpuLen(p)>a.gpuLen)return "card is ~"+gpuLen(p)+" mm — checked case fits GPU up to "+a.gpuLen+" mm";
+    }
+    return "";
+  }
+  if(type==="ssd"){
+    const nvme=p.iface.startsWith("PCIe");
+    if(mobo){
+      if(nvme&&!moboNvme(mobo))return "checked board has no M.2 slot — use a SATA drive";
+      if(!nvme&&isLaptopBoard(mobo))return "checked laptop board has no SATA bay — use NVMe";
+    }else if(cpu&&nvme&&!isLaptopCpu(cpu)){
+      const bs=boardsForSocket(cpu.socket);
+      if(bs.length&&!bs.some(moboNvme))return "checked CPU's "+cpu.socket+" boards have no M.2 slot — use a SATA drive";
+    }
+    if(kase&&/HDD/.test(p.name)&&!caseAttrs(kase).hddBay)return "checked case has no 3.5-inch HDD bay — use an SSD";
+    return "";
+  }
+  if(type==="psu"){
+    if(laptopPlatform)return "laptop platform — uses a power adapter, not a desktop PSU";
+    if(cpu||gpu){
+      const need=psuNeedW(cpu?cpu.tdp:95,gpu?gpu.tdp:75);
+      if(p.watt<need)return "too weak — checked parts need "+need+" W+ (this is "+p.watt+" W)";
+      if(gpu&&gpu.tdp>=400&&!psuAtx3(p))return "checked graphics card needs an ATX 3.x PSU with 12V-2x6 connector";
+    }
+    if(kase&&!caseAttrs(kase).psuForms.includes(psuForm(p)))
+      return psuForm(p)+" PSU does not fit the checked case ("+caseAttrs(kase).psuForms.join("/")+" only)";
+    if(mobo&&psuForm(p)==="OEM"&&moboFF(mobo)>=3)return "OEM SFF power supply only fits slim office cases, not an ATX board build";
+    return "";
+  }
+  if(type==="case"){
+    if(laptopPlatform)return "laptop platform — no desktop case";
+    const a=caseAttrs(p);
+    if(mobo&&moboFF(mobo)>a.maxFF)return "checked board is "+FF_NAME[moboFF(mobo)]+" — this case fits up to "+FF_NAME[a.maxFF];
+    if(cpu&&!mobo){
+      const ffs=boardsForSocket(cpu.socket).map(moboFF);
+      if(ffs.length&&Math.min(...ffs)>a.maxFF)return "no "+cpu.socket+" board in the catalog fits this case";
+    }
+    if(psu&&!a.psuForms.includes(psuForm(psu)))return "checked "+psuForm(psu)+" PSU does not fit this case";
+    if(gpu&&!gpu.igpu){
+      if(/laptop/i.test(gpu.name))return "checked GPU is a laptop GPU";
+      if(a.lowProfileOnly&&gpuLen(gpu)>170)return "checked graphics card is full-height — this case is low-profile only";
+      if(gpuLen(gpu)>a.gpuLen)return "checked graphics card (~"+gpuLen(gpu)+" mm) is too long — this case fits up to "+a.gpuLen+" mm";
+    }
+    if(cooler){const r=coolerCaseReason(cooler,p);if(r)return r;}
+    if(fan&&fan.size>60&&!a.fanSizes.includes(fan.size))return "checked "+fan.size+" mm fan has no mount in this case";
+    if(ssd&&/HDD/.test(ssd.name)&&!a.hddBay)return "no 3.5-inch HDD bay for the checked hard drive";
+    return "";
+  }
+  if(type==="cooler"){
+    if(laptopPlatform)return "laptop platform — no desktop cooler";
+    if(cpu){const r=coolerFitsCpu(p,cpu);if(r)return r;}
+    else if(mobo){
+      const a=coolerAttrs(p);
+      if(a.sockets&&!a.sockets.includes(moboSocket(mobo)))return "no "+moboSocket(mobo)+" mounting kit for the checked board";
+    }
+    if(kase){const r=coolerCaseReason(p,kase);if(r)return r;}
+    return "";
+  }
+  if(type==="fan"){
+    if(laptopPlatform)return "laptop platform — no desktop case fans";
+    if(kase&&p.size>60&&!caseAttrs(kase).fanSizes.includes(p.size))
+      return p.size+" mm fan has no mount in the checked case ("+caseAttrs(kase).fanSizes.join("/")+" mm mounts)";
+    return "";
+  }
+  return "";
+}
+function compatVerdict(type,p){const r=compatReason(type,p);return {ok:!r,reason:r,family:r.startsWith("Different family")};}
+function compatibleCount(type){
+  return GALLERY_META[type].data.filter(p=>platformAllows(type,p)&&compatVerdict(type,p).ok).length;
+}
+function showPickStatus(html){const st=$("pickStatus");if(st){st.style.display="";st.innerHTML=html;}}
+function uncheckPart(type){
+  const p=chkPart(type); if(!p)return;
+  delete checked[type];
+  renderGallery();
+  showPickStatus("Unchecked <b>"+esc(p.name)+"</b> — "+(anyChecked()
+    ?"the remaining checked parts still restrict the lists."
+    :"all parts are shown again. Click any part to check it."));
+}
+function checkedStatus(type,p){
+  const counts=COMPAT_ORDER.filter(t=>t!==type)
+    .map(t=>COMPAT_LABEL[t]+" "+compatibleCount(t)).join(" · ");
+  return "✓ Checked <b>"+esc(p.name)+"</b> ("+esc(familyOf(type,p))+") and installed it in your PC. "
+    +"Compatible now: "+counts+". Incompatible parts are faded in every section — click <b>"
+    +esc(p.name)+"</b> again to uncheck it.";
+}
+function renderCompatBar(){
+  const bar=$("compatBar"); if(!bar)return;
+  const types=Object.keys(checked);
+  document.querySelectorAll("[data-badge]").forEach(b=>{
+    const t=b.dataset.badge;
+    b.textContent=checked[t]!=null?"✓":(types.length?compatibleCount(t):"");
+    b.title=checked[t]!=null?"Checked — click the part again to uncheck"
+      :(types.length?compatibleCount(t)+" compatible models":"");
+  });
+  if(!types.length){bar.style.display="none";bar.innerHTML="";return;}
+  bar.style.display="";
+  bar.innerHTML="<b>Compatibility lock on</b> — parts outside the checked family, and incompatible parts, are faded in every section. "
+    +"Click a checked part again to uncheck it.<br>"
+    +types.map(t=>{const p=chkPart(t);
+      return '<button type="button" class="compat-chip" data-uncheck="'+t+'" title="Uncheck '+esc(p.name)+'">✓ '
+        +esc(p.name)+' <span aria-hidden="true">×</span></button>';}).join(" ")
+    +' <button type="button" class="compat-chip clear" id="clearChecksBtn">Clear all</button>';
+  bar.querySelectorAll("[data-uncheck]").forEach(b=>b.addEventListener("click",()=>uncheckPart(b.dataset.uncheck)));
+  $("clearChecksBtn").addEventListener("click",()=>{
+    clearChecks();renderGallery();
+    showPickStatus("All checks cleared — every part is shown again. Click any part to check it and lock compatibility.");
+  });
+}
+
 
 function zoneData(){
   const b=build();
@@ -3924,7 +4263,7 @@ function renderGallery(){
   const sort=$("gallerySort").value;
   const type=pickerType,meta=GALLERY_META[type];
   let html="",shown=0;
-  const items=meta.data.map((p,i)=>({p,i})).filter(({p})=>{
+  const items=meta.data.map((p,i)=>({p,i,v:compatVerdict(type,p)})).filter(({p})=>{
       if(!platformAllows(type,p))return false; /* platform lock: other brand never shown */
       if(ser&&p.series!==ser)return false;
       if(era==="older"&&!isOlder(p))return false;
@@ -3934,28 +4273,33 @@ function renderGallery(){
       return true;
   });
   items.sort((a,b)=>{
+    if(anyChecked()&&a.v.ok!==b.v.ok)return a.v.ok?-1:1; /* compatible first, faded after */
     if(sort==="name")return a.p.name.localeCompare(b.p.name);
     if(sort==="perf-asc")return a.p.idx-b.p.idx||sizeScore(type,a.p)-sizeScore(type,b.p);
     if(sort==="perf-desc")return b.p.idx-a.p.idx||sizeScore(type,b.p)-sizeScore(type,a.p);
     if(sort==="size-desc")return sizeScore(type,b.p)-sizeScore(type,a.p)||b.p.idx-a.p.idx;
     return sizeScore(type,a.p)-sizeScore(type,b.p)||a.p.idx-b.p.idx; /* size-asc: smallest first (default) */
   });
-  items.forEach(({p,i})=>{
+  items.forEach(({p,i,v})=>{
       shown++;
       if(shown>galleryLimit)return;
-      const installed=picked[type]===i;
-      html+=`<button type="button" class="part-card${installed?" installed":""}" data-type="${type}" data-idx="${i}" aria-pressed="${installed}">
+      const installed=picked[type]===i, isChecked=checked[type]===i;
+      html+=`<button type="button" class="part-card${installed?" installed":""}${isChecked?" checked":""}${v.ok?"":" faded"}" data-type="${type}" data-idx="${i}" aria-pressed="${isChecked}" aria-disabled="${!v.ok}"${v.ok?"":' title="'+(v.family?"":"Not compatible: ")+esc(v.reason)+'"'}>
         <img class="photo" src="${photoFor(type,p)}" alt="Real product photo — ${esc(p.name)}" loading="lazy" decoding="async">
         <div class="photo-cap">${ico("camera")}Real product photo — ${esc(p.series)}</div>
-        <span class="series">${esc(p.series)}</span>${isOlder(p)?'<span class="era-badge">Older generation</span>':""}${installed?'<span class="installed-tag">'+ico("check")+' In your PC</span>':""}
+        <span class="series">${esc(p.series)}</span>${isOlder(p)?'<span class="era-badge">Older generation</span>':""}${isChecked?'<span class="checked-tag">✓ Checked — tap again to uncheck</span>':(installed?'<span class="installed-tag">'+ico("check")+' In your PC</span>':"")}
         <div class="pn">${esc(p.name)}</div>
         <div class="ps">${esc(meta.spec(p))} · ${idxLabel(type,p)}</div>
-        <div class="pw">${ico("arrow-right")} ${esc(meta.goes(p))}</div>
+        ${v.ok?'<div class="pw">'+ico("arrow-right")+" "+esc(meta.goes(p))+"</div>"
+              :'<div class="compat-reason">'+(v.family?"◐ ":"✕ Not compatible: ")+esc(v.reason)+"</div>"}
       </button>`;
   });
   $("gallery").innerHTML=html||'<p class="note">No models match that search.</p>';
+  const compatN=items.filter(x=>x.v.ok).length;
   $("galleryCount").innerHTML=shown?
-    "Showing "+Math.min(galleryLimit,shown)+" of "+shown+" "+meta.label+" models · ordered "+({ "size-asc":"smallest → biggest","size-desc":"biggest → smallest","perf-asc":"lowest → highest performance","perf-desc":"highest → lowest performance","name":"A → Z" }[sort]||"smallest → biggest")+((type==="cpu"||type==="mobo")?" · your build: "+platformLabel():"")+" — tap a card to install it in the 2D PC above.":"";
+    "Showing "+Math.min(galleryLimit,shown)+" of "+shown+" "+meta.label+" models · ordered "+({ "size-asc":"smallest → biggest","size-desc":"biggest → smallest","perf-asc":"lowest → highest performance","perf-desc":"highest → lowest performance","name":"A → Z" }[sort]||"smallest → biggest")+((type==="cpu"||type==="mobo")?" · your build: "+platformLabel():"")
+    +(anyChecked()?" · <b>"+compatN+" compatible</b>, "+(shown-compatN)+" faded (different family / incompatible) — compatible first.":" — tap a card to check + install it; tap it again to uncheck."):"";
+  renderCompatBar();
   const more=$("galleryMore");
   more.style.display=shown>galleryLimit?"":"none";
   more.textContent="Show more models ("+Math.min(galleryLimit,shown)+" of "+shown+" shown)";
@@ -3976,7 +4320,7 @@ function setPickerType(type){
    graphics → storage → power → case → fans */
 const PICKER_ORDER=["cpu","mobo","cooler","ram","gpu","ssd","psu","case","fan"];
 $("pickerTabs").innerHTML=PICKER_ORDER.map((type,i)=>
-  `<button type="button" data-type="${type}" aria-label="Step ${i+1}: ${GALLERY_META[type].label}"><span class="seq-num" aria-hidden="true">${i+1}.</span>${compIcon(TYPE_TO_COMP[type])}${GALLERY_META[type].label}</button>`).join("");
+  `<button type="button" data-type="${type}" aria-label="Step ${i+1}: ${GALLERY_META[type].label}"><span class="seq-num" aria-hidden="true">${i+1}.</span>${compIcon(TYPE_TO_COMP[type])}${GALLERY_META[type].label}<span class="tab-badge" data-badge="${type}"></span></button>`).join("");
 $("pickerTabs").addEventListener("click",e=>{
   const btn=e.target.closest("button[data-type]");if(!btn)return;
   selectedComp=TYPE_TO_COMP[btn.dataset.type];
@@ -3985,6 +4329,17 @@ $("pickerTabs").addEventListener("click",e=>{
 $("gallery").addEventListener("click",e=>{
   const card=e.target.closest(".part-card");if(!card)return;
   const type=card.dataset.type,i=+card.dataset.idx;
+  const part=GALLERY_META[type].data[i];
+  if(checked[type]===i){uncheckPart(type);return;} /* click checked part again = uncheck */
+  const verdict=compatVerdict(type,part);
+  if(!verdict.ok){
+    showPickStatus(verdict.family
+      ?"◐ <b>"+esc(part.name)+"</b> is faded: "+esc(verdict.reason)+"."
+      :"✕ <b>"+esc(part.name)+"</b> is faded because it is not compatible: "+esc(verdict.reason)
+        +". Uncheck the checked part first if you want to choose it.");
+    return;
+  }
+  checked[type]=i;
   picked[type]=i;
   if(type==="cpu")$("cpuSel").value=i;
   else if(type==="gpu")$("gpuSel").value=i;
@@ -3997,9 +4352,7 @@ $("gallery").addEventListener("click",e=>{
   selectedComp=TYPE_TO_COMP[type];
   renderFps();renderSettings();
   refreshBuilder(selectedComp);renderGallery();
-  const st=$("pickStatus");
-  st.style.display="";
-  st.innerHTML=ico("check","good")+" Installed <b>"+esc(GALLERY_META[type].data[i].name)+"</b> in your PC above — performance updated. Pick the next component, or press <b>Check Performance</b>.";
+  showPickStatus(checkedStatus(type,part));
 });
 ["gallerySearch","gallerySeries","galleryEra","gallerySort"].forEach(id=>$(id).addEventListener("input",()=>{galleryLimit=60;renderGallery();}));
 $("galleryMore").addEventListener("click",()=>{galleryLimit+=60;renderGallery();});
@@ -4068,8 +4421,10 @@ function setPlatformLock(next){
   if(next===platformLock){updateLockUI();return;}
   platformMemory[platformLock]={cpu:picked.cpu,mobo:picked.mobo};
   platformLock=next;
+  clearChecks(); /* checked parts belonged to the other platform */
   picked.cpu=platformMemory[next].cpu;
   picked.mobo=platformMemory[next].mobo;
+  checked.cpu=picked.cpu; /* the installed processor is checked: incompatible parts fade */
   /* RAM must match the new platform's board/CPU — swap kit if it no longer fits */
   const cpu=CPUS[picked.cpu],mobo=MOTHERBOARDS[picked.mobo],ram=RAMKITS[picked.ram];
   const moboRam=(/(DDR[2345])/.exec(mobo.spec)||[])[1];
@@ -4089,7 +4444,7 @@ function setPlatformLock(next){
   st.style.display="";
   st.innerHTML="<b>"+platformLabel()+" chosen.</b> Your PC now uses <b>"+esc(cpu.name)+"</b> + <b>"+esc(mobo.name)+"</b>"+
     (platformLock==="intel"?" — Intel Core/Xeon processors and Intel boards are shown everywhere now.":" — AMD processors and AMD boards are shown everywhere now.")+
-    " Performance and compatibility updated above.";
+    " <b>"+esc(cpu.name)+"</b> is checked, so incompatible parts are faded — click it again to uncheck and choose another family/generation.";
 }
 $("lockAmd").addEventListener("click",()=>setPlatformLock("amd"));
 $("lockIntel").addEventListener("click",()=>setPlatformLock("intel"));
@@ -4099,11 +4454,16 @@ $("fpsLockIntel").addEventListener("click",()=>setPlatformLock("intel"));
 /* FPS Lab changes flow back into the 2D PC */
 ["cpuSel","gpuSel","ramRange","ramCfg","ramSpeed","storageSel","resSel","presetSel","upSel"].forEach(id=>{
   $(id).addEventListener("input",()=>{
+    let dropped=false;
+    if(checked.cpu!=null&&+$("cpuSel").value!==checked.cpu){checked.cpu=+$("cpuSel").value;dropped=true;}
+    if(checked.gpu!=null&&+$("gpuSel").value!==checked.gpu){checked.gpu=+$("gpuSel").value;dropped=true;}
     picked.cpu=+$("cpuSel").value;picked.gpu=+$("gpuSel").value;
     refreshBuilder();
+    if(dropped)renderGallery();
   });
 });
 
+checked.cpu=picked.cpu; /* installed processor starts checked: incompatible parts are faded on load */
 setPickerType("cpu");
 updateLockUI();
 renderAssembly();refreshBuilder();
@@ -5437,10 +5797,11 @@ function anParsePaste(){
   anParseExactText($("anPaste").value||"","pasted text");
 }
 function anLoadIntoBuilder(){
+  clearChecks();
   const cpuIdx=+$("anCpuSel").value,gpuIdx=+$("anGpuSel").value;
   const brand=cpuBrand(CPUS[cpuIdx]);
   if(brand!==platformLock)setPlatformLock(brand);
-  picked.cpu=cpuIdx;picked.gpu=gpuIdx;
+  picked.cpu=cpuIdx;picked.gpu=gpuIdx;checked.cpu=cpuIdx; /* scanned processor is checked */
   $("cpuSel").innerHTML=groupedOptions(CPUS,p=>platformAllows("cpu",p));
   $("cpuSel").value=cpuIdx;$("gpuSel").value=gpuIdx;
   /* Motherboard that fits this CPU socket, RAM kit + drive matching the scan */
