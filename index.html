@@ -4,7 +4,13 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:," />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22ffg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffb547%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e0410b%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M32%203%2057%2017.5v29L32%2061%207%2046.5v-29z%22%20fill%3D%22%2315101c%22%20stroke%3D%22url%28%23ffg%29%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22/%3E%3Cg%20fill%3D%22url%28%23ffg%29%22%3E%3Cpath%20id%3D%22b%22%20d%3D%22M32%2029c-3-7%200-14%208-14%202%207-1%2012-6%2015z%22/%3E%3Cuse%20href%3D%22%23b%22%20transform%3D%22rotate%28120%2032%2032%29%22/%3E%3Cuse%20href%3D%22%23b%22%20transform%3D%22rotate%28240%2032%2032%29%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%224%22%20fill%3D%22%2337d6ff%22/%3E%3C/svg%3E" />
+<meta name="description" content="FrameForge: build a PC, check part compatibility and estimate game FPS for desktops and laptops." />
+<meta property="og:title" content="FrameForge — PC Builder &amp; Game FPS Lab" />
+<meta property="og:description" content="FrameForge: build a PC, check part compatibility and estimate game FPS for desktops and laptops." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://abdullah-delivers.github.io/pc-parts-fps-model/" />
+<meta name="theme-color" content="#0c0b10" />
 <title>FrameForge — PC Builder &amp; Game FPS Lab</title>
 <script>
 /* Product photos are EMBEDDED in this file (window.PHOTO_DATA, further
@@ -30,17 +36,17 @@ window.photoSrc=function(key){
     var esc=function(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");};
     var svg="<svg xmlns='http://www.w3.org/2000/svg' width='640' height='400'>"+
       "<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>"+
-      "<stop offset='0' stop-color='#0d2b26'/><stop offset='1' stop-color='#14532d'/></linearGradient></defs>"+
+      "<stop offset='0' stop-color='#1b1524'/><stop offset='1' stop-color='#4a2018'/></linearGradient></defs>"+
       "<rect width='640' height='400' fill='url(#g)'/>"+
-      "<g fill='none' stroke='#2dd4bf' stroke-width='7' stroke-linecap='round'>"+
+      "<g fill='none' stroke='#ff8a3d' stroke-width='7' stroke-linecap='round'>"+
       "<rect x='262' y='118' width='116' height='116' rx='14'/>"+
       "<rect x='296' y='152' width='48' height='48' rx='8'/>"+
       "<path d='M288 118v-26M320 118v-26M352 118v-26M288 260v-26M320 260v-26M352 260v-26' transform='translate(0,26)'/>"+
       "<path d='M262 144h-26M262 176h-26M262 208h-26M404 144h-26M404 176h-26M404 208h-26'/></g>"+
       "<text x='320' y='318' text-anchor='middle' font-family='system-ui,sans-serif' "+
-      "font-size='27' font-weight='700' fill='#e7fff8'>"+esc(label)+"</text>"+
+      "font-size='27' font-weight='700' fill='#fff4ec'>"+esc(label)+"</text>"+
       "<text x='320' y='352' text-anchor='middle' font-family='system-ui,sans-serif' "+
-      "font-size='19' fill='#9fd8c9'>photo unavailable</text></svg>";
+      "font-size='19' fill='#d6c3b8'>photo unavailable</text></svg>";
     img.src="data:image/svg+xml,"+encodeURIComponent(svg);
   }
   document.addEventListener("error",function(e){
@@ -62,51 +68,51 @@ window.photoSrc=function(key){
 :root{
   /* White mode: surfaces white, options green (component info colours unchanged) */
   --bg:#f4f7f9; --bg2:#edf1f5; --panel:#ffffff; --panel2:#f7f9fb; --ink:#16212b; --muted:#52616f;
-  --line:#d8e0e8; --accent:#0b7a66; --accent2:#e8930c; --good:#0a9d58; --warn:#d98200; --bad:#d93025;
+  --line:#d8e0e8; --accent:#c2410c; --accent2:#e8930c; --good:#0a9d58; --warn:#d98200; --bad:#d93025;
   --chip:#ffffff; --bar-track:#e3ebf1; --shadow:0 10px 28px rgba(15,35,55,.10);
-  --hero:linear-gradient(120deg,#050a08 0%,#0a3d33 48%,#0b7a66 78%,#8a5400 125%);
+  --hero:linear-gradient(120deg,#0c0a12 0%,#2a1830 48%,#c2410c 78%,#8a5400 125%);
   --body-bg:linear-gradient(180deg,#f7f9fb 0%,#eef2f6 55%,#e9eff4 100%);
-  --opt-bg:linear-gradient(180deg,#11967b,#0b7a66); --opt-ink:#ffffff; --opt-sub:#d9f2e7; --opt-line:#0a6b59;
+  --opt-bg:linear-gradient(180deg,#c2410c,#c2410c); --opt-ink:#ffffff; --opt-sub:#ffe9dc; --opt-line:#9a3412;
   --opt-hover-ink:#ffffff;
-  --opt-active-bg:linear-gradient(180deg,#075e4f,#043f34);
-  --opt-active-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 0 2px #ffb02e,0 10px 22px rgba(4,63,52,.35);
-  --tab-bg:linear-gradient(180deg,#11967b,#0b7a66); --tab-ink:#ffffff; --tab-line:#0a6b59; --tab-hover-ink:#ffffff;
-  --field-bg:linear-gradient(180deg,#11967b,#0b7a66); --field-ph:rgba(255,255,255,.78);
-  --label-ink:#075e4f; --hover-bg:#eef4f8; --range-accent:#0b7a66;
-  --btn-bg:linear-gradient(180deg,#0e9b7f,#075e4f);
+  --opt-active-bg:linear-gradient(180deg,#9a3412,#6b2408);
+  --opt-active-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 0 2px #ffb02e,0 10px 22px rgba(124,45,18,.35);
+  --tab-bg:linear-gradient(180deg,#c2410c,#c2410c); --tab-ink:#ffffff; --tab-line:#9a3412; --tab-hover-ink:#ffffff;
+  --field-bg:linear-gradient(180deg,#c2410c,#c2410c); --field-ph:rgba(255,255,255,.78);
+  --label-ink:#9a3412; --hover-bg:#eef4f8; --range-accent:#c2410c;
+  --btn-bg:linear-gradient(180deg,#d9500f,#9a3412);
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#0b0f14; --bg2:#10161e; --panel:#151c25; --panel2:#1b2430; --ink:#eef2f6; --muted:#a8b3c0;
-    --line:#2b3644; --accent:#2ec4a6; --accent2:#ffb02e; --chip:#1e2936; --bar-track:#232f3d;
+  :root{ --bg:#0c0b10; --bg2:#121118; --panel:#17151f; --panel2:#1f1c29; --ink:#eef2f6; --muted:#a8b3c0;
+    --line:#302b3d; --accent:#ff8a3d; --accent2:#ffb02e; --chip:#231f2f; --bar-track:#272233;
     --shadow:0 14px 34px rgba(0,0,0,.5);
-    --body-bg:radial-gradient(900px 420px at 88% -80px, rgba(232,147,12,.08), transparent 60%),radial-gradient(1000px 520px at -10% 0%, rgba(74,116,160,.16), transparent 60%),linear-gradient(180deg,#0b0f14,#10161e);
-    --opt-bg:linear-gradient(180deg,#151c25,#1b2430); --opt-ink:#eef2f6; --opt-sub:#a8b3c0; --opt-line:#2b3644;
-    --opt-hover-ink:#2ec4a6;
-    --opt-active-bg:linear-gradient(135deg,#0e9b7f 0%,#075e4f 55%,#b96f00 130%);
-    --opt-active-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 24px rgba(0,70,180,.35);
-    --tab-bg:transparent; --tab-ink:#a8b3c0; --tab-line:transparent; --tab-hover-ink:#2ec4a6;
-    --field-bg:linear-gradient(180deg,#151c25,#1b2430); --field-ph:#a8b3c0;
-    --label-ink:#a8b3c0; --hover-bg:#1b2430; --range-accent:#e8930c;
-    --btn-bg:linear-gradient(135deg,#0e9b7f,#075e4f 58%,#b96f00 135%); }
+    --body-bg:radial-gradient(900px 420px at 88% -80px, rgba(232,147,12,.08), transparent 60%),radial-gradient(1000px 520px at -10% 0%, rgba(74,116,160,.16), transparent 60%),linear-gradient(180deg,#0c0b10,#121118);
+    --opt-bg:linear-gradient(180deg,#17151f,#1f1c29); --opt-ink:#eef2f6; --opt-sub:#a8b3c0; --opt-line:#302b3d;
+    --opt-hover-ink:#ff8a3d;
+    --opt-active-bg:linear-gradient(135deg,#d9500f 0%,#9a3412 55%,#b96f00 130%);
+    --opt-active-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 24px rgba(194,65,12,.35);
+    --tab-bg:transparent; --tab-ink:#a8b3c0; --tab-line:transparent; --tab-hover-ink:#ff8a3d;
+    --field-bg:linear-gradient(180deg,#17151f,#1f1c29); --field-ph:#a8b3c0;
+    --label-ink:#a8b3c0; --hover-bg:#1f1c29; --range-accent:#e8930c;
+    --btn-bg:linear-gradient(135deg,#d9500f,#9a3412 58%,#b96f00 135%); }
 }
-:root[data-theme="light"]{ --bg:#f4f7f9; --bg2:#edf1f5; --panel:#ffffff; --panel2:#f7f9fb; --ink:#16212b; --muted:#52616f; --line:#d8e0e8; --accent:#0b7a66; --accent2:#e8930c; --chip:#ffffff; --bar-track:#e3ebf1; --shadow:0 10px 28px rgba(15,35,55,.10);
+:root[data-theme="light"]{ --bg:#f4f7f9; --bg2:#edf1f5; --panel:#ffffff; --panel2:#f7f9fb; --ink:#16212b; --muted:#52616f; --line:#d8e0e8; --accent:#c2410c; --accent2:#e8930c; --chip:#ffffff; --bar-track:#e3ebf1; --shadow:0 10px 28px rgba(15,35,55,.10);
   --body-bg:linear-gradient(180deg,#f7f9fb 0%,#eef2f6 55%,#e9eff4 100%);
-  --opt-bg:linear-gradient(180deg,#11967b,#0b7a66); --opt-ink:#ffffff; --opt-sub:#d9f2e7; --opt-line:#0a6b59; --opt-hover-ink:#ffffff;
-  --opt-active-bg:linear-gradient(180deg,#075e4f,#043f34);
-  --opt-active-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 0 2px #ffb02e,0 10px 22px rgba(4,63,52,.35);
-  --tab-bg:linear-gradient(180deg,#11967b,#0b7a66); --tab-ink:#ffffff; --tab-line:#0a6b59; --tab-hover-ink:#ffffff;
-  --field-bg:linear-gradient(180deg,#11967b,#0b7a66); --field-ph:rgba(255,255,255,.78);
-  --label-ink:#075e4f; --hover-bg:#eef4f8; --range-accent:#0b7a66;
-  --btn-bg:linear-gradient(180deg,#0e9b7f,#075e4f); }
-:root[data-theme="dark"]{ --bg:#0b0f14; --bg2:#10161e; --panel:#151c25; --panel2:#1b2430; --ink:#eef2f6; --muted:#a8b3c0; --line:#2b3644; --accent:#2ec4a6; --accent2:#ffb02e; --chip:#1e2936; --bar-track:#232f3d; --shadow:0 14px 34px rgba(0,0,0,.5);
-  --body-bg:radial-gradient(900px 420px at 88% -80px, rgba(232,147,12,.08), transparent 60%),radial-gradient(1000px 520px at -10% 0%, rgba(74,116,160,.16), transparent 60%),linear-gradient(180deg,#0b0f14,#10161e);
-  --opt-bg:linear-gradient(180deg,#151c25,#1b2430); --opt-ink:#eef2f6; --opt-sub:#a8b3c0; --opt-line:#2b3644; --opt-hover-ink:#2ec4a6;
-  --opt-active-bg:linear-gradient(135deg,#0e9b7f 0%,#075e4f 55%,#b96f00 130%);
-  --opt-active-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 24px rgba(0,70,180,.35);
-  --tab-bg:transparent; --tab-ink:#a8b3c0; --tab-line:transparent; --tab-hover-ink:#2ec4a6;
-  --field-bg:linear-gradient(180deg,#151c25,#1b2430); --field-ph:#a8b3c0;
-  --label-ink:#a8b3c0; --hover-bg:#1b2430; --range-accent:#e8930c;
-  --btn-bg:linear-gradient(135deg,#0e9b7f,#075e4f 58%,#b96f00 135%); }
+  --opt-bg:linear-gradient(180deg,#c2410c,#c2410c); --opt-ink:#ffffff; --opt-sub:#ffe9dc; --opt-line:#9a3412; --opt-hover-ink:#ffffff;
+  --opt-active-bg:linear-gradient(180deg,#9a3412,#6b2408);
+  --opt-active-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 0 2px #ffb02e,0 10px 22px rgba(124,45,18,.35);
+  --tab-bg:linear-gradient(180deg,#c2410c,#c2410c); --tab-ink:#ffffff; --tab-line:#9a3412; --tab-hover-ink:#ffffff;
+  --field-bg:linear-gradient(180deg,#c2410c,#c2410c); --field-ph:rgba(255,255,255,.78);
+  --label-ink:#9a3412; --hover-bg:#eef4f8; --range-accent:#c2410c;
+  --btn-bg:linear-gradient(180deg,#d9500f,#9a3412); }
+:root[data-theme="dark"]{ --bg:#0c0b10; --bg2:#121118; --panel:#17151f; --panel2:#1f1c29; --ink:#eef2f6; --muted:#a8b3c0; --line:#302b3d; --accent:#ff8a3d; --accent2:#ffb02e; --chip:#231f2f; --bar-track:#272233; --shadow:0 14px 34px rgba(0,0,0,.5);
+  --body-bg:radial-gradient(900px 420px at 88% -80px, rgba(232,147,12,.08), transparent 60%),radial-gradient(1000px 520px at -10% 0%, rgba(74,116,160,.16), transparent 60%),linear-gradient(180deg,#0c0b10,#121118);
+  --opt-bg:linear-gradient(180deg,#17151f,#1f1c29); --opt-ink:#eef2f6; --opt-sub:#a8b3c0; --opt-line:#302b3d; --opt-hover-ink:#ff8a3d;
+  --opt-active-bg:linear-gradient(135deg,#d9500f 0%,#9a3412 55%,#b96f00 130%);
+  --opt-active-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 24px rgba(194,65,12,.35);
+  --tab-bg:transparent; --tab-ink:#a8b3c0; --tab-line:transparent; --tab-hover-ink:#ff8a3d;
+  --field-bg:linear-gradient(180deg,#17151f,#1f1c29); --field-ph:#a8b3c0;
+  --label-ink:#a8b3c0; --hover-bg:#1f1c29; --range-accent:#e8930c;
+  --btn-bg:linear-gradient(135deg,#d9500f,#9a3412 58%,#b96f00 135%); }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
@@ -117,19 +123,19 @@ button,select,input{min-height:40px;font:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px 64px}
 .hero{background:var(--hero);color:#ecf6f1;border-radius:0 0 28px 28px;padding:34px 0 26px;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;inset:0;opacity:.16;pointer-events:none;
-  background-image:repeating-linear-gradient(115deg,rgba(94,234,212,.35) 0 2px,transparent 2px 34px);
+  background-image:repeating-linear-gradient(115deg,rgba(255,181,71,.35) 0 2px,transparent 2px 34px);
   background-size:auto;-webkit-mask-image:radial-gradient(70% 90% at 80% 0%,#000,transparent);
   mask-image:radial-gradient(70% 90% at 80% 0%,#000,transparent)}
 .hero .wrap{padding-bottom:0;position:relative;z-index:1}
 .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 h1{font-family:"Chakra Petch",sans-serif;font-size:clamp(1.7rem,4.5vw,2.9rem);line-height:1.12;margin:0 0 10px;max-width:16ch}
-.hero p{margin:0;color:#b9d6cb;max-width:64ch}
+.hero p{margin:0;color:#cfc6da;max-width:64ch}
 .theme-btn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);
   border-radius:999px;padding:8px 16px;cursor:pointer;white-space:nowrap;font-weight:600}
 .hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .hero-stats span{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);
   border-radius:12px;padding:8px 14px;font-size:.9rem}
-.hero-stats b{font-family:"JetBrains Mono",monospace;color:#5eead4}
+.hero-stats b{font-family:"JetBrains Mono",monospace;color:#ffb547}
 nav.tabs{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);
   box-shadow:0 4px 18px rgba(0,0,0,.06)}
 nav.tabs .wrap{display:flex;gap:6px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
@@ -195,7 +201,7 @@ ul.tight{margin:8px 0;padding-left:20px} ul.tight li{margin:5px 0}
 .toolbar label.f{flex:1;min-width:190px}
 footer{color:var(--muted);font-size:.86rem;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
 /* component picker */
-  background:radial-gradient(120% 100% at 50% 0%,#17473a 0%,#0e241c 55%,#08150f 100%);min-height:340px}
+  background:radial-gradient(120% 100% at 50% 0%,#3a2a44 0%,#1b1524 55%,#0c0a12 100%);min-height:340px}
   border-radius:999px;padding:5px 12px;font-size:.8rem;font-weight:600}
   font-weight:700;font-size:.82rem;padding:5px 12px;border-radius:999px;pointer-events:none;white-space:nowrap;
   box-shadow:0 6px 18px rgba(0,0,0,.35);display:none}
@@ -223,10 +229,10 @@ body{background:var(--body-bg);background-attachment:fixed}
 .hero{border-bottom:4px solid #e8930c;box-shadow:0 24px 50px rgba(0,20,60,.35)}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(640px 320px at 86% 0%,rgba(255,255,255,.16),transparent 65%),
-    radial-gradient(520px 300px at 4% 110%,rgba(94,234,212,.10),transparent 65%)}
+    radial-gradient(520px 300px at 4% 110%,rgba(255,181,71,.10),transparent 65%)}
 .hero h1{text-shadow:0 3px 18px rgba(0,0,0,.45)}
-.hero h1 .rw{color:#ffb02e}.hero h1 .bw{color:#5eead4}
-.hero p{color:#d9ede4}
+.hero h1 .rw{color:#ffb02e}.hero h1 .bw{color:#ffb547}
+.hero p{color:#ffe9dc}
 .hero-tag{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:clamp(1rem,2.4vw,1.35rem);
   letter-spacing:.14em;text-transform:uppercase;color:#ffb02e;margin:-2px 0 12px}
 .hero-stats span{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.07));
@@ -240,10 +246,10 @@ nav.tabs{background:linear-gradient(180deg,var(--panel),var(--panel2));border-bo
 nav.tabs button{display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;
   transition:transform .18s,background .18s,color .18s,box-shadow .18s}
 nav.tabs button:hover{transform:translateY(-1px);color:var(--accent)}
-nav.tabs button.active{background:linear-gradient(135deg,#0e9b7f 0%,#075e4f 55%,#b96f00 130%);color:#fff;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 22px rgba(0,70,180,.35)}
+nav.tabs button.active{background:linear-gradient(135deg,#d9500f 0%,#9a3412 55%,#b96f00 130%);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 22px rgba(194,65,12,.35)}
 .tab-ico{width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center;border-radius:9px;color:#fff;
-  background:linear-gradient(145deg,#2ec4a6,#064e42 60%,#0a120e);
+  background:linear-gradient(145deg,#ff8a3d,#7c2d12 60%,#15101c);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -6px 10px rgba(0,0,0,.35),0 5px 12px rgba(0,50,130,.35)}
 nav.tabs button.active .tab-ico{background:linear-gradient(145deg,#ffc15c,#b96f00 55%,#111)}
 .tab-ico svg{width:16px;height:16px;display:block}
@@ -259,9 +265,9 @@ section.panel.active{animation:panelIn .45s cubic-bezier(.2,.8,.25,1)}
 :root[data-theme="dark"] .card::before,:root[data-theme="dark"] .stat::before{background:linear-gradient(180deg,rgba(140,190,255,.10),transparent)}
 h2{letter-spacing:-.01em}
 h2::after{content:"";display:block;width:74px;height:5px;border-radius:99px;margin-top:9px;
-  background:linear-gradient(90deg,#0b7a66 0 62%,#e8930c 62% 100%);box-shadow:0 3px 10px rgba(0,80,200,.35)}
-.btn{position:relative;overflow:hidden;background:linear-gradient(135deg,#0e9b7f,#075e4f 58%,#b96f00 135%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 24px rgba(0,70,180,.32);transition:transform .18s,box-shadow .18s}
+  background:linear-gradient(90deg,#c2410c 0 62%,#e8930c 62% 100%);box-shadow:0 3px 10px rgba(194,65,12,.35)}
+.btn{position:relative;overflow:hidden;background:linear-gradient(135deg,#d9500f,#9a3412 58%,#b96f00 135%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 24px rgba(194,65,12,.32);transition:transform .18s,box-shadow .18s}
 .btn::after,.comp-btns button::after{content:"";position:absolute;inset:0;
   background:linear-gradient(112deg,transparent 32%,rgba(255,255,255,.38) 48%,transparent 62%);
   transform:translateX(-120%);transition:transform .55s ease;pointer-events:none}
@@ -270,44 +276,44 @@ h2::after{content:"";display:block;width:74px;height:5px;border-radius:99px;marg
 .btn.secondary{background:linear-gradient(180deg,var(--panel),var(--chip));color:var(--ink);border:1px solid var(--line)}
 .comp-btns button{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;
   background:linear-gradient(180deg,var(--panel),var(--panel2));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 7px 16px rgba(6,60,45,.14);transition:transform .18s,background .18s,color .18s}
-.comp-btns button.active{background:linear-gradient(135deg,#0e9b7f,#075e4f 58%,#b96f00 135%);color:#fff;border-color:transparent;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 24px rgba(0,70,180,.35)}
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 7px 16px rgba(40,22,50,.14);transition:transform .18s,background .18s,color .18s}
+.comp-btns button.active{background:linear-gradient(135deg,#d9500f,#9a3412 58%,#b96f00 135%);color:#fff;border-color:transparent;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 24px rgba(194,65,12,.35)}
 .comp-ico{width:24px;height:24px;flex:0 0 24px;display:grid;place-items:center;border-radius:8px;color:#fff;
-  background:linear-gradient(145deg,#2ec4a6,#064e42 60%,#0a120e);
+  background:linear-gradient(145deg,#ff8a3d,#7c2d12 60%,#15101c);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -5px 9px rgba(0,0,0,.35)}
 .comp-btns button.active .comp-ico{background:linear-gradient(145deg,#ffc15c,#b96f00 55%,#111)}
 .comp-ico svg{width:15px;height:15px;display:block}
 label.f select,label.f input{background:linear-gradient(180deg,var(--panel),var(--panel2));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 12px rgba(6,60,45,.08);transition:border-color .18s,box-shadow .18s}
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 12px rgba(40,22,50,.08);transition:border-color .18s,box-shadow .18s}
 label.f select:focus,label.f input:focus{outline:none;border-color:var(--accent);
-  box-shadow:0 0 0 3px rgba(11,122,102,.22),0 8px 18px rgba(0,70,180,.18)}
+  box-shadow:0 0 0 3px rgba(194,65,12,.22),0 8px 18px rgba(194,65,12,.18)}
 input[type=range]{accent-color:#e8930c}
 .track{border-radius:99px;box-shadow:inset 0 2px 5px rgba(0,20,60,.22)}
-.fill{position:relative;border-radius:99px;background:linear-gradient(90deg,#064e42,#0e9b7f 55%,#e8930c 135%)}
+.fill{position:relative;border-radius:99px;background:linear-gradient(90deg,#7c2d12,#d9500f 55%,#e8930c 135%)}
 .fill::after{content:"";position:absolute;inset:0;border-radius:99px;
   background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.05) 55%,rgba(0,0,0,.14))}
 .fill.g{background:linear-gradient(90deg,#007a3d,#18c964)}
 .fill.y{background:linear-gradient(90deg,#b45309,#f5b301)}
 .fill.r{background:linear-gradient(90deg,#7a4a00,#ffb02e)}
 .meter{border-radius:99px;box-shadow:inset 0 2px 5px rgba(0,20,60,.22)}
-.meter>div{background:linear-gradient(90deg,#064e42,#0e9b7f 55%,#e8930c 135%)}
+.meter>div{background:linear-gradient(90deg,#7c2d12,#d9500f 55%,#e8930c 135%)}
 .chip{background:linear-gradient(180deg,var(--panel),var(--chip));border:1px solid var(--line);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
-  background:radial-gradient(120% 100% at 50% 0%,#0a5c4a 0%,#07271e 52%,#050a08 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 26px 55px rgba(4,40,30,.4)}
+  background:radial-gradient(120% 100% at 50% 0%,#3a2a44 0%,#17121f 52%,#0c0a12 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 26px 55px rgba(20,12,30,.4)}
   background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.10) 50%,transparent 58%)}
   border:1px solid rgba(140,200,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
   animation:labelBob 1.6s ease-in-out infinite}
 @keyframes labelBob{0%,100%{margin-top:0}50%{margin-top:-5px}}
 .part-card{overflow:hidden;transition:transform .22s cubic-bezier(.2,.8,.25,1),box-shadow .22s,border-color .22s}
-.part-card:hover{transform:translateY(-5px);border-color:#2ec4a6;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 22px 40px rgba(0,60,160,.28)}
+.part-card:hover{transform:translateY(-5px);border-color:#ff8a3d;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 22px 40px rgba(194,65,12,.28)}
 .part-card svg{border-radius:14px;box-shadow:0 10px 22px rgba(0,20,60,.3);transition:transform .3s}
 .part-card:hover svg{transform:scale(1.025)}
 .part-card .series{display:inline-block;margin-top:7px;font-size:.7rem;font-weight:800;letter-spacing:.05em;
   text-transform:uppercase;color:#fff;padding:3px 9px;border-radius:99px;
-  background:linear-gradient(90deg,#0b7a66,#0a120e 70%,#b96f00)}
+  background:linear-gradient(90deg,#c2410c,#15101c 70%,#b96f00)}
 .series-strip{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .series-strip span{font-size:.82rem;font-weight:700;padding:6px 12px;border-radius:99px;color:var(--ink);
   background:linear-gradient(180deg,var(--panel),var(--chip));border:1px solid var(--line);
@@ -327,8 +333,8 @@ label.f select{appearance:none;-webkit-appearance:none;padding-right:38px;cursor
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230066e6' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 13px center}
 select option,select optgroup{background:#ffffff;color:#16212b}
-:root[data-theme="dark"] select option,:root[data-theme="dark"] select optgroup{background:#151c25;color:#eef2f6}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) select option,:root:not([data-theme="light"]) select optgroup{background:#151c25;color:#eef2f6}}
+:root[data-theme="dark"] select option,:root[data-theme="dark"] select optgroup{background:#17151f;color:#eef2f6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) select option,:root:not([data-theme="light"]) select optgroup{background:#17151f;color:#eef2f6}}
 .part-card img.photo,.laptop-card img.photo{width:100%;aspect-ratio:16/10;object-fit:contain;background:#fff;
   border-radius:14px;display:block;box-shadow:0 10px 22px rgba(0,20,60,.22)}
 .photo-cap{font-size:.72rem;color:var(--muted);margin-top:5px}
@@ -343,7 +349,7 @@ select option,select optgroup{background:#ffffff;color:#16212b}
 .view-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 
 /* ===== Checked one by one: spacing, touch and readability pass ===== */
-button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid rgba(11,122,102,.55);outline-offset:2px}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid rgba(194,65,12,.55);outline-offset:2px}
 label.f{min-width:0}
 input[type=range]{display:block;width:100%;margin:7px 0 0;padding:0}
 nav.tabs button{padding:7px 10px;font-size:.93rem}
@@ -385,29 +391,29 @@ nav.tabs button{padding:7px 10px;font-size:.93rem}
 .gen-strip button b{color:var(--accent2)}
 .gen-strip button.active{background:var(--accent);border-color:var(--accent);color:#fff}
 .gen-strip button.active b{color:#fff}
-.pc2d{border:3px solid #0f4a3a;border-radius:22px;padding:14px;
-  background:linear-gradient(160deg,#0c3a2e 0%,#0b2a21 55%,#04120d 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 26px 55px rgba(4,40,30,.4);color:#ecf6f1}
+.pc2d{border:3px solid #4a3658;border-radius:22px;padding:14px;
+  background:linear-gradient(160deg,#241a30 0%,#1b1524 55%,#0b0910 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 26px 55px rgba(20,12,30,.4);color:#ecf6f1}
 .pc2d-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .pc2d-head .t{font-family:"Chakra Petch",sans-serif;font-weight:800;font-size:1.05rem}
-.pc2d-head .s{font-size:.82rem;color:#a7c8bc}
-.pc2d .chip{color:#0b2a21;font-family:"JetBrains Mono",monospace}
+.pc2d-head .s{font-size:.82rem;color:#bdb3c9}
+.pc2d .chip{color:#1b1524;font-family:"JetBrains Mono",monospace}
 .pc2d-grid{display:grid;gap:10px;grid-template-columns:repeat(12,minmax(0,1fr));
   grid-template-areas:
    "mobo mobo mobo mobo mobo mobo mobo mobo mobo mobo fans fans"
    "cooler cooler cooler cpu cpu cpu ram ram ram ram fans fans"
    "gpu gpu gpu gpu gpu gpu gpu gpu gpu gpu fans fans"
    "psu psu psu psu ssd ssd ssd ssd case case fans fans"}
-.zone{position:relative;min-width:0;border:2px solid rgba(94,234,212,.4);border-radius:16px;overflow:hidden;
-  background:#0d2a21;color:#ecf6f1;cursor:pointer;padding:0;text-align:left;min-height:118px;
+.zone{position:relative;min-width:0;border:2px solid rgba(255,181,71,.4);border-radius:16px;overflow:hidden;
+  background:#1b1524;color:#ecf6f1;cursor:pointer;padding:0;text-align:left;min-height:118px;
   display:flex;flex-direction:column;transition:border-color .18s,transform .18s,box-shadow .18s}
-.zone:hover{border-color:#5eead4;transform:translateY(-2px)}
+.zone:hover{border-color:#ffb547;transform:translateY(-2px)}
 .zone.sel{border-color:#ffb02e;box-shadow:0 0 0 3px rgba(255,176,46,.35),0 14px 30px rgba(0,0,0,.4)}
 .zone img{width:100%;height:104px;object-fit:contain;background:#fff;display:block}
 .zone .zl{padding:7px 10px 9px}
-.zone .zk{font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#5eead4}
+.zone .zk{font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#ffb547}
 .zone .zn{font-weight:700;font-size:.9rem;line-height:1.25;margin:1px 0}
-.zone .zs{font-size:.76rem;color:#a7c8bc;line-height:1.35}
+.zone .zs{font-size:.76rem;color:#bdb3c9;line-height:1.35}
 .zone-motherboard{grid-area:mobo}.zone-cpu{grid-area:cpu}.zone-cooler{grid-area:cooler}
 .zone-ram{grid-area:ram}.zone-gpu{grid-area:gpu}.zone-psu{grid-area:psu}
 .zone-ssd{grid-area:ssd}.zone-case{grid-area:case}.zone-fans{grid-area:fans}
@@ -433,24 +439,7 @@ nav.tabs button{padding:7px 10px;font-size:.93rem}
 .part-card.installed{border-color:var(--good);box-shadow:0 0 0 3px color-mix(in srgb,var(--good) 35%,transparent),var(--shadow)}
 .part-card .installed-tag{display:inline-block;margin:7px 0 0 6px;font-size:.7rem;font-weight:800;
   text-transform:uppercase;letter-spacing:.04em;padding:3px 9px;border-radius:99px;background:var(--good);color:#fff}
-/* Compatibility lock: checked part + lightly faded incompatible parts */
-.part-card{transition:opacity .25s,filter .25s,transform .22s cubic-bezier(.2,.8,.25,1),box-shadow .22s,border-color .22s}
-.part-card.faded{opacity:.36;filter:grayscale(.75)}
-.part-card.faded:hover{transform:none;border-color:var(--line);box-shadow:var(--shadow)}
-.part-card.faded:hover img.photo{transform:none}
-.part-card.checked{border-color:#e8930c;box-shadow:0 0 0 3px rgba(232,147,12,.5),var(--shadow)}
-.part-card .checked-tag{display:inline-block;margin:7px 0 0 6px;font-size:.7rem;font-weight:800;
-  text-transform:uppercase;letter-spacing:.04em;padding:3px 9px;border-radius:99px;background:#e8930c;color:#1a1200}
-.part-card .compat-reason{font-size:.8rem;color:var(--bad);font-weight:700;margin-top:6px;line-height:1.4}
-.picker-box .compat-bar{background:var(--pb-soft);border:1px solid var(--pb-soft-line);color:var(--pb-ink);
-  border-radius:14px;padding:12px 14px;margin:12px 0 4px;font-size:.93rem}
-.compat-chip{border:1px solid #e8930c;background:rgba(232,147,12,.18);color:inherit;border-radius:999px;
-  padding:5px 12px;font-weight:700;cursor:pointer;margin:6px 2px 0;min-height:36px}
-.compat-chip.clear{border-color:var(--pb-soft-line,var(--line));background:transparent}
-.tab-badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;
-  background:#e8930c;color:#1a1200;font-size:.75rem;font-weight:800;line-height:1}
-.tab-badge:empty{display:none}
-@keyframes perfFlash{0%{box-shadow:0 0 0 0 rgba(11,122,102,.55)}100%{box-shadow:0 0 0 22px rgba(11,122,102,0)}}
+@keyframes perfFlash{0%{box-shadow:0 0 0 0 rgba(194,65,12,.55)}100%{box-shadow:0 0 0 22px rgba(194,65,12,0)}}
 #perfPanel.flash{animation:perfFlash .9s ease-out 2}
 
 /* --- Assembly order: professional numbered timeline --- */
@@ -461,8 +450,8 @@ nav.tabs button{padding:7px 10px;font-size:.93rem}
   background:linear-gradient(180deg,var(--accent),transparent);opacity:.45}
 .assembly-steps li:hover{background:var(--panel2)}
 .step-ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;position:relative;z-index:1;
-  background:linear-gradient(145deg,#2ec4a6,#064e42 60%,#0a120e);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -6px 10px rgba(0,0,0,.35),0 6px 14px rgba(6,60,45,.3)}
+  background:linear-gradient(145deg,#ff8a3d,#7c2d12 60%,#15101c);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -6px 10px rgba(0,0,0,.35),0 6px 14px rgba(40,22,50,.3)}
 .step-ico svg{width:23px;height:23px;display:block}
 .step-num{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;
   background:linear-gradient(135deg,#ffc15c,#b96f00);color:#1a1200;font-size:.72rem;font-weight:800;
@@ -496,12 +485,12 @@ h2 .ico,h3 .ico{color:var(--accent);width:1.15em;height:1.15em}
 .lock-btns{display:flex;flex-wrap:wrap;gap:10px}
 .lock-btns button{border:2px solid var(--line);background:linear-gradient(180deg,var(--panel),var(--panel2));
   color:var(--ink);border-radius:16px;padding:10px 18px;font-weight:800;cursor:pointer;text-align:left;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 7px 16px rgba(6,60,45,.14);transition:transform .18s,background .18s,color .18s}
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 7px 16px rgba(40,22,50,.14);transition:transform .18s,background .18s,color .18s}
 .lock-btns button small{display:block;font-weight:600;font-size:.78rem;color:var(--muted);margin-top:2px}
 .lock-btns button:hover{transform:translateY(-2px);border-color:var(--accent)}
-.lock-btns button.active{background:linear-gradient(135deg,#0e9b7f,#075e4f 58%,#b96f00 135%);color:#fff;border-color:transparent;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 24px rgba(0,70,180,.35)}
-.lock-btns button.active small{color:#d9ede4}
+.lock-btns button.active{background:linear-gradient(135deg,#d9500f,#9a3412 58%,#b96f00 135%);color:#fff;border-color:transparent;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 24px rgba(194,65,12,.35)}
+.lock-btns button.active small{color:#ffe9dc}
 @media(max-width:640px){.lock-btns{width:100%}.lock-btns button{flex:1 1 150px}}
 .lock-tag{font-size:.75rem;font-weight:800;color:var(--accent)}
 
@@ -586,7 +575,7 @@ nav.tabs button.active{background:var(--opt-active-bg);color:#fff;box-shadow:var
 .comp-btns button,.lock-btns button,.gen-strip button{background:var(--opt-bg);color:var(--opt-ink);border-color:var(--opt-line)}
 .comp-btns button.active,.lock-btns button.active,.gen-strip button.active{background:var(--opt-active-bg);color:#fff;border-color:transparent;box-shadow:var(--opt-active-shadow)}
 .lock-btns button small{color:var(--opt-sub)}
-.lock-btns button.active small{color:#d9ede4}
+.lock-btns button.active small{color:#ffe9dc}
 .gen-strip button:hover{color:var(--opt-hover-ink);border-color:var(--opt-line)}
 label.f{color:var(--label-ink)}
 label.f input{background:var(--field-bg);color:var(--opt-ink);border-color:var(--opt-line)}
@@ -615,12 +604,12 @@ body::before{content:none}
 
 /* Tab bar: flowing teal-to-amber energy line */
 nav.tabs::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;pointer-events:none;
-  background:linear-gradient(90deg,#0b7a66,#5eead4,#e8930c,#0b7a66);background-size:200% 100%;
+  background:linear-gradient(90deg,#c2410c,#ffb547,#e8930c,#c2410c);background-size:200% 100%;
   animation:flowX 6s linear infinite}
 nav.tabs button.active,.comp-btns button.active,.lock-btns button.active{background-size:180% 180%;animation:flowX 5s linear infinite}
 
 /* Section headings: underline gradient keeps flowing */
-h2::after{background:linear-gradient(90deg,#0b7a66,#5eead4,#e8930c,#0b7a66);background-size:200% 100%;
+h2::after{background:linear-gradient(90deg,#c2410c,#ffb547,#e8930c,#c2410c);background-size:200% 100%;
   animation:flowX 4.5s linear infinite}
 
 /* Each tab panel: a faint, balanced blue/amber pattern behind the content.
@@ -657,7 +646,7 @@ section.panel::before{content:"";position:absolute;inset:-4px -14px;z-index:-1;b
 
 /* Cards & stats: flowing accent line along the top */
 .card::after,.stat::after{content:"";position:absolute;top:0;left:20px;right:20px;height:3px;border-radius:99px;pointer-events:none;
-  background:linear-gradient(90deg,transparent,#0b7a66,#5eead4,#e8930c,transparent);background-size:200% 100%;
+  background:linear-gradient(90deg,transparent,#c2410c,#ffb547,#e8930c,transparent);background-size:200% 100%;
   animation:flowX 7s linear infinite}
 .stat::after{left:14px;right:14px}
 .platform-lock{background:linear-gradient(120deg,color-mix(in srgb,#4a74a0 14%,var(--panel)),var(--panel) 55%,color-mix(in srgb,var(--accent2) 12%,var(--panel)))}
@@ -666,7 +655,7 @@ section.panel::before{content:"";position:absolute;inset:-4px -14px;z-index:-1;b
 /* 2D PC cabinet: slow rotating fan-light sheen */
 .pc2d{position:relative;overflow:hidden}
 .pc2d::before{content:"";position:absolute;inset:-45%;pointer-events:none;
-  background:conic-gradient(from 0deg,transparent 0 68%,rgba(94,234,212,.17) 82%,rgba(255,176,46,.15) 90%,transparent 100%);
+  background:conic-gradient(from 0deg,transparent 0 68%,rgba(255,181,71,.17) 82%,rgba(255,176,46,.15) 90%,transparent 100%);
   animation:pcSpin 15s linear infinite}
 @keyframes pcSpin{to{transform:rotate(360deg)}}
 .pc2d>*{position:relative;z-index:1}
@@ -677,7 +666,7 @@ section.panel::before{content:"";position:absolute;inset:-4px -14px;z-index:-1;b
 
 /* Part & laptop cards: shine sweep on hover */
 .part-card::after,.laptop-card::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(112deg,transparent 32%,rgba(94,234,212,.28) 48%,transparent 62%);
+  background:linear-gradient(112deg,transparent 32%,rgba(255,181,71,.28) 48%,transparent 62%);
   transform:translateX(-120%);transition:transform .6s ease}
 .laptop-card{position:relative;overflow:hidden}
 .part-card:hover::after,.laptop-card:hover::after{transform:translateX(120%)}
@@ -695,16 +684,16 @@ section.panel::before{content:"";position:absolute;inset:-4px -14px;z-index:-1;b
 .preset-card::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;pointer-events:none}
 .preset-card:nth-child(1)::before{background-image:radial-gradient(#0a9d58 2px,transparent 2.4px);background-size:12px 6px;animation:patSlide 5s linear infinite}
 .preset-card:nth-child(2)::before{background-image:repeating-linear-gradient(115deg,#e8930c 0 6px,transparent 6px 14px);animation:patSlide 4s linear infinite}
-.preset-card:nth-child(3)::before{background:linear-gradient(90deg,#0b7a66,#5eead4,#e8930c,#0b7a66);background-size:200% 100%;animation:flowX 3.5s linear infinite}
+.preset-card:nth-child(3)::before{background:linear-gradient(90deg,#c2410c,#ffb547,#e8930c,#c2410c);background-size:200% 100%;animation:flowX 3.5s linear infinite}
 
 /* Assembly timeline: current step icon pulses */
 .assembly-steps li.now .step-ico{animation:stepPulse 1.8s ease-out infinite}
-@keyframes stepPulse{0%{box-shadow:0 0 0 0 rgba(46,196,166,.55)}100%{box-shadow:0 0 0 14px rgba(46,196,166,0)}}
+@keyframes stepPulse{0%{box-shadow:0 0 0 0 rgba(255,138,61,.55)}100%{box-shadow:0 0 0 14px rgba(255,138,61,0)}}
 
 /* Footer: flowing gradient rule */
 footer{position:relative;border-top:0}
 footer::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;border-radius:99px;
-  background:linear-gradient(90deg,#0b7a66,#5eead4,#e8930c,#0b7a66);background-size:200% 100%;animation:flowX 6s linear infinite}
+  background:linear-gradient(90deg,#c2410c,#ffb547,#e8930c,#c2410c);background-size:200% 100%;animation:flowX 6s linear infinite}
 
 /* Component info panel: coloured, hero-style, with its own animated stripes */
 #compInfo{overflow:hidden}
@@ -715,14 +704,14 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;bord
   animation:patSlide 11s linear infinite}
 #compInfo>*{position:relative;z-index:1}
 :root[data-theme="light"] #compInfo,
-:root:not([data-theme="dark"]) #compInfo{color:#ecf6f1;border-color:#0a5c4a;
-  background:linear-gradient(135deg,#052e26 0%,#0a5c4a 52%,#0b7a66 78%,#8a5400 135%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 22px 44px rgba(4,63,52,.35)}
+:root:not([data-theme="dark"]) #compInfo{color:#ecf6f1;border-color:#3a2a44;
+  background:linear-gradient(135deg,#2a120a 0%,#3a2a44 52%,#c2410c 78%,#8a5400 135%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 22px 44px rgba(124,45,18,.35)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #compInfo{color:var(--ink);border-color:var(--line);
   background:linear-gradient(180deg,var(--panel) 0%,var(--panel2) 130%);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),var(--shadow)}}
 :root[data-theme="light"] #compInfo::before,
 :root:not([data-theme="dark"]) #compInfo::before{
-  background-image:repeating-linear-gradient(115deg,rgba(94,234,212,.30) 0 2px,transparent 2px 30px)}
+  background-image:repeating-linear-gradient(115deg,rgba(255,181,71,.30) 0 2px,transparent 2px 30px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #compInfo::before{
   background-image:repeating-linear-gradient(115deg,color-mix(in srgb,var(--accent) 14%,transparent) 0 2px,transparent 2px 30px)}}
 :root[data-theme="light"] #compInfo h3,
@@ -732,13 +721,13 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;bord
 :root:not([data-theme="dark"]) #compInfo .ico{color:#ffb02e}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #compInfo .ico{color:var(--accent)}}
 :root[data-theme="light"] #compInfo p,
-:root:not([data-theme="dark"]) #compInfo p{color:#d9ede4!important}
+:root:not([data-theme="dark"]) #compInfo p{color:#ffe9dc!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #compInfo p{color:var(--ink)!important}}
 :root[data-theme="light"] #compInfo p b,
 :root:not([data-theme="dark"]) #compInfo p b{color:#ffb02e}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #compInfo p b{color:var(--ink)}}
 :root[data-theme="light"] #compInfo .note,
-:root:not([data-theme="dark"]) #compInfo .note{background:rgba(255,255,255,.13);border:1px solid rgba(94,234,212,.5);color:#ecf6f1!important}
+:root:not([data-theme="dark"]) #compInfo .note{background:rgba(255,255,255,.13);border:1px solid rgba(255,181,71,.5);color:#ecf6f1!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #compInfo .note{background:var(--panel2);border-color:var(--line);color:var(--ink)!important}}
 :root[data-theme="light"] #compInfo .btn.secondary,
 :root:not([data-theme="dark"]) #compInfo .btn.secondary{background:linear-gradient(180deg,#ffc15c,#e8930c);color:#1a1200;border-color:#b96f00}
@@ -749,13 +738,13 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;bord
    sit inside one filled box (hero-style animated gradient + sliding stripes)
    instead of floating on plain white. Dark mode keeps its current look. */
 :root{
-  --pb-bg:linear-gradient(135deg,#052e26 0%,#0a5c4a 45%,#0b7a66 75%,#8a5400 135%);
-  --pb-pad:24px; --pb-border:#0a5c4a; --pb-shadow:0 24px 48px rgba(4,63,52,.32);
-  --pb-ink:#ecf6f1; --pb-muted:#d9ede4; --pb-accent:#5eead4; --pb-label:#a7f3d0;
+  --pb-bg:linear-gradient(135deg,#2a120a 0%,#3a2a44 45%,#c2410c 75%,#8a5400 135%);
+  --pb-pad:24px; --pb-border:#3a2a44; --pb-shadow:0 24px 48px rgba(124,45,18,.32);
+  --pb-ink:#ecf6f1; --pb-muted:#ffe9dc; --pb-accent:#ffb547; --pb-label:#ffd9a8;
   --pb-platform:rgba(255,255,255,.10); --pb-soft:rgba(255,255,255,.10);
-  --pb-soft-line:rgba(94,234,212,.45); --pb-chip:rgba(255,255,255,.12);
-  --pb-btn-bg:linear-gradient(180deg,#14a37f,#0b7a66); --pb-btn-line:rgba(94,234,212,.65);
-  --pb-stripe:rgba(94,234,212,.28);
+  --pb-soft-line:rgba(255,181,71,.45); --pb-chip:rgba(255,255,255,.12);
+  --pb-btn-bg:linear-gradient(180deg,#e8601c,#c2410c); --pb-btn-line:rgba(255,181,71,.65);
+  --pb-stripe:rgba(255,181,71,.28);
 }
 @media (prefers-color-scheme:dark){:root{
   --pb-bg:transparent; --pb-pad:0px; --pb-border:transparent; --pb-shadow:none;
@@ -766,13 +755,13 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;bord
   --pb-btn-bg:var(--opt-bg); --pb-btn-line:var(--opt-line); --pb-stripe:transparent;
 }}
 :root[data-theme="light"]{
-  --pb-bg:linear-gradient(135deg,#052e26 0%,#0a5c4a 45%,#0b7a66 75%,#8a5400 135%);
-  --pb-pad:24px; --pb-border:#0a5c4a; --pb-shadow:0 24px 48px rgba(4,63,52,.32);
-  --pb-ink:#ecf6f1; --pb-muted:#d9ede4; --pb-accent:#5eead4; --pb-label:#a7f3d0;
+  --pb-bg:linear-gradient(135deg,#2a120a 0%,#3a2a44 45%,#c2410c 75%,#8a5400 135%);
+  --pb-pad:24px; --pb-border:#3a2a44; --pb-shadow:0 24px 48px rgba(124,45,18,.32);
+  --pb-ink:#ecf6f1; --pb-muted:#ffe9dc; --pb-accent:#ffb547; --pb-label:#ffd9a8;
   --pb-platform:rgba(255,255,255,.10); --pb-soft:rgba(255,255,255,.10);
-  --pb-soft-line:rgba(94,234,212,.45); --pb-chip:rgba(255,255,255,.12);
-  --pb-btn-bg:linear-gradient(180deg,#14a37f,#0b7a66); --pb-btn-line:rgba(94,234,212,.65);
-  --pb-stripe:rgba(94,234,212,.28);
+  --pb-soft-line:rgba(255,181,71,.45); --pb-chip:rgba(255,255,255,.12);
+  --pb-btn-bg:linear-gradient(180deg,#e8601c,#c2410c); --pb-btn-line:rgba(255,181,71,.65);
+  --pb-stripe:rgba(255,181,71,.28);
 }
 :root[data-theme="dark"]{
   --pb-bg:transparent; --pb-pad:0px; --pb-border:transparent; --pb-shadow:none;
@@ -814,13 +803,13 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;bord
 
 /* ===== Professional footer ===== */
 .site-footer{position:relative;overflow:hidden;margin-top:52px;padding:36px 32px 0;
-  border:1px solid #0a5c4a;border-radius:28px;color:#ecf6f1;
-  background:linear-gradient(135deg,#04120d 0%,#0a3d33 48%,#0b7a66 82%,#8a5400 135%);
+  border:1px solid #3a2a44;border-radius:28px;color:#ecf6f1;
+  background:linear-gradient(135deg,#0b0910 0%,#2a1830 48%,#c2410c 82%,#8a5400 135%);
   background-size:180% 180%;animation:flowX 10s linear infinite;
-  box-shadow:0 28px 55px rgba(4,40,30,.38)}
+  box-shadow:0 28px 55px rgba(20,12,30,.38)}
 .site-footer::before{height:4px}
 .site-footer::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:radial-gradient(rgba(94,234,212,.35) 1.6px,transparent 1.9px);
+  background-image:radial-gradient(rgba(255,181,71,.35) 1.6px,transparent 1.9px);
   background-size:22px 22px;
   -webkit-mask-image:radial-gradient(65% 90% at 4% 100%,#000,transparent);
   mask-image:radial-gradient(65% 90% at 4% 100%,#000,transparent);
@@ -829,30 +818,30 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;bord
 .footer-grid{display:grid;grid-template-columns:1.55fr .85fr 1.05fr 1.35fr;gap:30px}
 .footer-brand{display:flex;align-items:center;gap:13px}
 .footer-mark{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;border-radius:15px;color:#fff;
-  background:linear-gradient(145deg,#2ec4a6,#064e42 60%,#0a120e);
+  background:linear-gradient(145deg,#ff8a3d,#7c2d12 60%,#15101c);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -6px 10px rgba(0,0,0,.35),0 10px 22px rgba(0,0,0,.35)}
 .footer-mark svg{width:30px;height:30px;display:block}
 .footer-name{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:1.65rem;line-height:1.05}
-.footer-name span{color:#5eead4}
+.footer-name span{color:#ffb547}
 .footer-tag{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:.78rem;
   letter-spacing:.14em;text-transform:uppercase;color:#ffb02e;margin-top:4px}
-.site-footer p{color:#c8e2d7;font-size:.92rem;line-height:1.6;margin:14px 0 0}
+.site-footer p{color:#e4dbee;font-size:.92rem;line-height:1.6;margin:14px 0 0}
 .site-footer h3{color:#fff;font-size:.92rem;letter-spacing:.08em;text-transform:uppercase;margin:4px 0 12px}
 .site-footer h3::after{content:"";display:block;width:38px;height:3px;border-radius:99px;margin-top:7px;
-  background:linear-gradient(90deg,#5eead4,#e8930c)}
+  background:linear-gradient(90deg,#ffb547,#e8930c)}
 .footer-links{list-style:none;margin:0;padding:0}
 .footer-links li{margin:0}
-.footer-links button{background:none;border:0;color:#d9ede4;font:inherit;font-size:.93rem;font-weight:600;
+.footer-links button{background:none;border:0;color:#ffe9dc;font:inherit;font-size:.93rem;font-weight:600;
   padding:4px 0;min-height:34px;cursor:pointer;text-align:left;transition:color .18s,transform .18s}
-.footer-links button:hover{color:#5eead4;transform:translateX(4px)}
-.footer-list{list-style:none;margin:0;padding:0;color:#d9ede4;font-size:.93rem}
+.footer-links button:hover{color:#ffb547;transform:translateX(4px)}
+.footer-list{list-style:none;margin:0;padding:0;color:#ffe9dc;font-size:.93rem}
 .footer-list li{display:flex;gap:9px;align-items:flex-start;padding:5px 0;line-height:1.45}
-.footer-list .ico{color:#5eead4;margin-top:2px}
+.footer-list .ico{color:#ffb547;margin-top:2px}
 .footer-list b{color:#fff}
-.footer-note{font-size:.86rem!important;color:#b9d6cb!important}
+.footer-note{font-size:.86rem!important;color:#cfc6da!important}
 .footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 18px;
-  margin:30px -32px 0;padding:17px 32px;border-top:1px solid rgba(94,234,212,.35);
-  background:rgba(0,0,0,.30);color:#b9d6cb;font-size:.86rem}
+  margin:30px -32px 0;padding:17px 32px;border-top:1px solid rgba(255,181,71,.35);
+  background:rgba(0,0,0,.30);color:#cfc6da;font-size:.86rem}
 .footer-bottom b{color:#fff}
 @media(max-width:980px){.footer-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){
@@ -882,11 +871,11 @@ details.fold[open]>summary::after{content:" ▴"}
 #panel-analyze::before{ /* soft corner glows only — no vertical scan beams/lines */
   background-image:radial-gradient(640px 340px at 50% 0%,rgba(232,147,12,.10),transparent 65%),
     radial-gradient(720px 380px at 4% 8%,rgba(74,116,160,.12),transparent 65%),
-    radial-gradient(560px 320px at 96% 12%,rgba(46,196,166,.08),transparent 65%)}
+    radial-gradient(560px 320px at 96% 12%,rgba(255,138,61,.08),transparent 65%)}
 .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}
 .hero-cta .btn{font-size:1.02rem;padding:12px 22px;border-radius:999px;display:inline-flex;align-items:center;gap:9px}
 .hero-cta .btn .ico{width:1.25em;height:1.25em}
-.hero-cta-note{color:#b9d6cb;font-size:.88rem}
+.hero-cta-note{color:#cfc6da;font-size:.88rem}
 @media(min-width:1024px){nav.tabs .wrap{gap:4px}nav.tabs button{padding:7px 6px;font-size:.86rem;gap:6px}
   .tab-ico{width:28px;height:28px;flex-basis:28px}.tab-ico svg{width:17px;height:17px}}
 @media(max-width:700px){nav.tabs .wrap{grid-template-columns:repeat(3,1fr)}}
@@ -936,11 +925,11 @@ details.fold[open]>summary::after{content:" ▴"}
 .my-spec-line span{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:6px 12px;font-size:.88rem;font-weight:700}
 .my-games-list{margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
 /* Always-visible scrollbar on every long list, so it is obvious it scrolls */
-.my-games-list,.games-col ul,.scroll-box{scrollbar-width:auto;scrollbar-color:#0e9b7f var(--bar-track)}
+.my-games-list,.games-col ul,.scroll-box{scrollbar-width:auto;scrollbar-color:#d9500f var(--bar-track)}
 .my-games-list::-webkit-scrollbar,.games-col ul::-webkit-scrollbar,.scroll-box::-webkit-scrollbar{width:14px;height:14px}
 .my-games-list::-webkit-scrollbar-track,.games-col ul::-webkit-scrollbar-track,.scroll-box::-webkit-scrollbar-track{background:var(--bar-track);border-radius:99px}
-.my-games-list::-webkit-scrollbar-thumb,.games-col ul::-webkit-scrollbar-thumb,.scroll-box::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#2ec4a6,#075e4f);border-radius:99px;border:3px solid var(--bar-track);min-height:56px}
-.my-games-list::-webkit-scrollbar-thumb:hover,.games-col ul::-webkit-scrollbar-thumb:hover,.scroll-box::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#5eead4,#0e9b7f)}
+.my-games-list::-webkit-scrollbar-thumb,.games-col ul::-webkit-scrollbar-thumb,.scroll-box::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#ff8a3d,#9a3412);border-radius:99px;border:3px solid var(--bar-track);min-height:56px}
+.my-games-list::-webkit-scrollbar-thumb:hover,.games-col ul::-webkit-scrollbar-thumb:hover,.scroll-box::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#ffb547,#d9500f)}
 .my-game-row.head{position:sticky;top:0;z-index:2}
 .my-game-row{display:grid;grid-template-columns:minmax(0,1fr) 74px 74px 74px minmax(150px,.8fr);gap:10px;align-items:center;padding:9px 12px;border-bottom:1px dashed var(--line);background:var(--panel2)}
 .my-game-row:last-child{border-bottom:0}
@@ -1064,7 +1053,7 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
   <div class="wrap">
     <div class="hero-top">
       <div>
-        <h1>Frame<span class="bw">Forge</span></h1>
+        <h1><svg class="ff-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="ffg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb547"/><stop offset="1" stop-color="#e0410b"/></linearGradient></defs><path d="M32 3 57 17.5v29L32 61 7 46.5v-29z" fill="#15101c" stroke="url(#ffg)" stroke-width="4" stroke-linejoin="round"/><g class="ff-fan" fill="url(#ffg)"><path id="b" d="M32 29c-3-7 0-14 8-14 2 7-1 12-6 15z"/><use href="#b" transform="rotate(120 32 32)"/><use href="#b" transform="rotate(240 32 32)"/></g><circle cx="32" cy="32" r="4" fill="#37d6ff"/></svg><span>Frame<span class="bw">Forge</span></span></h1>
         <div class="hero-tag">PC Builder &amp; Game FPS Lab</div>
         <p>Build a PC. Check compatibility. See FPS in 180 games.</p>
         <div class="hero-cta">
@@ -1129,7 +1118,7 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
 
   <div class="picker-box">
   <h2 id="pickerTitle"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v14M6 12l6 6 6-6"/></svg> Pick each component</h2>
-  <p class="lede">Tap a model to <b>check + install</b> it — incompatible parts fade in every section. Tap it again to <b>uncheck</b>. Smallest → biggest.</p>
+  <p class="lede">Tap a model — it installs into the PC above. Smallest → biggest.</p>
   <div class="card platform-lock" id="platformLockBar">
     <div>
       <h3>Step 1 — Choose your build: <span id="lockTitle">AMD</span></h3>
@@ -1148,7 +1137,6 @@ footer.inview::before,#compInfo.inview::before,.hero.inview::before,
     <div class="gen-strip" id="genStrip"></div>
   </details>
   <p class="note" id="pickStatus" aria-live="polite" style="display:none"></p>
-  <div class="compat-bar" id="compatBar" aria-live="polite" style="display:none"></div>
   <div class="toolbar">
     <label class="f">Era<select id="galleryEra"><option value="">All eras — older + modern</option><option value="older">Older / legacy only</option><option value="modern">Modern only</option></select></label>
     <label class="f">Series / generation<select id="gallerySeries"><option value="">All series</option></select></label>
@@ -2245,13 +2233,6 @@ MOTHERBOARDS.push(
 {name:"X99 Xeon Board",series:"Older Motherboard — Intel LGA2011-3",spec:"LGA2011-3 · DDR4 ECC · many cores, cheap used",goes:"Xeon E5-2680 v4 + DDR4 ECC",idx:52}
 );
 
-
-/* Mini-ITX boards (so Mini-ITX cases have compatible boards to show) */
-MOTHERBOARDS.push(
-{name:"B550I Mini-ITX class",series:"AM4 Motherboard",spec:"AM4 · Mini-ITX · DDR4 · PCIe 4.0 · M.2 NVMe · Wi-Fi",goes:"Ryzen 5 5600 / 7 5800X3D in a Mini-ITX case + DDR4",idx:82},
-{name:"B650I Mini-ITX class",series:"AM5 Motherboard",spec:"AM5 · Mini-ITX · DDR5 · PCIe 5.0 NVMe · Wi-Fi 6E",goes:"Ryzen 5 7600 / 7 7800X3D in a Mini-ITX case + DDR5",idx:88},
-{name:"B760I Mini-ITX class",series:"Intel LGA1700",spec:"LGA1700 · Mini-ITX · DDR5 · PCIe 4.0 · M.2 NVMe · Wi-Fi",goes:"i5-12400F / 13400F in a Mini-ITX case + DDR5",idx:82}
-);
 
 /* Intel generations completed: every generation 2nd-12th now has i3/i5/i7 (+i9 from 9th) */
 CPUS.push(
@@ -3736,320 +3717,6 @@ const picked={
 };
 if(picked.ram<0)picked.ram=0; if(picked.fan<0)picked.fan=0;
 let pickerType="cpu", selectedComp="cpu", galleryLimit=60;
-/* ---------- COMPATIBILITY LOCK ----------
-   Click a part to CHECK it: in its own section only its family stays full
-   (e.g. Intel 3rd Gen processors), everything else is lightly faded; in
-   every other section only compatible parts stay full (motherboard socket,
-   RAM type, storage interface, case size, cooler mount/wattage, PSU
-   wattage/form, GPU fit...). Click the checked part again to UNCHECK it
-   and everything is shown again. Faded cards cannot be installed — tapping
-   one explains why it does not fit the checked parts. */
-const checked={};
-const COMPAT_ORDER=["cpu","mobo","cooler","ram","gpu","ssd","psu","case","fan"];
-const COMPAT_LABEL={cpu:"Processor",mobo:"Motherboard",cooler:"Cooler",ram:"RAM",gpu:"GPU",ssd:"Storage",psu:"PSU",case:"Case",fan:"Fans"};
-const FF_NAME=["Laptop","Mini-ITX","Micro-ATX","ATX","E-ATX"];
-function chkPart(type){return checked[type]!=null?GALLERY_META[type].data[checked[type]]:null;}
-function anyChecked(){return Object.keys(checked).length>0;}
-function clearChecks(){Object.keys(checked).forEach(k=>delete checked[k]);}
-function moboSocket(p){const m=/(AM4|AM5|AM3\+|FM2\+|LGA\d+(?:-3| v2)?|BGA)/.exec(p.spec+" "+p.series);return m?m[1]:"";}
-function ddrTypes(str){return [...new Set(String(str).match(/DDR[2345]/g)||[])];}
-function moboRamTypes(p){return ddrTypes(p.spec);}
-function cpuMemTypes(p){return ddrTypes(String(p.mem).replace(/LPDDR/g,""));}
-function isLaptopCpu(p){return /soldered|laptop/i.test(p.socket+" "+p.series+" "+p.name);}
-function isLaptopBoard(p){return /laptop/i.test(p.series);}
-function moboFF(p){return isLaptopBoard(p)?0:(/Mini-ITX|\bITX\b/.test(p.name+" "+p.spec)?1:(/M Board|M DS3H/.test(p.name)?2:3));}
-function moboSlots(p){return moboFF(p)===1||/^(H61M|B75M|H81M|H110M|A320M)/.test(p.name)?2:4;}
-function ramSticks(kit){const m=/\((\d)×/.exec(kit.name);return m?+m[1]:2;}
-function moboNvme(p){return /M\.2|NVMe/.test(p.spec)||["AM4","AM5","LGA1700","LGA1851","LGA1151 v2"].includes(moboSocket(p))||isLaptopBoard(p);}
-function boardsForSocket(socket){return MOTHERBOARDS.filter(b=>moboSocket(b)===socket);}
-function ramCapFor(socket){return {"LGA775":8,"LGA1155":32,"LGA1150":32,"AM3+":32,"FM2+":64,"LGA1151":64,"LGA1151 v2":64,"LGA1200":128,"AM4":128,"AM5":192,"LGA1700":192,"LGA1851":192,"LGA2011-3":256}[socket]||128;}
-function psuForm(p){return /SFX/.test(p.name+" "+p.series)?"SFX":(/OEM|Proprietary/.test(p.name+" "+p.series+" "+p.modular)?"OEM":"ATX");}
-function psuAtx3(p){const t=p.name+" "+p.series+" "+p.modular;return /ATX 3/.test(t)&&!/pre-ATX/.test(t);}
-function caseAttrs(p){
-  const str=(p.name+" "+p.spec).toLowerCase();
-  let maxFF=3;
-  if(/e-atx/.test(str))maxFF=4; else if(/matx|micro-atx/.test(str))maxFF=2;
-  else if(/atx board/.test(str))maxFF=3; else if(/itx/.test(str))maxFF=1;
-  const gl=/gpu up to (\d+) mm/.exec(str), aio=/(\d+) mm aio/.exec(str);
-  const slim=/slim desktop|htpc|sandwich/.test(str);
-  return {maxFF,slim,
-    gpuLen:gl?+gl[1]:(slim?170:maxFF===1?300:maxFF===2?330:400),
-    lowProfileOnly:/low-profile gpu only/.test(str),
-    aio:aio?+aio[1]:(slim?0:maxFF===2?240:360),
-    psuForms:slim?["SFX","OEM"]:((/sfx/.test(str)&&!/atx psu/.test(str))?["SFX"]:["ATX","SFX"]),
-    hddBay:!(maxFF===1||slim),
-    fanSizes:/legacy/.test(str)?[80,92,120]:slim?[80,92]:maxFF===1?[120]:maxFF===2?[120,140]
-      :[120,140].concat(/full tower|showcase|dual-chamber/.test(str)?[200]:[])};
-}
-function gpuLen(p){
-  if(p.igpu||/laptop/i.test(p.name))return 0;
-  if(/GT 710|GT 1030|GTX 1650(?! Super)|RX 6400/.test(p.name))return 170;
-  return p.tdp>=400?335:p.tdp>=320?325:p.tdp>=250?305:p.tdp>=200?285:p.tdp>=150?265:240;
-}
-function coolerAttrs(p){
-  const watts=[...p.spec.matchAll(/(\d+)\s*W/g)].map(m=>+m[1]);
-  const aio=/(\d+) mm AIO/.exec(p.name);
-  let sockets;
-  if(/Legacy Stock/.test(p.name))sockets=["LGA775","LGA1155","LGA1150","LGA1151","LGA1200"];
-  else if(/Legacy Tower/.test(p.name))sockets=["LGA775","LGA1155","LGA1150","LGA1151","LGA1151 v2","LGA1200","AM3+","AM4","LGA2011-3"];
-  else if(/Server/.test(p.name))sockets=["LGA2011-3","LGA1700","LGA1851"];
-  else if(/Custom Water/.test(p.name))sockets=null;
-  else sockets=["AM4","AM5","LGA1155","LGA1150","LGA1151","LGA1151 v2","LGA1200","LGA1700","LGA1851"];
-  return {watt:watts.length?Math.max(...watts):150,
-    aio:aio?+aio[1]:(/Custom Water/.test(p.name)?240:0),
-    height:/Low-Profile|Passive|Stock|Server/.test(p.name)?"low":(/Dual-Tower|Flagship/.test(p.name)?"tall":"tower"),
-    sockets};
-}
-function familyOf(type,p){
-  if(type==="cpu"){
-    if(/laptop/i.test(p.name))return "Laptop CPU";
-    const g=intelGen(p); if(g)return "Intel "+g+(g===2?"nd":g===3?"rd":"th")+" Gen";
-    if(/Core Ultra/.test(p.series))return "Core Ultra";
-    if(/Xeon/.test(p.name))return "Xeon";
-    const r=/Ryzen [3579] (\d)/.exec(p.name); if(r)return "Ryzen "+r[1]+"000 series";
-    return p.series.replace(/^Older CPU — /,"");
-  }
-  if(type==="mobo")return (moboSocket(p)||"Laptop")+" board";
-  if(type==="ram")return p.type+" RAM";
-  if(type==="gpu"||type==="ssd")return p.series;
-  if(type==="psu")return psuForm(p)+" PSU";
-  if(type==="case")return FF_NAME[caseAttrs(p).maxFF]+" case";
-  if(type==="cooler")return /AIO|Water/.test(p.name)?"Liquid cooler"
-    :(/Low-Profile|Passive|Server|Stock/.test(p.name)?"Low-profile / stock cooler":"Air tower cooler");
-  if(type==="fan")return p.size+" mm fan";
-  return p.series;
-}
-function igpuMatches(cpu,gpu){return !!cpu.igpu&&cpu.igpu!=="None"&&gpu.name.toLowerCase().includes(cpu.igpu.toLowerCase());}
-function legacySocket(s){return ["LGA775","LGA1155","AM3+","FM2+"].includes(s);}
-function modernGpu(p){return /RTX 40|RTX 50|Radeon RX 7000|Radeon RX 9000|Intel Arc/.test(p.series);}
-function psuNeedW(cpuTdp,gpuTdp){return Math.ceil((cpuTdp+gpuTdp+60)*1.25/50)*50;}
-function cpuModelToken(p){const m=/[A-Za-z]+\d+-\w+/.exec(p.name);return m?m[0]:"";}
-function coolerFitsCpu(cooler,cpu){
-  const a=coolerAttrs(cooler);
-  if(isLaptopCpu(cpu))return "laptop CPU is soldered — no desktop cooler";
-  if(a.sockets&&!a.sockets.includes(cpu.socket))return "no "+cpu.socket+" mounting kit for the checked CPU";
-  if(a.watt<cpu.tdp)return a.watt+" W class cooler — too weak for the checked "+cpu.tdp+" W CPU";
-  return "";
-}
-function coolerCaseReason(cooler,kase){
-  const c=coolerAttrs(cooler),a=caseAttrs(kase);
-  if(/Server/.test(cooler.name)&&!/rackmount/i.test(kase.name))return "server cooler only fits a rackmount case";
-  if(c.aio&&c.aio>a.aio)return c.aio+" mm radiator does not fit this case"+(a.aio?" (max "+a.aio+" mm AIO)":" (no AIO mount)");
-  if(c.height==="tall"&&a.maxFF<2)return "tall dual-tower cooler does not fit this small case";
-  if(c.height==="tower"&&a.slim)return "tower cooler is too tall for this slim case";
-  return "";
-}
-function gpuCpuReason(g,cpu){
-  if(g.igpu)return igpuMatches(cpu,g)?""
-    :"integrated graphics — only a CPU with "+g.name.replace(/ \(integrated\)/,"")+" built in can use it";
-  if(/laptop/i.test(g.name))return isLaptopCpu(cpu)?"":"laptop GPU — soldered inside a laptop, not a desktop card";
-  if(isLaptopCpu(cpu))return "checked CPU is a laptop chip — no slot for a desktop graphics card";
-  if(legacySocket(cpu.socket)&&modernGpu(g))return "needs a UEFI motherboard — legacy "+cpu.socket+" boards may not display with this card";
-  return "";
-}
-function compatReason(type,p){
-  const own=chkPart(type);
-  if(own===p)return "";
-  if(own&&familyOf(type,own)!==familyOf(type,p))
-    return "Different family ("+familyOf(type,p)+") — click the checked "+own.name+" again to uncheck it, then choose freely";
-  const cpu=chkPart("cpu"),mobo=chkPart("mobo"),ram=chkPart("ram"),gpu=chkPart("gpu"),
-        ssd=chkPart("ssd"),psu=chkPart("psu"),kase=chkPart("case"),cooler=chkPart("cooler"),fan=chkPart("fan");
-  const laptopPlatform=!!((cpu&&isLaptopCpu(cpu))||(mobo&&isLaptopBoard(mobo)));
-  if(type==="cpu"){
-    if(mobo){
-      if(isLaptopBoard(mobo)){if(!mobo.spec.includes(cpuModelToken(p)))return "checked board is a soldered laptop board — only its own CPU fits";}
-      else if(isLaptopCpu(p))return "soldered laptop CPU — cannot go in the checked desktop board";
-      else if(p.socket!==moboSocket(mobo))return "needs a "+p.socket+" board — checked board is "+moboSocket(mobo);
-    }
-    if(ram){
-      if(!cpuMemTypes(p).includes(ram.type))return "supports "+p.mem+" — checked RAM is "+ram.type;
-      if(ram.cap>ramCapFor(p.socket))return "this platform supports max "+ramCapFor(p.socket)+" GB RAM";
-    }
-    if(gpu){const r=gpuCpuReason(gpu,p);if(r)return r;}
-    if(cooler){const r=coolerFitsCpu(cooler,p);if(r)return r;}
-    if(psu){const need=psuNeedW(p.tdp,gpu?gpu.tdp:75);
-      if(psu.watt<need)return "checked PSU ("+psu.watt+" W) is too weak for this CPU + graphics card (needs "+need+" W+)";}
-    if(kase){
-      if(isLaptopCpu(p))return "laptop CPU — no desktop case";
-      const ffs=boardsForSocket(p.socket).map(moboFF);
-      if(ffs.length&&Math.min(...ffs)>caseAttrs(kase).maxFF)return "no "+p.socket+" board in the catalog fits the checked case";
-    }
-    if(ssd&&ssd.iface.startsWith("PCIe")&&!isLaptopCpu(p)){
-      const bs=boardsForSocket(p.socket);
-      if(bs.length&&!bs.some(moboNvme))return p.socket+" boards have no M.2 slot for the checked NVMe drive";
-    }
-    return "";
-  }
-  if(type==="mobo"){
-    if(cpu){
-      if(isLaptopCpu(cpu)){if(!(isLaptopBoard(p)&&p.spec.includes(cpuModelToken(cpu))))return "checked CPU is soldered — only its own laptop board fits";}
-      else if(isLaptopBoard(p))return "laptop board — checked CPU is a desktop "+cpu.socket+" chip";
-      else if(moboSocket(p)!==cpu.socket)return "checked CPU needs "+cpu.socket+" — this board is "+moboSocket(p);
-    }
-    if(ram){
-      if(!moboRamTypes(p).includes(ram.type))return "takes "+moboRamTypes(p).join("/")+" RAM — checked kit is "+ram.type;
-      if(ram.cap>ramCapFor(moboSocket(p)))return "this board supports max "+ramCapFor(moboSocket(p))+" GB RAM";
-      if(ramSticks(ram)>moboSlots(p))return "checked kit is "+ramSticks(ram)+" sticks — this board has "+moboSlots(p)+" RAM slots";
-    }
-    if(kase){
-      if(isLaptopBoard(p))return "laptop board — no desktop case";
-      if(moboFF(p)>caseAttrs(kase).maxFF)return FF_NAME[moboFF(p)]+" board does not fit the checked case";
-    }
-    if(ssd){
-      if(ssd.iface.startsWith("PCIe")&&!moboNvme(p))return "no M.2 slot — checked drive is NVMe";
-      if(!ssd.iface.startsWith("PCIe")&&isLaptopBoard(p))return "laptop board — no SATA drive bay";
-    }
-    if(gpu&&!gpu.igpu){
-      if(/laptop/i.test(gpu.name)&&!isLaptopBoard(p))return "checked GPU is a laptop GPU — no desktop board";
-      if(isLaptopBoard(p)&&!/laptop/i.test(gpu.name))return "laptop board — no slot for a desktop graphics card";
-      if(legacySocket(moboSocket(p))&&modernGpu(gpu))return "legacy board may not display with the checked modern graphics card (UEFI needed)";
-    }
-    if(cooler){
-      if(isLaptopBoard(p))return "laptop board — no desktop cooler";
-      const a=coolerAttrs(cooler);
-      if(a.sockets&&!a.sockets.includes(moboSocket(p)))return "checked cooler has no "+moboSocket(p)+" mounting kit";
-    }
-    if(psu&&isLaptopBoard(p))return "laptop board — uses a laptop power adapter, not a desktop PSU";
-    if(fan&&isLaptopBoard(p))return "laptop board — no desktop case-fan headers";
-    return "";
-  }
-  if(type==="ram"){
-    if(cpu){
-      if(!cpuMemTypes(cpu).includes(p.type))return "checked CPU supports "+cpu.mem+" — this kit is "+p.type;
-      if(p.cap>ramCapFor(cpu.socket))return "checked CPU platform supports max "+ramCapFor(cpu.socket)+" GB";
-    }
-    if(mobo){
-      if(!moboRamTypes(mobo).includes(p.type))return "checked board takes "+moboRamTypes(mobo).join("/")+" — this kit is "+p.type;
-      if(p.cap>ramCapFor(moboSocket(mobo)))return "checked board supports max "+ramCapFor(moboSocket(mobo))+" GB";
-      if(ramSticks(p)>moboSlots(mobo))return "this kit is "+ramSticks(p)+" sticks — checked board has "+moboSlots(mobo)+" RAM slots";
-    }
-    return "";
-  }
-  if(type==="gpu"){
-    if(cpu){const r=gpuCpuReason(p,cpu);if(r)return r;}
-    else if(mobo&&!p.igpu){
-      if(/laptop/i.test(p.name)&&!isLaptopBoard(mobo))return "laptop GPU — soldered inside a laptop, not a desktop card";
-      if(isLaptopBoard(mobo)&&!/laptop/i.test(p.name))return "checked laptop board has no slot for a desktop graphics card";
-      if(legacySocket(moboSocket(mobo))&&modernGpu(p))return "needs a UEFI motherboard — the checked legacy board may not display with this card";
-    }
-    if(psu&&!p.igpu){
-      const need=psuNeedW(cpu?cpu.tdp:95,p.tdp);
-      if(psu.watt<need)return "checked PSU is "+psu.watt+" W — this card needs "+need+" W+";
-      if(p.tdp>=400&&!psuAtx3(psu))return "needs an ATX 3.x PSU with 12V-2x6 connector";
-    }
-    if(kase&&!p.igpu){
-      if(/laptop/i.test(p.name))return "laptop GPU — no desktop case";
-      const a=caseAttrs(kase);
-      if(a.lowProfileOnly&&gpuLen(p)>170)return "checked case takes low-profile cards only";
-      if(gpuLen(p)>a.gpuLen)return "card is ~"+gpuLen(p)+" mm — checked case fits GPU up to "+a.gpuLen+" mm";
-    }
-    return "";
-  }
-  if(type==="ssd"){
-    const nvme=p.iface.startsWith("PCIe");
-    if(mobo){
-      if(nvme&&!moboNvme(mobo))return "checked board has no M.2 slot — use a SATA drive";
-      if(!nvme&&isLaptopBoard(mobo))return "checked laptop board has no SATA bay — use NVMe";
-    }else if(cpu&&nvme&&!isLaptopCpu(cpu)){
-      const bs=boardsForSocket(cpu.socket);
-      if(bs.length&&!bs.some(moboNvme))return "checked CPU's "+cpu.socket+" boards have no M.2 slot — use a SATA drive";
-    }
-    if(kase&&/HDD/.test(p.name)&&!caseAttrs(kase).hddBay)return "checked case has no 3.5-inch HDD bay — use an SSD";
-    return "";
-  }
-  if(type==="psu"){
-    if(laptopPlatform)return "laptop platform — uses a power adapter, not a desktop PSU";
-    if(cpu||gpu){
-      const need=psuNeedW(cpu?cpu.tdp:95,gpu?gpu.tdp:75);
-      if(p.watt<need)return "too weak — checked parts need "+need+" W+ (this is "+p.watt+" W)";
-      if(gpu&&gpu.tdp>=400&&!psuAtx3(p))return "checked graphics card needs an ATX 3.x PSU with 12V-2x6 connector";
-    }
-    if(kase&&!caseAttrs(kase).psuForms.includes(psuForm(p)))
-      return psuForm(p)+" PSU does not fit the checked case ("+caseAttrs(kase).psuForms.join("/")+" only)";
-    if(mobo&&psuForm(p)==="OEM"&&moboFF(mobo)>=3)return "OEM SFF power supply only fits slim office cases, not an ATX board build";
-    return "";
-  }
-  if(type==="case"){
-    if(laptopPlatform)return "laptop platform — no desktop case";
-    const a=caseAttrs(p);
-    if(mobo&&moboFF(mobo)>a.maxFF)return "checked board is "+FF_NAME[moboFF(mobo)]+" — this case fits up to "+FF_NAME[a.maxFF];
-    if(cpu&&!mobo){
-      const ffs=boardsForSocket(cpu.socket).map(moboFF);
-      if(ffs.length&&Math.min(...ffs)>a.maxFF)return "no "+cpu.socket+" board in the catalog fits this case";
-    }
-    if(psu&&!a.psuForms.includes(psuForm(psu)))return "checked "+psuForm(psu)+" PSU does not fit this case";
-    if(gpu&&!gpu.igpu){
-      if(/laptop/i.test(gpu.name))return "checked GPU is a laptop GPU";
-      if(a.lowProfileOnly&&gpuLen(gpu)>170)return "checked graphics card is full-height — this case is low-profile only";
-      if(gpuLen(gpu)>a.gpuLen)return "checked graphics card (~"+gpuLen(gpu)+" mm) is too long — this case fits up to "+a.gpuLen+" mm";
-    }
-    if(cooler){const r=coolerCaseReason(cooler,p);if(r)return r;}
-    if(fan&&fan.size>60&&!a.fanSizes.includes(fan.size))return "checked "+fan.size+" mm fan has no mount in this case";
-    if(ssd&&/HDD/.test(ssd.name)&&!a.hddBay)return "no 3.5-inch HDD bay for the checked hard drive";
-    return "";
-  }
-  if(type==="cooler"){
-    if(laptopPlatform)return "laptop platform — no desktop cooler";
-    if(cpu){const r=coolerFitsCpu(p,cpu);if(r)return r;}
-    else if(mobo){
-      const a=coolerAttrs(p);
-      if(a.sockets&&!a.sockets.includes(moboSocket(mobo)))return "no "+moboSocket(mobo)+" mounting kit for the checked board";
-    }
-    if(kase){const r=coolerCaseReason(p,kase);if(r)return r;}
-    return "";
-  }
-  if(type==="fan"){
-    if(laptopPlatform)return "laptop platform — no desktop case fans";
-    if(kase&&p.size>60&&!caseAttrs(kase).fanSizes.includes(p.size))
-      return p.size+" mm fan has no mount in the checked case ("+caseAttrs(kase).fanSizes.join("/")+" mm mounts)";
-    return "";
-  }
-  return "";
-}
-function compatVerdict(type,p){const r=compatReason(type,p);return {ok:!r,reason:r,family:r.startsWith("Different family")};}
-function compatibleCount(type){
-  return GALLERY_META[type].data.filter(p=>platformAllows(type,p)&&compatVerdict(type,p).ok).length;
-}
-function showPickStatus(html){const st=$("pickStatus");if(st){st.style.display="";st.innerHTML=html;}}
-function uncheckPart(type){
-  const p=chkPart(type); if(!p)return;
-  delete checked[type];
-  renderGallery();
-  showPickStatus("Unchecked <b>"+esc(p.name)+"</b> — "+(anyChecked()
-    ?"the remaining checked parts still restrict the lists."
-    :"all parts are shown again. Click any part to check it."));
-}
-function checkedStatus(type,p){
-  const counts=COMPAT_ORDER.filter(t=>t!==type)
-    .map(t=>COMPAT_LABEL[t]+" "+compatibleCount(t)).join(" · ");
-  return "✓ Checked <b>"+esc(p.name)+"</b> ("+esc(familyOf(type,p))+") and installed it in your PC. "
-    +"Compatible now: "+counts+". Incompatible parts are faded in every section — click <b>"
-    +esc(p.name)+"</b> again to uncheck it.";
-}
-function renderCompatBar(){
-  const bar=$("compatBar"); if(!bar)return;
-  const types=Object.keys(checked);
-  document.querySelectorAll("[data-badge]").forEach(b=>{
-    const t=b.dataset.badge;
-    b.textContent=checked[t]!=null?"✓":(types.length?compatibleCount(t):"");
-    b.title=checked[t]!=null?"Checked — click the part again to uncheck"
-      :(types.length?compatibleCount(t)+" compatible models":"");
-  });
-  if(!types.length){bar.style.display="none";bar.innerHTML="";return;}
-  bar.style.display="";
-  bar.innerHTML="<b>Compatibility lock on</b> — parts outside the checked family, and incompatible parts, are faded in every section. "
-    +"Click a checked part again to uncheck it.<br>"
-    +types.map(t=>{const p=chkPart(t);
-      return '<button type="button" class="compat-chip" data-uncheck="'+t+'" title="Uncheck '+esc(p.name)+'">✓ '
-        +esc(p.name)+' <span aria-hidden="true">×</span></button>';}).join(" ")
-    +' <button type="button" class="compat-chip clear" id="clearChecksBtn">Clear all</button>';
-  bar.querySelectorAll("[data-uncheck]").forEach(b=>b.addEventListener("click",()=>uncheckPart(b.dataset.uncheck)));
-  $("clearChecksBtn").addEventListener("click",()=>{
-    clearChecks();renderGallery();
-    showPickStatus("All checks cleared — every part is shown again. Click any part to check it and lock compatibility.");
-  });
-}
-
 
 function zoneData(){
   const b=build();
@@ -4082,7 +3749,7 @@ function renderPc2d(pulseComp){
       <span class="zn" style="display:block">${esc(z.name)}</span>
       <span class="zs" style="display:block">${esc(z.spec)}</span></span></button>`).join("")+
    `</div>
-    <p style="margin:12px 0 0;font-size:.85rem;color:#a7c8bc">${ico("wind")} Airflow: cool air in through the front fans (right) → over GPU/CPU/RAM → hot air out the rear + top. Monitor cable goes into the GPU, not the motherboard.</p>`;
+    <p style="margin:12px 0 0;font-size:.85rem;color:#bdb3c9">${ico("wind")} Airflow: cool air in through the front fans (right) → over GPU/CPU/RAM → hot air out the rear + top. Monitor cable goes into the GPU, not the motherboard.</p>`;
 }
 $("pc2d").addEventListener("click",e=>{
   const z=e.target.closest(".zone");if(!z)return;
@@ -4263,7 +3930,7 @@ function renderGallery(){
   const sort=$("gallerySort").value;
   const type=pickerType,meta=GALLERY_META[type];
   let html="",shown=0;
-  const items=meta.data.map((p,i)=>({p,i,v:compatVerdict(type,p)})).filter(({p})=>{
+  const items=meta.data.map((p,i)=>({p,i})).filter(({p})=>{
       if(!platformAllows(type,p))return false; /* platform lock: other brand never shown */
       if(ser&&p.series!==ser)return false;
       if(era==="older"&&!isOlder(p))return false;
@@ -4273,33 +3940,28 @@ function renderGallery(){
       return true;
   });
   items.sort((a,b)=>{
-    if(anyChecked()&&a.v.ok!==b.v.ok)return a.v.ok?-1:1; /* compatible first, faded after */
     if(sort==="name")return a.p.name.localeCompare(b.p.name);
     if(sort==="perf-asc")return a.p.idx-b.p.idx||sizeScore(type,a.p)-sizeScore(type,b.p);
     if(sort==="perf-desc")return b.p.idx-a.p.idx||sizeScore(type,b.p)-sizeScore(type,a.p);
     if(sort==="size-desc")return sizeScore(type,b.p)-sizeScore(type,a.p)||b.p.idx-a.p.idx;
     return sizeScore(type,a.p)-sizeScore(type,b.p)||a.p.idx-b.p.idx; /* size-asc: smallest first (default) */
   });
-  items.forEach(({p,i,v})=>{
+  items.forEach(({p,i})=>{
       shown++;
       if(shown>galleryLimit)return;
-      const installed=picked[type]===i, isChecked=checked[type]===i;
-      html+=`<button type="button" class="part-card${installed?" installed":""}${isChecked?" checked":""}${v.ok?"":" faded"}" data-type="${type}" data-idx="${i}" aria-pressed="${isChecked}" aria-disabled="${!v.ok}"${v.ok?"":' title="'+(v.family?"":"Not compatible: ")+esc(v.reason)+'"'}>
+      const installed=picked[type]===i;
+      html+=`<button type="button" class="part-card${installed?" installed":""}" data-type="${type}" data-idx="${i}" aria-pressed="${installed}">
         <img class="photo" src="${photoFor(type,p)}" alt="Real product photo — ${esc(p.name)}" loading="lazy" decoding="async">
         <div class="photo-cap">${ico("camera")}Real product photo — ${esc(p.series)}</div>
-        <span class="series">${esc(p.series)}</span>${isOlder(p)?'<span class="era-badge">Older generation</span>':""}${isChecked?'<span class="checked-tag">✓ Checked — tap again to uncheck</span>':(installed?'<span class="installed-tag">'+ico("check")+' In your PC</span>':"")}
+        <span class="series">${esc(p.series)}</span>${isOlder(p)?'<span class="era-badge">Older generation</span>':""}${installed?'<span class="installed-tag">'+ico("check")+' In your PC</span>':""}
         <div class="pn">${esc(p.name)}</div>
         <div class="ps">${esc(meta.spec(p))} · ${idxLabel(type,p)}</div>
-        ${v.ok?'<div class="pw">'+ico("arrow-right")+" "+esc(meta.goes(p))+"</div>"
-              :'<div class="compat-reason">'+(v.family?"◐ ":"✕ Not compatible: ")+esc(v.reason)+"</div>"}
+        <div class="pw">${ico("arrow-right")} ${esc(meta.goes(p))}</div>
       </button>`;
   });
   $("gallery").innerHTML=html||'<p class="note">No models match that search.</p>';
-  const compatN=items.filter(x=>x.v.ok).length;
   $("galleryCount").innerHTML=shown?
-    "Showing "+Math.min(galleryLimit,shown)+" of "+shown+" "+meta.label+" models · ordered "+({ "size-asc":"smallest → biggest","size-desc":"biggest → smallest","perf-asc":"lowest → highest performance","perf-desc":"highest → lowest performance","name":"A → Z" }[sort]||"smallest → biggest")+((type==="cpu"||type==="mobo")?" · your build: "+platformLabel():"")
-    +(anyChecked()?" · <b>"+compatN+" compatible</b>, "+(shown-compatN)+" faded (different family / incompatible) — compatible first.":" — tap a card to check + install it; tap it again to uncheck."):"";
-  renderCompatBar();
+    "Showing "+Math.min(galleryLimit,shown)+" of "+shown+" "+meta.label+" models · ordered "+({ "size-asc":"smallest → biggest","size-desc":"biggest → smallest","perf-asc":"lowest → highest performance","perf-desc":"highest → lowest performance","name":"A → Z" }[sort]||"smallest → biggest")+((type==="cpu"||type==="mobo")?" · your build: "+platformLabel():"")+" — tap a card to install it in the 2D PC above.":"";
   const more=$("galleryMore");
   more.style.display=shown>galleryLimit?"":"none";
   more.textContent="Show more models ("+Math.min(galleryLimit,shown)+" of "+shown+" shown)";
@@ -4320,7 +3982,7 @@ function setPickerType(type){
    graphics → storage → power → case → fans */
 const PICKER_ORDER=["cpu","mobo","cooler","ram","gpu","ssd","psu","case","fan"];
 $("pickerTabs").innerHTML=PICKER_ORDER.map((type,i)=>
-  `<button type="button" data-type="${type}" aria-label="Step ${i+1}: ${GALLERY_META[type].label}"><span class="seq-num" aria-hidden="true">${i+1}.</span>${compIcon(TYPE_TO_COMP[type])}${GALLERY_META[type].label}<span class="tab-badge" data-badge="${type}"></span></button>`).join("");
+  `<button type="button" data-type="${type}" aria-label="Step ${i+1}: ${GALLERY_META[type].label}"><span class="seq-num" aria-hidden="true">${i+1}.</span>${compIcon(TYPE_TO_COMP[type])}${GALLERY_META[type].label}</button>`).join("");
 $("pickerTabs").addEventListener("click",e=>{
   const btn=e.target.closest("button[data-type]");if(!btn)return;
   selectedComp=TYPE_TO_COMP[btn.dataset.type];
@@ -4329,17 +3991,6 @@ $("pickerTabs").addEventListener("click",e=>{
 $("gallery").addEventListener("click",e=>{
   const card=e.target.closest(".part-card");if(!card)return;
   const type=card.dataset.type,i=+card.dataset.idx;
-  const part=GALLERY_META[type].data[i];
-  if(checked[type]===i){uncheckPart(type);return;} /* click checked part again = uncheck */
-  const verdict=compatVerdict(type,part);
-  if(!verdict.ok){
-    showPickStatus(verdict.family
-      ?"◐ <b>"+esc(part.name)+"</b> is faded: "+esc(verdict.reason)+"."
-      :"✕ <b>"+esc(part.name)+"</b> is faded because it is not compatible: "+esc(verdict.reason)
-        +". Uncheck the checked part first if you want to choose it.");
-    return;
-  }
-  checked[type]=i;
   picked[type]=i;
   if(type==="cpu")$("cpuSel").value=i;
   else if(type==="gpu")$("gpuSel").value=i;
@@ -4352,7 +4003,9 @@ $("gallery").addEventListener("click",e=>{
   selectedComp=TYPE_TO_COMP[type];
   renderFps();renderSettings();
   refreshBuilder(selectedComp);renderGallery();
-  showPickStatus(checkedStatus(type,part));
+  const st=$("pickStatus");
+  st.style.display="";
+  st.innerHTML=ico("check","good")+" Installed <b>"+esc(GALLERY_META[type].data[i].name)+"</b> in your PC above — performance updated. Pick the next component, or press <b>Check Performance</b>.";
 });
 ["gallerySearch","gallerySeries","galleryEra","gallerySort"].forEach(id=>$(id).addEventListener("input",()=>{galleryLimit=60;renderGallery();}));
 $("galleryMore").addEventListener("click",()=>{galleryLimit+=60;renderGallery();});
@@ -4421,10 +4074,8 @@ function setPlatformLock(next){
   if(next===platformLock){updateLockUI();return;}
   platformMemory[platformLock]={cpu:picked.cpu,mobo:picked.mobo};
   platformLock=next;
-  clearChecks(); /* checked parts belonged to the other platform */
   picked.cpu=platformMemory[next].cpu;
   picked.mobo=platformMemory[next].mobo;
-  checked.cpu=picked.cpu; /* the installed processor is checked: incompatible parts fade */
   /* RAM must match the new platform's board/CPU — swap kit if it no longer fits */
   const cpu=CPUS[picked.cpu],mobo=MOTHERBOARDS[picked.mobo],ram=RAMKITS[picked.ram];
   const moboRam=(/(DDR[2345])/.exec(mobo.spec)||[])[1];
@@ -4444,7 +4095,7 @@ function setPlatformLock(next){
   st.style.display="";
   st.innerHTML="<b>"+platformLabel()+" chosen.</b> Your PC now uses <b>"+esc(cpu.name)+"</b> + <b>"+esc(mobo.name)+"</b>"+
     (platformLock==="intel"?" — Intel Core/Xeon processors and Intel boards are shown everywhere now.":" — AMD processors and AMD boards are shown everywhere now.")+
-    " <b>"+esc(cpu.name)+"</b> is checked, so incompatible parts are faded — click it again to uncheck and choose another family/generation.";
+    " Performance and compatibility updated above.";
 }
 $("lockAmd").addEventListener("click",()=>setPlatformLock("amd"));
 $("lockIntel").addEventListener("click",()=>setPlatformLock("intel"));
@@ -4454,16 +4105,11 @@ $("fpsLockIntel").addEventListener("click",()=>setPlatformLock("intel"));
 /* FPS Lab changes flow back into the 2D PC */
 ["cpuSel","gpuSel","ramRange","ramCfg","ramSpeed","storageSel","resSel","presetSel","upSel"].forEach(id=>{
   $(id).addEventListener("input",()=>{
-    let dropped=false;
-    if(checked.cpu!=null&&+$("cpuSel").value!==checked.cpu){checked.cpu=+$("cpuSel").value;dropped=true;}
-    if(checked.gpu!=null&&+$("gpuSel").value!==checked.gpu){checked.gpu=+$("gpuSel").value;dropped=true;}
     picked.cpu=+$("cpuSel").value;picked.gpu=+$("gpuSel").value;
     refreshBuilder();
-    if(dropped)renderGallery();
   });
 });
 
-checked.cpu=picked.cpu; /* installed processor starts checked: incompatible parts are faded on load */
 setPickerType("cpu");
 updateLockUI();
 renderAssembly();refreshBuilder();
@@ -4506,7 +4152,7 @@ function renderLaptops(){
   $("laptopGrid").innerHTML=list.map(l=>`<article class="laptop-card">
     <img class="photo" src="${laptopPhoto(l)}" alt="Product photo of the ${esc(l.name)} laptop family" loading="lazy" decoding="async">
     <div class="photo-cap">${ico("camera")}${l.photo?"Family photo":"Real product photo"} — ${esc(l.name)}</div>
-    <span class="series" style="display:inline-block;margin-top:7px;font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#fff;padding:3px 9px;border-radius:99px;background:linear-gradient(90deg,#0b7a66,#0a120e 70%,#b96f00)">${l.year} · ${esc(l.era)} · ${esc(l.use)} · ${esc(l.gpuType)} GPU</span>
+    <span class="series" style="display:inline-block;margin-top:7px;font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#fff;padding:3px 9px;border-radius:99px;background:linear-gradient(90deg,#c2410c,#15101c 70%,#b96f00)">${l.year} · ${esc(l.era)} · ${esc(l.use)} · ${esc(l.gpuType)} GPU</span>
     <h3>${esc(l.name)}</h3>
     <p class="spec-line"><b>CPU:</b> ${esc(l.cpu)}</p>
     <p class="spec-line"><b>GPU:</b> ${esc(l.gpu)}</p>
@@ -5797,11 +5443,10 @@ function anParsePaste(){
   anParseExactText($("anPaste").value||"","pasted text");
 }
 function anLoadIntoBuilder(){
-  clearChecks();
   const cpuIdx=+$("anCpuSel").value,gpuIdx=+$("anGpuSel").value;
   const brand=cpuBrand(CPUS[cpuIdx]);
   if(brand!==platformLock)setPlatformLock(brand);
-  picked.cpu=cpuIdx;picked.gpu=gpuIdx;checked.cpu=cpuIdx; /* scanned processor is checked */
+  picked.cpu=cpuIdx;picked.gpu=gpuIdx;
   $("cpuSel").innerHTML=groupedOptions(CPUS,p=>platformAllows("cpu",p));
   $("cpuSel").value=cpuIdx;$("gpuSel").value=gpuIdx;
   /* Motherboard that fits this CPU socket, RAM kit + drive matching the scan */
@@ -6081,6 +5726,91 @@ $("anLoadBtn").addEventListener("click",anLoadIntoBuilder);
       for(var i=0;i<nodes.length;i++)watch(nodes[i]);
     });
   }).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<style id="ff-forge">
+:root{--arc:#0a6f91}
+:root[data-theme="dark"]{--arc:#37d6ff;--accent:#ff8a3d}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--arc:#37d6ff}}
+.hero{background:radial-gradient(700px 360px at 85% -10%,rgba(255,106,43,.34),transparent 65%),radial-gradient(520px 300px at 55% 130%,rgba(55,214,255,.16),transparent 65%),linear-gradient(125deg,#0c0a12,#1b1326 55%,#2b1520);border-bottom:3px solid #ff6a2b}
+#ff-sparks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+h1{display:flex;align-items:center;gap:.28em}
+.ff-logo{width:1.15em;height:1.15em;flex:none;filter:drop-shadow(0 0 14px rgba(255,106,43,.6))}
+.ff-fan{transform-origin:32px 32px;animation:ffSpin 3.5s linear infinite}
+@keyframes ffSpin{to{transform:rotate(360deg)}}
+.hero h1 .bw{background:linear-gradient(100deg,#ff6a2b,#ffb547 30%,#fff1d6 45%,#ffb547 60%,#ff6a2b);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:ffHeat 5s linear infinite}
+.hero h1{text-shadow:none}
+@keyframes ffHeat{to{background-position:-240% 0}}
+.pc2d .chip{background:#fff;color:#1b1524}
+/* hexagon icon tiles */
+.tab-ico,.comp-ico,.step-ico{clip-path:polygon(50% 0,95% 25%,95% 75%,50% 100%,5% 75%,5% 25%);border-radius:0;background:linear-gradient(150deg,#453455,#1b1524);color:#ffb547;box-shadow:none;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+nav.tabs button.active .tab-ico,.comp-btns button.active .comp-ico,.assembly-steps li.now .step-ico{background:linear-gradient(150deg,#ffd58a,#ffb547);color:#2a1204}
+button:hover>.tab-ico,button:hover>.comp-ico{transform:rotate(-8deg) scale(1.14)}
+/* data = cyan, actions = ember */
+.range-val,.stat .v:not(.good):not(.warn):not(.bad),.perf-big,.preset-card .pf{color:var(--arc)}
+.perf-big small,.preset-card .pf small{color:var(--muted)}
+.card,.stat,.part-card,.laptop-card{transition:transform .25s,border-color .25s,box-shadow .25s}
+.stat:hover,.laptop-card:hover,.game-card:hover{transform:translateY(-4px);border-color:#ff8a3d;box-shadow:0 16px 34px rgba(255,106,43,.18)}
+.ff-in{animation:ffIn .5s cubic-bezier(.2,.8,.25,1) backwards}
+@keyframes ffIn{from{opacity:0;transform:translateY(18px)}}
+.ff-more{display:block;margin:20px auto 0}
+.ff-top{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:30;width:46px;height:46px;border:0;border-radius:50%;background:#c2410c;color:#fff;font-size:1.3rem;box-shadow:0 8px 22px rgba(0,0,0,.4);cursor:pointer}
+@media(max-width:700px){
+ nav.tabs .wrap{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;scroll-snap-type:x proximity}
+ nav.tabs button{flex:0 0 auto;flex-direction:row;font-size:.82rem;padding:6px 12px 6px 8px;min-height:44px;scroll-snap-align:start;white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){#ff-sparks{display:none}}
+</style>
+<script id="ff-forge-js">
+(function(){
+"use strict";
+var calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* show long lists in pages */
+[["gameGrid",12,"games"],["laptopGrid",9,"laptops"]].forEach(function(c){
+  var grid=document.getElementById(c[0]);if(!grid)return;
+  var step=c[1],limit=step,btn=document.createElement("button");
+  btn.type="button";btn.className="btn ff-more";grid.after(btn);
+  function apply(from){
+    var cards=[].filter.call(grid.children,function(e){return e.matches("article,.card")});
+    cards.forEach(function(e,i){
+      e.hidden=i>=limit;e.classList.remove("ff-in");
+      if(!calm&&i>=from&&i<limit){e.style.animationDelay=((i-from)%step)*40+"ms";e.classList.add("ff-in")}
+    });
+    var left=cards.length-limit;btn.hidden=left<=0;
+    btn.textContent="Show "+Math.min(step,left)+" more "+c[2]+" ("+left+" left)";
+  }
+  btn.onclick=function(){var from=limit;limit+=step;apply(from)};
+  new MutationObserver(function(){limit=step;apply(0)}).observe(grid,{childList:true});
+  apply(0);
+});
+/* keep the active tab visible in the phone tab strip */
+document.querySelector("nav.tabs").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-tab]");if(!b)return;
+  var w=b.parentElement;w.scrollTo({left:b.offsetLeft-(w.clientWidth-b.offsetWidth)/2,behavior:calm?"auto":"smooth"});
+});
+/* back to top */
+var top_=document.createElement("button");top_.type="button";top_.className="ff-top";top_.textContent="↑";
+top_.setAttribute("aria-label","Back to top");top_.hidden=true;document.body.appendChild(top_);
+top_.onclick=function(){scrollTo({top:0,behavior:calm?"auto":"smooth"})};
+addEventListener("scroll",function(){top_.hidden=scrollY<700},{passive:true});
+/* forge sparks in the header */
+var hero=document.querySelector(".hero");if(!hero||calm)return;
+var cv=document.createElement("canvas");cv.id="ff-sparks";cv.setAttribute("aria-hidden","true");hero.prepend(cv);
+var x=cv.getContext("2d"),W,H,P=[],raf=0,seen=true;
+function size(){W=cv.width=hero.clientWidth;H=cv.height=hero.clientHeight}
+function born(p,any){p.x=W*(.35+Math.random()*.65);p.y=any?Math.random()*H:H+4;p.v=.25+Math.random()*.8;p.r=.6+Math.random()*1.7;p.t=Math.random()*6;return p}
+function draw(){
+  x.clearRect(0,0,W,H);
+  P.forEach(function(p){p.y-=p.v;p.t+=.03;p.x+=Math.sin(p.t)*.35;if(p.y<-4)born(p);
+    x.globalAlpha=Math.max(0,p.y/H);x.fillStyle=p.r>1.6?"#ffd58a":"#ff7a33";
+    x.beginPath();x.arc(p.x,p.y,p.r,0,6.3);x.fill()});
+  raf=requestAnimationFrame(draw);
+}
+function run(){var on=seen&&!document.hidden;if(on&&!raf)draw();else if(!on&&raf){cancelAnimationFrame(raf);raf=0}}
+size();for(var i=0;i<(W<700?28:60);i++)P.push(born({},true));
+addEventListener("resize",size);document.addEventListener("visibilitychange",run);
+if("IntersectionObserver" in window)new IntersectionObserver(function(e){seen=e[0].isIntersecting;run()}).observe(hero);
+run();
 })();
 </script>
 </body>
